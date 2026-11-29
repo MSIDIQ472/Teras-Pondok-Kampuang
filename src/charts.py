@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from collections import Counter
 
 import numpy as np
@@ -10,18 +11,34 @@ import plotly.express as px
 import plotly.graph_objects as go
 
 from fmt import num
-from metrics import LATE_MINUTES, menu_with_popularity, waste_by_bahan
+from metrics import LATE_MINUTES, critical_stock, menu_with_popularity, waste_by_bahan
 from theme import BRAND, DARK, HEAT_SCALE, HEAT_SCALE_DARK
 
-C = dict(BRAND)
-HS = [HEAT_SCALE]
+# Tema disimpan per thread. Streamlit menjalankan setiap sesi pengguna di thread sendiri dalam satu proses,
+# sehingga variabel global biasa akan membuat mode gelap satu pengguna ikut terpakai oleh pengguna lain.
+_LOCAL = threading.local()
+
+
+def is_dark() -> bool:
+    return getattr(_LOCAL, "dark", False)
 
 
 def set_theme(dark: bool) -> None:
-    C.clear(); C.update(DARK if dark else BRAND)
-    HS[0] = HEAT_SCALE_DARK if dark else HEAT_SCALE
+    _LOCAL.dark = bool(dark)
 
 
+class _Palette:
+    """Akses warna seperti dict, mengikuti tema thread yang sedang berjalan."""
+
+    def __getitem__(self, key: str) -> str:
+        return (DARK if is_dark() else BRAND)[key]
+
+
+C = _Palette()
+
+
+def heat_scale() -> list:
+    return HEAT_SCALE_DARK if is_dark() else HEAT_SCALE
 
 def _style(fig: go.Figure, h: int = 320, legend: bool = False) -> go.Figure:
     fig.update_layout(legend_font_color=C["ink"], height=h, margin=dict(l=8, r=48, t=8, b=8), font=dict(family="Inter, Segoe UI, sans-serif", color=C["ink"], size=13), paper_bgcolor="rgba(0,0,0,0)",
@@ -47,7 +64,7 @@ def revenue_line(ap: dict, per_cabang: bool = False) -> go.Figure:
             fig.add_trace(go.Scatter(x=d.tanggal, y=d.revenue_item / 1e6, mode="lines+markers", name="Total",
                                      line=dict(color=C["primary"], width=3)))
         for t in sorted(it.tanggal.unique()):
-            if pd.Timestamp(t).dayofweek >= 5:
+            if pd.Timestamp(t).day_of_week >= 5:
                 fig.add_vrect(x0=pd.Timestamp(t) - pd.Timedelta(hours=12), x1=pd.Timestamp(t) + pd.Timedelta(hours=12),
                               fillcolor=C["secondary"], opacity=0.18, line_width=0)
     fig.update_yaxes(title="Revenue (Rp juta)", rangemode="tozero")
@@ -68,14 +85,15 @@ def branch_map(ap: dict) -> go.Figure:
     b = ap["branches"].copy()
     b["rev"] = b.branch_id.map(rev).fillna(0.0)
     b["label"] = b.kota + "<br>Rp" + b.rev.map(lambda v: num(v, 1)) + " jt"
-    b["size"] = b.rev.clip(lower=1)
+    b["size"] = b.rev.clip(lower=1)  # ukuran titik minimal 1 agar cabang kecil tetap terlihat
+    b["rev_txt"] = b.rev.map(lambda v: num(v, 2))
     kw = dict(lat="latitude", lon="longitude", size="size", size_max=38, hover_name="kota", text="label",
-              zoom=7, center=dict(lat=-0.6, lon=100.45), color_discrete_sequence=[C["primary"]])
+              custom_data=["rev_txt"], zoom=7, center=dict(lat=-0.6, lon=100.45), color_discrete_sequence=[C["primary"]])
     try:
         fig = px.scatter_map(b, map_style="open-street-map", **kw)
     except AttributeError:  # plotly < 5.24
         fig = px.scatter_mapbox(b, mapbox_style="open-street-map", **kw)
-    fig.update_traces(textposition="middle right", hovertemplate="%{hovertext}<br>Revenue: Rp%{marker.size:.1f} jt<extra></extra>")
+    fig.update_traces(textposition="middle right", hovertemplate="%{hovertext}<br>Revenue: Rp%{customdata[0]} jt<extra></extra>")
     return _style(fig, 340)
 
 
@@ -85,7 +103,7 @@ def occupancy_heatmap(ap: dict) -> go.Figure:
     hours = list(range(10, 22))
     g = oc.groupby(["zona", "jam"])[["meja_terisi", "total_meja"]].sum()
     z = [[(g.loc[(zn, h), "meja_terisi"] / g.loc[(zn, h), "total_meja"]) if (zn, h) in g.index else np.nan for h in hours] for zn in zones]
-    fig = go.Figure(go.Heatmap(z=z, x=[f"{h:02d}.00" for h in hours], y=zones, zmin=0, zmax=0.8, colorscale=HS[0],
+    fig = go.Figure(go.Heatmap(z=z, x=[f"{h:02d}.00" for h in hours], y=zones, zmin=0, zmax=0.8, colorscale=heat_scale(),
                                texttemplate="%{z:.0%}", xgap=2, ygap=2, colorbar=dict(title="Okupansi", tickformat=".0%")))
     fig.update_xaxes(type="category")
     fig.update_yaxes(autorange="reversed")
@@ -102,7 +120,7 @@ def flow_diagram(slowest: tuple[str, float] | None = None) -> go.Figure:
         x0 = i * (w + gap)
         hot = i == 2
         fig.add_shape(type="rect", x0=x0, x1=x0 + w, y0=8, y1=20, line=dict(color=C["primary"], width=2 if hot else 1),
-                      fillcolor=C["secondary"] if hot else "#FFFFFF", layer="below")
+                      fillcolor=C["secondary"] if hot else (C["panel"] if is_dark() else "#FFFFFF"), layer="below")
         fig.add_annotation(x=x0 + w / 2, y=16, text=f"<b>{a}</b>", showarrow=False, font=dict(size=13))
         fig.add_annotation(x=x0 + w / 2, y=11.5, text=b, showarrow=False, font=dict(size=11, color=C["neutral"]))
         if i < len(steps) - 1:
@@ -120,7 +138,8 @@ def prep_hist(ap: dict) -> go.Figure:
     s = ap["orders"].waktu_persiapan_menit
     edges = [0, 5, 10, 15, 20, 25, 30, np.inf]
     labels = ["0-5", "5-10", "10-15", "15-20", "20-25", "25-30", "30+"]
-    cnt = pd.cut(s, edges, right=False).value_counts().sort_index()
+    # Interval tertutup di kanan, (10, 15] dan seterusnya: nilai tepat 15 menit belum terlambat (terlambat = > 15)
+    cnt = pd.cut(s, edges, right=True, include_lowest=True).value_counts().sort_index()
     colors = [C["danger"] if e >= LATE_MINUTES else C["secondary"] for e in edges[:-1]]
     fig = go.Figure(go.Bar(x=labels, y=cnt.values, marker_color=colors, text=[num(v) for v in cnt.values], textposition="outside", cliponaxis=False))
     fig.update_xaxes(title="Waktu persiapan (menit); merah = terlambat (> 15 menit)")
@@ -143,9 +162,7 @@ def station_box(ap: dict) -> go.Figure:
 def stock_chart(ap: dict, n: int = 6) -> go.Figure:
     inv = ap["inventory"]
     kota = ap["branches"].set_index("branch_id").kota
-    k = inv[inv.stok_kritis].copy()
-    k["rasio"] = k.stok_akhir / k.stok_minimum
-    k = k.sort_values("rasio").head(n).iloc[::-1]
+    k = critical_stock(inv).head(n).iloc[::-1]
     names = k.nama_bahan + " (" + k.branch_id.map(kota) + ")"
     fig = go.Figure()
     fig.add_trace(go.Bar(x=k.stok_akhir, y=names, orientation="h", name="Stok akhir", marker_color=C["danger"],
@@ -231,7 +248,7 @@ def wordcloud_image(fb: pd.DataFrame):
     def color(word, **kw):
         return C["danger"] if word in NEG else (C["olive"] if word in {"teras", "pondok", "kampung", "bersih", "sejuk"} else C["primary"])
 
-    wc = WordCloud(width=900, height=420, background_color=("#2B1D16" if HS[0] is HEAT_SCALE_DARK else "white"), color_func=color, prefer_horizontal=1.0, max_words=40, max_font_size=64, min_font_size=12,
+    wc = WordCloud(width=900, height=420, background_color=("#2B1D16" if is_dark() else "white"), color_func=color, prefer_horizontal=1.0, max_words=40, max_font_size=64, min_font_size=12,
                    relative_scaling=0.5, random_state=42).generate_from_frequencies(dict(freq))
     return wc.to_image()
 

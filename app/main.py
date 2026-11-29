@@ -15,7 +15,7 @@ from alerts import compute_alerts  # noqa: E402
 from data_loader import load_all  # noqa: E402
 from filters import Filters, apply_filters, default_filters  # noqa: E402
 from fmt import num, pct, rupiah, rupiah_juta  # noqa: E402
-from metrics import kpis, menu_with_popularity, status, waste_by_bahan  # noqa: E402
+from metrics import critical_stock, kpis, low_margin_menu, slowest_station, status  # noqa: E402
 from theme import BRAND, DARK  # noqa: E402
 
 st.set_page_config(page_title="Teras Pondok Kampuang", page_icon=str(ROOT / "assets" / "logo.png"), layout="wide", initial_sidebar_state="auto")
@@ -58,7 +58,8 @@ h1, h2, h3, .kpi b, .ttl {{ font-family: Lora, Georgia, serif; }}
 [data-testid="stSidebar"] [data-baseweb="select"] > div {{ max-height: 84px; overflow-y: auto; }}
 [data-testid="stSidebar"] [data-testid="stDateInput"] [role="spinbutton"], [data-testid="stSidebar"] [data-testid="stDateInput"] input, [data-testid="stSidebar"] [data-baseweb="select"] input {{ color: #2B1D16 !important; -webkit-text-fill-color: #2B1D16 !important; }}
 [data-testid="stSidebar"] [data-testid="stExpander"] {{ background: rgba(255,255,255,.10); border: 0; border-radius: 14px; }}
-[data-testid="stSidebar"] [data-testid="stExpander"] summary {{ padding: 8px 12px; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {{ padding: 8px 12px; background: transparent !important; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary:hover {{ background: rgba(255,255,255,.08) !important; }}
 [data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill: #2B1D16; }}
 [data-testid="stSidebar"] [data-testid="stImage"] {{ padding: 8px 12px 4px; }}
 .sb-h {{ font-size: .7rem; font-weight: 700; letter-spacing: .08em; opacity: .7; margin: 22px 0 8px; }}
@@ -102,6 +103,12 @@ div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ border-radius
 .block-container .stDownloadButton button[kind="primary"] {{ background: {HEAD}; border-color: {HEAD}; }}
 .block-container .stDownloadButton button[kind="primary"] * {{ color: {TH['firsttxt']} !important; }}
 div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: invert(1) hue-rotate(180deg);' if IS_DARK else ''} }}
+.st-key-empty_box {{ border: 1.5px dashed {LINE}; border-radius: 18px; background: {TH['card2']}; padding: 48px 24px 40px; margin-top: 22px; align-items: center; }}
+.empty {{ text-align: center; }}
+.empty b {{ display: block; font-family: Lora, Georgia, serif; font-size: 1.35rem; margin-bottom: 8px; color: {BRAND['ink']}; }}
+.empty span {{ color: {BRAND['neutral']}; }}
+.sb-count {{ font-size: .78rem; opacity: .8; margin-top: -6px; }}
+.date-err {{ font-weight: 700; font-size: .85rem; line-height: 1.35; margin: -6px 0 10px; }}
 @media (min-width: 769px) {{
   [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {{ display: none !important; }}
   section[data-testid="stSidebar"] {{ transform: none !important; margin-left: 0 !important; min-width: 300px !important; visibility: visible !important; }}
@@ -147,53 +154,97 @@ def section(title: str, pb: str) -> None:
     st.markdown(f'<div class="sectionhead">{title}</div><div class="pb">{pb}</div>', unsafe_allow_html=True)
 
 
+LEVEL = {"kritis": "■ KRITIS", "waspada": "▲ WASPADA"}
+# label, keterangan target (Tabel 6 laporan), fungsi format nilai
+KPI_SPEC = {
+    "revenue": ("Total Revenue", "Target +10% · Lagging", rupiah_juta),
+    "orders": ("Total Orders", "Target +10% · Lagging", num),
+    "prep": ("Avg. Preparation Time", "Target 8 mnt · Leading", lambda v: "-" if v is None else num(v, 1) + " mnt"),
+    "late": ("Delayed Orders", "Target < 10% · Leading", pct),
+    "occ": ("Occupancy Rate", "Target 40% · Leading", pct),
+    "margin": ("Profit Margin", "Target 40% · Lagging", pct),
+    "waste": ("Food Waste", "Target < 5% · Leading", pct),
+}
+
+
 def kpi_card(label: str, value: str, target: str, key: str, raw) -> str:
     code, text = status(key, raw)
     return f'<div class="kpi"><small>{label}</small><b>{value}</b><i>{target}</i><u class="s-{code}">{GLYPH[code]} {text}</u></div>'
 
 
+def kpi(key: str) -> str:
+    label, target, fmt_value = KPI_SPEC[key]
+    return kpi_card(label, fmt_value(K[key]), target, key, K[key])
+
+
 def alert_html(a) -> str:
-    lv = "■ KRITIS" if a.level == "kritis" else "▲ WASPADA"
-    return (f'<div class="alert"><span class="lv lv-{a.level}">{lv}</span><br><b>{a.title}</b><br>{a.evidence}'
+    return (f'<div class="alert"><span class="lv lv-{a.level}">{LEVEL[a.level]}</span><br><b>{a.title}</b><br>{a.evidence}'
             f'<br>Tindakan: {a.action}<br><span class="pb">Lihat grafik di halaman {a.page}</span></div>')
 
 
 def quick_card(a, first: bool) -> str:
-    lv = "■ KRITIS" if a.level == "kritis" else "▲ WASPADA"
-    return (f'<div class="qc{" first" if first else ""}"><span class="lv lv-{a.level}">{lv}</span><b>{a.title}</b>{a.evidence}'
+    return (f'<div class="qc{" first" if first else ""}"><span class="lv lv-{a.level}">{LEVEL[a.level]}</span><b>{a.title}</b>{a.evidence}'
             f'<br>Tindakan: {a.action}<span class="pg">Halaman {a.page}</span></div>')
+
+
+def empty_state(title: str, message: str) -> None:
+    """Kondisi khusus (wireframe 06 dan 07): isi halaman diganti pesan dan tombol atur ulang filter."""
+    with st.container(key="empty_box"):
+        st.markdown(f'<div class="empty"><b>{title}</b><span>{message}</span></div>', unsafe_allow_html=True)
+        st.button("Atur ulang filter", on_click=reset_filters, key="reset_main")
 
 
 init_state()
 
 # ---------------- sidebar: logo, navigasi, filter ----------------
 with st.sidebar:
-    st.image(str(ROOT / "assets" / "logo-sidebar.png"), use_container_width=True)
-    st.button("Atur ulang filter", on_click=reset_filters, use_container_width=True)
+    st.image(str(ROOT / "assets" / "logo-sidebar.png"), width="stretch")
+    st.button("Atur ulang filter", on_click=reset_filters, width="stretch")
     st.toggle("Mode gelap", key="dark")
     st.markdown('<div class="sb-h">HALAMAN</div>', unsafe_allow_html=True)
     PAGE = st.radio("Halaman", NAV, format_func=lambda p: NAV_ICON[p], label_visibility="collapsed", key="page")
     st.markdown('<div class="sb-h">FILTER (BERLAKU DI SEMUA HALAMAN)</div>', unsafe_allow_html=True)
     st.date_input("Tanggal", min_value=DEF.start.date(), max_value=DEF.end.date(), key="f_date", format="DD/MM/YYYY")
-    with st.expander(f"Cabang ({len(st.session_state['f_cabang'])} dari {len(DEF.cabang)})"):
-        st.multiselect("Cabang", options=list(DEF.cabang), format_func=lambda b: KOTA[b], key="f_cabang", label_visibility="collapsed")
-    with st.expander(f"Kategori menu ({len(st.session_state['f_kategori'])} dari {len(DEF.kategori)})"):
-        st.multiselect("Kategori menu", options=list(DEF.kategori), key="f_kategori", label_visibility="collapsed")
+    rng = st.session_state["f_date"]
+    DATE_OK = isinstance(rng, (tuple, list)) and len(rng) == 2
+    if not DATE_OK:
+        st.markdown('<div class="date-err">Rentang tanggal belum lengkap. Pilih tanggal akhir.</div>'
+                    '<style>[data-testid="stSidebar"] [data-testid="stDateInput"] [data-baseweb="input"]'
+                    ' { outline: 2px solid #FFFFFF; }</style>', unsafe_allow_html=True)
+    # Label expander dibuat tetap: label yang berubah membuat expander menutup setiap kali pilihan diubah.
+    with st.expander("Cabang"):
+        st.multiselect("Cabang", options=list(DEF.cabang), format_func=lambda b: KOTA[b], key="f_cabang", label_visibility="collapsed", placeholder="Pilih cabang")
+    with st.expander("Kategori menu"):
+        st.multiselect("Kategori menu", options=list(DEF.kategori), key="f_kategori", label_visibility="collapsed", placeholder="Pilih kategori")
+    st.markdown(f'<div class="sb-count">{len(st.session_state["f_cabang"])} dari {len(DEF.cabang)} cabang · '
+                f'{len(st.session_state["f_kategori"])} dari {len(DEF.kategori)} kategori dipilih</div>', unsafe_allow_html=True)
 
-rng = st.session_state["f_date"]
-if not isinstance(rng, (tuple, list)) or len(rng) != 2:
-    st.warning("Pilih tanggal awal dan tanggal akhir. Sementara ini seluruh periode ditampilkan.")
-    start, end = DEF.start, DEF.end
-else:
+CAB, KAT = tuple(st.session_state["f_cabang"]), tuple(st.session_state["f_kategori"])
+PROBLEM = None  # (judul, pesan) bila isi halaman tidak dapat ditampilkan
+AP = None
+if DATE_OK:
     start, end = pd.Timestamp(rng[0]), pd.Timestamp(rng[1])
-if not st.session_state["f_cabang"] or not st.session_state["f_kategori"]:
-    st.warning("Pilih minimal satu cabang dan satu kategori menu.")
-    st.stop()
+if not DATE_OK:
+    PROBLEM = ("Rentang tanggal belum lengkap", "Pilih tanggal akhir pada filter Tanggal. Isi halaman tampil lagi setelah rentang lengkap.")
+elif not CAB or not KAT:
+    PROBLEM = ("Data tidak tersedia", "Pilih minimal satu cabang dan satu kategori menu.")
+else:
+    F = Filters(start, end, CAB, KAT)
+    AP = apply_filters(DATA, F)
+    if AP["orders"].empty:
+        PROBLEM = ("Data tidak tersedia", "Tidak ada pesanan yang cocok dengan filter. Ubah rentang tanggal, cabang, atau kategori menu.")
 
-F = Filters(start, end, tuple(st.session_state["f_cabang"]), tuple(st.session_state["f_kategori"]))
-AP = apply_filters(DATA, F)
-if AP["orders"].empty:
-    st.info("Tidak ada pesanan yang cocok dengan filter. Perlebar rentang tanggal atau pilih cabang dan kategori lain.")
+# ---------------- bilah atas ----------------
+t1, t2, t3 = st.columns([2.2, 4, 1.3], vertical_alignment="center")
+t1.markdown(f'<div class="ttl">{PAGE}</div>', unsafe_allow_html=True)
+periode = f"Menampilkan {start:%d %b} - {end:%d %b %Y}" if DATE_OK else "Rentang tanggal belum lengkap"
+t2.markdown(f'<span class="pill">{periode} · {len(CAB)} cabang · {len(KAT)} kategori · data fiktif</span>', unsafe_allow_html=True)
+csv = b"" if PROBLEM else AP["orders"].drop(columns=["jam", "hari"], errors="ignore").to_csv(index=False).encode("utf-8-sig")
+t3.download_button("Unduh CSV", csv, file_name="pesanan_terfilter.csv", mime="text/csv", width="stretch",
+                   help="Pesanan selesai sesuai filter aktif", disabled=PROBLEM is not None)
+
+if PROBLEM:
+    empty_state(*PROBLEM)
     st.stop()
 
 K = kpis(AP)
@@ -206,14 +257,6 @@ with st.sidebar:
     wv = min((K["waste"] or 0) / 10 * 100, 100)
     st.markdown(f'<div style="margin-top:12px">Food waste</div><div class="bar"><i style="width:{wv:.0f}%"></i></div><small>{pct(K["waste"])} (batas 5%)</small>', unsafe_allow_html=True)
 
-# ---------------- bilah atas ----------------
-t1, t2, t3 = st.columns([2.2, 4, 1.3], vertical_alignment="center")
-t1.markdown(f'<div class="ttl">{PAGE}</div>', unsafe_allow_html=True)
-t2.markdown(f'<span class="pill">Menampilkan {start:%d %b} - {end:%d %b %Y} · {len(F.cabang)} cabang · {len(F.kategori)} kategori · data fiktif</span>', unsafe_allow_html=True)
-csv = AP["orders"].drop(columns=["jam", "hari"], errors="ignore").to_csv(index=False).encode("utf-8-sig")
-t3.download_button("Unduh CSV", csv, file_name="pesanan_terfilter.csv", mime="text/csv", use_container_width=True,
-                   help="Pesanan selesai sesuai filter aktif")
-
 # ---------------- Overview ----------------
 if PAGE == "Overview":
     section("Antrean tindakan", f"{len(ALERTS)} aturan aktif dari 6")
@@ -223,40 +266,31 @@ if PAGE == "Overview":
         st.success("Tidak ada tindakan hari ini. Semua aturan bisnis berada dalam batas.")
     section("Ringkasan KPI", "Target dan status mengikuti Tabel 6 laporan")
     cols = st.columns(7)
-    spec = [("Total Revenue", rupiah_juta(K["revenue"]), "Target +10% · Lagging", "revenue"),
-            ("Total Orders", num(K["orders"]), "Target +10% · Lagging", "orders"),
-            ("Avg. Preparation Time", num(K["prep"], 1) + " mnt" if K["prep"] else "-", "Target 8 mnt · Leading", "prep"),
-            ("Delayed Orders", pct(K["late"]), "Target < 10% · Leading", "late"),
-            ("Occupancy Rate", pct(K["occ"]), "Target 40% · Leading", "occ"),
-            ("Profit Margin", pct(K["margin"]), "Target 40% · Lagging", "margin"),
-            ("Food Waste", pct(K["waste"]), "Target < 5% · Leading", "waste")]
-    for col, (l, v, t, k) in zip(cols, spec):
-        col.markdown(kpi_card(l, v, t, k, K[k]), unsafe_allow_html=True)
+    for col, k in zip(cols, KPI_SPEC):
+        col.markdown(kpi(k), unsafe_allow_html=True)
     section("Revenue harian", "PB-01 · Line chart")
     mode = st.radio("Tampilan", ["Total", "Per cabang"], horizontal=True, label_visibility="collapsed", key="rev_mode")
-    st.plotly_chart(charts.revenue_line(AP, per_cabang=mode == "Per cabang"), use_container_width=True)
+    st.plotly_chart(charts.revenue_line(AP, per_cabang=mode == "Per cabang"), width="stretch")
     a, b = st.columns(2)
     with a:
         section("Menu terlaris (porsi terjual)", "PB-02 · Bar chart")
-        st.plotly_chart(charts.top_menu(AP), use_container_width=True)
+        st.plotly_chart(charts.top_menu(AP), width="stretch")
     with b:
         section("Revenue per cabang", "PB-01 · Peta titik")
-        st.plotly_chart(charts.branch_map(AP), use_container_width=True)
+        st.plotly_chart(charts.branch_map(AP), width="stretch")
 
 # ---------------- Operasional ----------------
 if PAGE == "Operasional":
     st.caption("Filter kategori tidak memengaruhi heatmap okupansi.")
     k1, k2, k3 = st.columns(3)
-    k1.markdown(kpi_card("Avg. Preparation Time", num(K["prep"], 1) + " mnt", "Target 8 mnt · Leading", "prep", K["prep"]), unsafe_allow_html=True)
-    k2.markdown(kpi_card("Delayed Orders", pct(K["late"]), "Target < 10% · Leading", "late", K["late"]), unsafe_allow_html=True)
-    k3.markdown(kpi_card("Occupancy Rate", pct(K["occ"]), "Target 40% · Leading", "occ", K["occ"]), unsafe_allow_html=True)
+    for col, k in zip((k1, k2, k3), ("prep", "late", "occ")):
+        col.markdown(kpi(k), unsafe_allow_html=True)
     lc, rc = st.columns([2.3, 1])
     with lc:
         section("Kapan dan di mana meja penuh? Okupansi per zona dan jam", "PB-03, PB-06 · Heatmap")
-        st.plotly_chart(charts.occupancy_heatmap(AP), use_container_width=True)
+        st.plotly_chart(charts.occupancy_heatmap(AP), width="stretch")
         section("Alur proses pesanan", "PB-12 · Diagram alur (kualitatif)")
-        sl = AP["items"].groupby("station").waktu_station_menit.mean().sort_values(ascending=False)
-        st.plotly_chart(charts.flow_diagram((sl.index[0], float(sl.iloc[0])) if len(sl) else None), use_container_width=True)
+        st.plotly_chart(charts.flow_diagram(slowest_station(AP["items"])), width="stretch")
     with rc:
         sel = [a for a in ALERTS if a.key in ("peak", "underused", "delay")]
         body = "".join(alert_html(a) for a in sel) or '<div class="alert">Tidak ada peringatan operasional.</div>'
@@ -264,10 +298,10 @@ if PAGE == "Operasional":
     a, b, c = st.columns([1.3, 1.1, 0.8])
     with a:
         section("Sebaran waktu persiapan", "PB-04 · Histogram")
-        st.plotly_chart(charts.prep_hist(AP), use_container_width=True)
+        st.plotly_chart(charts.prep_hist(AP), width="stretch")
     with b:
         section("Waktu per station dapur", "PB-05 · Box plot")
-        st.plotly_chart(charts.station_box(AP), use_container_width=True)
+        st.plotly_chart(charts.station_box(AP), width="stretch")
         st.caption(f"Nilai maksimum {num(AP['items'].waktu_station_menit.max(), 1)} menit berada di luar skala grafik.")
     with c:
         section("Pesanan terlambat", "PB-04 · Angka ringkas")
@@ -282,14 +316,12 @@ if PAGE == "Inventaris":
     st.caption("Stok adalah data snapshot 14 hari tanpa tanggal. Filter tanggal dan kategori menu tidak berlaku di halaman ini; filter cabang berlaku.")
     k1, k2, _ = st.columns([1, 1, 2])
     k1.markdown(kpi_card("Item stok kritis", f"{K['stok_kritis']} dari {K['stok_total']}", "stok akhir < stok minimum", "stok", None), unsafe_allow_html=True)
-    k2.markdown(kpi_card("Food Waste", pct(K["waste"]), "Target < 5% · Leading", "waste", K["waste"]), unsafe_allow_html=True)
+    k2.markdown(kpi("waste"), unsafe_allow_html=True)
     lc, rc = st.columns([2, 1])
     with lc:
         section("Daftar bahan yang perlu dipesan", "PB-07 · Tabel kerja")
         inv = AP["inventory"]
-        t = inv[inv.stok_kritis].copy()
-        t["rasio"] = t.stok_akhir / t.stok_minimum
-        t = t.sort_values("rasio")
+        t = critical_stock(inv)
         t["Cabang"] = t.branch_id.map(KOTA)
         t["Kurang"] = (t.stok_minimum - t.stok_akhir).round(1)
         t["Terbuang 14 hr (%)"] = (t.pct_terbuang * 100).round(1)
@@ -299,39 +331,37 @@ if PAGE == "Inventaris":
         if view.empty:
             st.success("Tidak ada bahan di bawah stok minimum pada cabang terpilih.")
         else:
-            edited = st.data_editor(view, hide_index=True, use_container_width=True, disabled=[c for c in view.columns if c != "Pilih"], key="tbl_stok")
+            edited = st.data_editor(view, hide_index=True, width="stretch", disabled=[c for c in view.columns if c != "Pilih"], key="tbl_stok_" + "_".join(F.cabang))  # key per cabang agar centang tidak pindah ke bahan lain
             pick = edited[edited["Pilih"]].drop(columns=["Pilih"])
             st.caption(f"{len(pick)} item dipilih. Draf pesanan berisi bahan terpilih beserta jumlah kekurangannya.")
             st.download_button("Buat pesanan pengadaan (unduh draf CSV)", pick.to_csv(index=False).encode("utf-8-sig"),
                                file_name="draf_pesanan_pengadaan.csv", mime="text/csv", type="primary", disabled=pick.empty)
     with rc:
         section("Food waste per bahan (batas 5%)", "PB-08 · Bar chart")
-        st.plotly_chart(charts.waste_bar(AP), use_container_width=True)
+        st.plotly_chart(charts.waste_bar(AP), width="stretch")
         section("Item stok kritis per cabang", "PB-07 · Bar chart")
-        st.plotly_chart(charts.stock_by_branch(AP), use_container_width=True)
+        st.plotly_chart(charts.stock_by_branch(AP), width="stretch")
     section("Bahan paling mendekati habis", "PB-07 · Bar chart")
     if inv.stok_kritis.any():
-        st.plotly_chart(charts.stock_chart(AP), use_container_width=True)
+        st.plotly_chart(charts.stock_chart(AP), width="stretch")
 
 # ---------------- Keuangan & Menu ----------------
 if PAGE == "Keuangan & Menu":
-    m = menu_with_popularity(AP)
-    low = m[m.margin_rendah].sort_values("margin_pct")
-    share = low.porsi.sum() / m.porsi.sum() * 100 if m.porsi.sum() else 0
+    m, low, share = low_margin_menu(AP)
     k1, k2, _ = st.columns([1, 1, 2])
-    k1.markdown(kpi_card("Profit Margin", pct(K["margin"]), "Target 40% · Lagging", "margin", K["margin"]), unsafe_allow_html=True)
+    k1.markdown(kpi("margin"), unsafe_allow_html=True)
     k2.markdown(kpi_card("Menu margin < 25%", f"{len(low)} dari {len(m)}", f"{pct(share)} porsi terjual", "low", None), unsafe_allow_html=True)
     lc, rc = st.columns([2, 1])
     with lc:
         section("Apakah menu laris juga menguntungkan?", "PB-10 · Scatter plot")
-        st.plotly_chart(charts.menu_scatter(AP), use_container_width=True)
+        st.plotly_chart(charts.menu_scatter(AP), width="stretch")
     with rc:
         section(f"{len(low)} menu bermargin di bawah 25%", "PB-09 · Tabel")
         if low.empty:
             st.success("Tidak ada menu bermargin di bawah 25% pada kategori terpilih.")
         else:
             tab = pd.DataFrame({"Menu": low.nama_menu, "Harga": low.harga_jual.map(rupiah), "Margin": (low.margin_pct * 100).map(lambda v: pct(v)), "Porsi": low.porsi.map(num)})
-            st.dataframe(tab, hide_index=True, use_container_width=True)
+            st.dataframe(tab, hide_index=True, width="stretch")
             st.download_button("Tinjau harga: unduh daftar menu (CSV)", low[["nama_menu", "kategori", "harga_jual", "food_cost", "margin_pct", "porsi"]].to_csv(index=False).encode("utf-8-sig"),
                                file_name="menu_margin_rendah.csv", mime="text/csv", type="primary")
     a, b, c = st.columns([1.5, 1, 1.2])
@@ -339,15 +369,15 @@ if PAGE == "Keuangan & Menu":
         section("Kata yang sering muncul di ulasan", "PB-11 · Word cloud (kualitatif)")
         img = charts.wordcloud_image(AP["feedback"])
         if img is not None:
-            st.image(img, use_container_width=True)
+            st.image(img, width="stretch")
             st.caption("Merah = keluhan. Ukuran = frekuensi di ulasan.")
         else:
             st.info("Tidak ada ulasan pada filter ini.")
     with b:
         section("Distribusi rating", "PB-11 · Bar chart")
-        st.plotly_chart(charts.rating_bar(AP), use_container_width=True)
+        st.plotly_chart(charts.rating_bar(AP), width="stretch")
         if len(AP["feedback"]):
             st.caption(f"Rata-rata rating {num(AP['feedback'].rating.mean(), 1)} dari {num(len(AP['feedback']))} ulasan.")
     with c:
         section("Keluhan terbanyak", "PB-11 · Daftar")
-        st.dataframe(charts.top_complaints(AP["feedback"]), hide_index=True, use_container_width=True)
+        st.dataframe(charts.top_complaints(AP["feedback"]), hide_index=True, width="stretch")

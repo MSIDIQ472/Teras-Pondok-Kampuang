@@ -29,6 +29,10 @@ def kpis(ap: dict) -> dict:
     }
 
 
+# Batas "Mendekati" di luar target utama
+NEAR = {"prep": 10.0, "occ": 30.0, "margin": 36.0}
+
+
 def status(key: str, value: float | None) -> tuple[str, str]:
     """Mengembalikan (kode, teks) status KPI terhadap target."""
     if key in ("revenue", "orders", "stok", "low"):
@@ -38,17 +42,13 @@ def status(key: str, value: float | None) -> tuple[str, str]:
     if key in ("late", "waste"):
         return ("ok", "Tercapai") if value <= TARGETS[key] else ("bad", "Di luar target")
     if key == "prep":
-        if value <= 8:
+        if value <= TARGETS["prep"]:
             return "ok", "Tercapai"
-        return ("warn", "Mendekati") if value <= 10 else ("bad", "Di luar target")
-    if key == "occ":
-        if value >= 40:
+        return ("warn", "Mendekati") if value <= NEAR["prep"] else ("bad", "Di luar target")
+    if key in ("occ", "margin"):
+        if value >= TARGETS[key]:
             return "ok", "Tercapai"
-        return ("warn", "Mendekati") if value >= 30 else ("bad", "Di luar target")
-    if key == "margin":
-        if value >= 40:
-            return "ok", "Tercapai"
-        return ("warn", "Mendekati") if value >= 36 else ("bad", "Di luar target")
+        return ("warn", "Mendekati") if value >= NEAR[key] else ("bad", "Di luar target")
     return "netral", ""
 
 
@@ -57,6 +57,30 @@ def menu_with_popularity(ap: dict) -> pd.DataFrame:
     m = ap["menu"].copy()
     m["porsi"] = m.menu_id.map(pop).fillna(0).astype(int)
     return m
+
+
+def low_margin_menu(ap: dict) -> tuple[pd.DataFrame, pd.DataFrame, float]:
+    """(semua menu dengan porsi, menu margin < 25% urut margin naik, persen porsi menu margin rendah)."""
+    m = menu_with_popularity(ap)
+    low = m[m.margin_rendah].sort_values("margin_pct")
+    total = m.porsi.sum()
+    share = float(low.porsi.sum() / total * 100) if total else 0.0
+    return m, low, share
+
+
+def slowest_station(items: pd.DataFrame) -> tuple[str, float] | None:
+    """Station dengan rata-rata waktu terlama, atau None bila tidak ada item."""
+    if not len(items):
+        return None
+    m = items.groupby("station").waktu_station_menit.mean().sort_values(ascending=False)
+    return str(m.index[0]), float(m.iloc[0])
+
+
+def critical_stock(inv: pd.DataFrame) -> pd.DataFrame:
+    """Bahan di bawah stok minimum, diurutkan dari rasio stok akhir terhadap minimum yang paling kecil."""
+    k = inv[inv.stok_kritis].copy()
+    k["rasio"] = k.stok_akhir / k.stok_minimum
+    return k.sort_values("rasio")
 
 
 def waste_by_bahan(inv: pd.DataFrame) -> pd.Series:

@@ -16,7 +16,7 @@ def test_reset_dan_filter_cabang_kosong():
     at = AppTest.from_file(APP, default_timeout=60).run()
     at.multiselect(key="f_cabang").set_value([]).run()
     assert not at.exception
-    assert any("minimal satu cabang" in w.value for w in at.warning)
+    assert any("minimal satu cabang" in m.value and 'class="empty"' in m.value for m in at.markdown)
 
 
 def test_semua_halaman_dapat_dibuka():
