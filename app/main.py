@@ -1,0 +1,353 @@
+"""Dashboard Analitik Restoran Teras Pondok Kampuang. Jalankan: streamlit run app/main.py"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+
+import charts  # noqa: E402
+from alerts import compute_alerts  # noqa: E402
+from data_loader import load_all  # noqa: E402
+from filters import Filters, apply_filters, default_filters  # noqa: E402
+from fmt import num, pct, rupiah, rupiah_juta  # noqa: E402
+from metrics import kpis, menu_with_popularity, status, waste_by_bahan  # noqa: E402
+from theme import BRAND, DARK  # noqa: E402
+
+st.set_page_config(page_title="Teras Pondok Kampuang", page_icon=str(ROOT / "assets" / "logo.png"), layout="wide", initial_sidebar_state="auto")
+
+
+st.session_state.setdefault("dark", False)
+IS_DARK = bool(st.session_state["dark"])
+charts.set_theme(IS_DARK)
+BRAND = DARK if IS_DARK else BRAND  # palet aktif untuk CSS
+if IS_DARK:
+    TH = dict(page="#120B08", side="#2A1710", panelbg="#1E1511", card="#2B1D16", card2="#2B1D16", pill="#2B1D16",
+              first="#D09870", firsttxt="#1A100C", btn="#2B1D16")
+else:
+    TH = dict(page="#602818", side="#602818", panelbg="#FFFDF9", card="#F3EDE4", card2="#F8F3EB", pill="#F3EDE4",
+              first="#602818", firsttxt="#FFFFFF", btn="#FFFFFF")
+P, S, LINE = BRAND["primary"], BRAND["secondary"], BRAND["line"]
+HEAD = "#602818" if not IS_DARK else "#D09870"
+st.markdown(f"""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:wght@600;700&display=swap');
+html, body, [class*="css"] {{ font-family: Inter, 'Segoe UI', sans-serif; }}
+h1, h2, h3, .kpi b, .ttl {{ font-family: Lora, Georgia, serif; }}
+.stApp {{ background: {TH['page']}; color: {BRAND['ink']}; }}
+[data-testid="stHeader"] {{ background: transparent; }}
+[data-testid="stSidebar"] {{ background: {TH['side']}; width: 300px !important; }}
+[data-testid="stSidebar"] * {{ color: #FFFFFF; }}
+[data-testid="stSidebar"] span[data-baseweb="tag"] {{ background: #D09870; }}
+[data-testid="stSidebar"] span[data-baseweb="tag"] * {{ color: #2B1D16; }}
+[data-testid="stSidebar"] .stButton button {{ background: #fff; border: 0; border-radius: 999px; padding: .55rem 1rem; font-weight: 600; }}
+[data-testid="stSidebar"] .stButton button * {{ color: #602818; }}
+[data-testid="stSidebar"] div[role="radiogroup"] {{ gap: 4px; }}
+[data-testid="stSidebar"] div[role="radiogroup"] {{ width: 100%; }}
+[data-testid="stSidebar"] div[role="radiogroup"] label {{ padding: 10px 16px; border-radius: 14px; width: 100%; cursor: pointer; }}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div {{ width: 100%; margin: 0; }}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]:hover {{ background: rgba(255,255,255,.12); }}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"] > div > div:first-child:not([data-testid]) {{ display: none; }}
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) {{ background: #fff; }}
+[data-testid="stSidebar"] div[role="radiogroup"] label:has(input:checked) * {{ color: {P}; font-weight: 700; }}
+[data-testid="stSidebar"] [data-baseweb="select"] > div, [data-testid="stSidebar"] [data-baseweb="base-input"], [data-testid="stSidebar"] [data-baseweb="input"] {{ background: rgba(255,255,255,.12) !important; border: 0 !important; border-radius: 12px !important; }}
+[data-testid="stSidebar"] [data-baseweb="select"] > div {{ max-height: 84px; overflow-y: auto; }}
+[data-testid="stSidebar"] [data-testid="stDateInput"] [role="spinbutton"], [data-testid="stSidebar"] [data-testid="stDateInput"] input, [data-testid="stSidebar"] [data-baseweb="select"] input {{ color: #2B1D16 !important; -webkit-text-fill-color: #2B1D16 !important; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] {{ background: rgba(255,255,255,.10); border: 0; border-radius: 14px; }}
+[data-testid="stSidebar"] [data-testid="stExpander"] summary {{ padding: 8px 12px; }}
+[data-testid="stSidebar"] [data-baseweb="select"] svg {{ fill: #2B1D16; }}
+[data-testid="stSidebar"] [data-testid="stImage"] {{ padding: 8px 12px 4px; }}
+.sb-h {{ font-size: .7rem; font-weight: 700; letter-spacing: .08em; opacity: .7; margin: 22px 0 8px; }}
+.bar {{ height: 4px; background: rgba(255,255,255,.28); border-radius: 4px; margin: 4px 0 10px; }}
+.bar i {{ display: block; height: 4px; background: #fff; border-radius: 4px; }}
+.block-container {{ max-width: none; margin: 14px 14px 14px 0; padding: 1.6rem 2.2rem 2rem; background: {TH['panelbg']}; border-radius: 38px; min-height: calc(100vh - 28px); }}
+.ttl {{ font-size: 2rem; font-weight: 700; color: {HEAD}; margin: 0; line-height: 1.1; }}
+.pill {{ background: {TH['pill']}; border-radius: 999px; padding: 11px 22px; font-size: .88rem; color: {BRAND['neutral']}; display: block; }}
+.sectionhead {{ font-weight: 700; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; margin: 26px 0 2px; color: {BRAND['ink']}; }}
+.pb {{ color: {BRAND['neutral']}; font-size: .75rem; font-weight: 500; margin-bottom: 6px; }}
+.qgrid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 18px 0 6px; }}
+.qc {{ position: relative; background: {TH['card']}; border-radius: 18px 18px 18px 18px; padding: 16px 18px; font-size: .86rem; line-height: 1.45; min-height: 170px; }}
+.qc::before {{ content: ""; position: absolute; left: 0; top: -9px; width: 64px; height: 12px; background: inherit; border-radius: 10px 10px 0 0; }}
+.qc.first {{ background: {TH['first']}; color: {TH['firsttxt']}; }}
+.qc .lv {{ font-weight: 700; font-size: .7rem; letter-spacing: .06em; }}
+.qc b {{ display: block; font-size: 1rem; margin: 6px 0 4px; font-family: Lora, serif; }}
+.qc .lv-kritis {{ color: {BRAND['danger']}; }} .qc .lv-waspada {{ color: {BRAND['warning']}; }}
+.qc.first .lv {{ color: {TH['firsttxt']}; }}
+.qc .pg {{ display: block; margin-top: 8px; font-size: .72rem; font-weight: 600; opacity: .75; }}
+.kpi {{ background: {TH['card']}; border-radius: 16px; padding: 12px 14px; min-height: 126px; }}
+.kpi small {{ color: {BRAND['neutral']}; font-weight: 600; display: block; min-height: 32px; line-height: 1.25; }}
+.kpi b {{ font-size: 1.2rem; display: block; margin: 4px 0; white-space: nowrap; }}
+.kpi i {{ font-style: normal; color: {BRAND['neutral']}; font-size: .74rem; display: block; }}
+.kpi u {{ text-decoration: none; font-weight: 700; font-size: .78rem; }}
+.s-bad {{ color: {BRAND['danger']}; }} .s-warn {{ color: {BRAND['warning']}; }} .s-ok {{ color: {BRAND['success']}; }} .s-dipantau, .s-netral {{ color: {BRAND['neutral']}; }}
+.alert {{ border-top: 1px solid {LINE}; padding: 10px 0; font-size: .88rem; line-height: 1.4; }}
+.alert .lv {{ font-weight: 700; font-size: .72rem; letter-spacing: .04em; }}
+.lv-kritis {{ color: {BRAND['danger']}; }} .lv-waspada {{ color: {BRAND['warning']}; }}
+.queue {{ background: {TH['card']}; border-radius: 18px; padding: 14px 18px; }}
+div[data-testid="stPlotlyChart"] {{ background: {TH['card2']}; border-radius: 18px; padding: 8px; }}
+div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ border-radius: 14px; overflow: hidden; }}
+.stDownloadButton button, .block-container .stButton button {{ border-radius: 12px; font-weight: 600; }}
+.stDownloadButton button[kind="primary"] {{ background: {HEAD}; border-color: {HEAD}; }}
+.stDownloadButton button[kind="primary"] * {{ color: {TH['firsttxt']}; }}
+.block-container .stDownloadButton button, .block-container .stButton button {{ background: {TH['btn']}; border: 1px solid {LINE}; }}
+.block-container .stDownloadButton button p {{ color: inherit; }}
+.block-container, .block-container p, .block-container label, .block-container li, .block-container h1, .block-container h2, .block-container h3, .block-container div[data-testid="stCaptionContainer"] {{ color: {BRAND['ink']}; }}
+.qc.first * {{ color: {TH['firsttxt']}; }}
+.qc.first .lv {{ color: {TH['firsttxt']}; }}
+[data-testid="stSidebar"] label[data-testid="stRadioOption"]:has(input:checked) * {{ color: #602818 !important; }}
+.block-container .stDownloadButton button[kind="primary"] {{ background: {HEAD}; border-color: {HEAD}; }}
+.block-container .stDownloadButton button[kind="primary"] * {{ color: {TH['firsttxt']} !important; }}
+div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: invert(1) hue-rotate(180deg);' if IS_DARK else ''} }}
+@media (min-width: 769px) {{
+  [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {{ display: none !important; }}
+  section[data-testid="stSidebar"] {{ transform: none !important; margin-left: 0 !important; min-width: 300px !important; visibility: visible !important; }}
+}}
+@media (max-width: 768px) {{
+  [data-testid="stExpandSidebarButton"] > * {{ display: none !important; }}
+  [data-testid="stExpandSidebarButton"] {{ width: auto !important; height: auto !important; }}
+  [data-testid="stExpandSidebarButton"]::after {{ content: "☰  Menu"; font-weight: 700; font-size: .9rem; color: {BRAND['ink']}; padding: 9px 16px; border: 1px solid {LINE}; border-radius: 12px; background: {TH['card']}; display: inline-block; }}
+}}
+@media (max-width: 768px) {{
+  .block-container {{ margin: 8px !important; padding: 3.2rem 1rem 1.5rem !important; border-radius: 24px !important; min-height: 0; }}
+  .qgrid {{ grid-template-columns: 1fr; gap: 22px; }}
+  .qc {{ min-height: 0; }}
+  .ttl {{ font-size: 1.6rem; }}
+  .pill {{ font-size: .8rem; padding: 9px 14px; }}
+  .kpi {{ min-height: 0; }}
+  .kpi b {{ white-space: normal; }}
+}}
+</style>
+""", unsafe_allow_html=True)
+
+DATA = st.cache_data(load_all)()
+DEF = default_filters(DATA)
+KOTA = DATA["branches"].set_index("branch_id").kota
+GLYPH = {"ok": "✓", "warn": "◆", "bad": "▲", "dipantau": "●", "netral": "●"}
+NAV = ["Overview", "Operasional", "Inventaris", "Keuangan & Menu"]
+NAV_ICON = {"Overview": "▦\u2003Overview", "Operasional": "◷\u2003Operasional", "Inventaris": "▤\u2003Inventaris", "Keuangan & Menu": "◈\u2003Keuangan & Menu"}
+
+
+def init_state() -> None:
+    st.session_state.setdefault("f_date", (DEF.start.date(), DEF.end.date()))
+    st.session_state.setdefault("f_cabang", list(DEF.cabang))
+    st.session_state.setdefault("f_kategori", list(DEF.kategori))
+
+
+def reset_filters() -> None:
+    st.session_state["f_date"] = (DEF.start.date(), DEF.end.date())
+    st.session_state["f_cabang"] = list(DEF.cabang)
+    st.session_state["f_kategori"] = list(DEF.kategori)
+
+
+def section(title: str, pb: str) -> None:
+    st.markdown(f'<div class="sectionhead">{title}</div><div class="pb">{pb}</div>', unsafe_allow_html=True)
+
+
+def kpi_card(label: str, value: str, target: str, key: str, raw) -> str:
+    code, text = status(key, raw)
+    return f'<div class="kpi"><small>{label}</small><b>{value}</b><i>{target}</i><u class="s-{code}">{GLYPH[code]} {text}</u></div>'
+
+
+def alert_html(a) -> str:
+    lv = "■ KRITIS" if a.level == "kritis" else "▲ WASPADA"
+    return (f'<div class="alert"><span class="lv lv-{a.level}">{lv}</span><br><b>{a.title}</b><br>{a.evidence}'
+            f'<br>Tindakan: {a.action}<br><span class="pb">Lihat grafik di halaman {a.page}</span></div>')
+
+
+def quick_card(a, first: bool) -> str:
+    lv = "■ KRITIS" if a.level == "kritis" else "▲ WASPADA"
+    return (f'<div class="qc{" first" if first else ""}"><span class="lv lv-{a.level}">{lv}</span><b>{a.title}</b>{a.evidence}'
+            f'<br>Tindakan: {a.action}<span class="pg">Halaman {a.page}</span></div>')
+
+
+init_state()
+
+# ---------------- sidebar: logo, navigasi, filter ----------------
+with st.sidebar:
+    st.image(str(ROOT / "assets" / "logo-sidebar.png"), use_container_width=True)
+    st.button("Atur ulang filter", on_click=reset_filters, use_container_width=True)
+    st.toggle("Mode gelap", key="dark")
+    st.markdown('<div class="sb-h">HALAMAN</div>', unsafe_allow_html=True)
+    PAGE = st.radio("Halaman", NAV, format_func=lambda p: NAV_ICON[p], label_visibility="collapsed", key="page")
+    st.markdown('<div class="sb-h">FILTER (BERLAKU DI SEMUA HALAMAN)</div>', unsafe_allow_html=True)
+    st.date_input("Tanggal", min_value=DEF.start.date(), max_value=DEF.end.date(), key="f_date", format="DD/MM/YYYY")
+    with st.expander(f"Cabang ({len(st.session_state['f_cabang'])} dari {len(DEF.cabang)})"):
+        st.multiselect("Cabang", options=list(DEF.cabang), format_func=lambda b: KOTA[b], key="f_cabang", label_visibility="collapsed")
+    with st.expander(f"Kategori menu ({len(st.session_state['f_kategori'])} dari {len(DEF.kategori)})"):
+        st.multiselect("Kategori menu", options=list(DEF.kategori), key="f_kategori", label_visibility="collapsed")
+
+rng = st.session_state["f_date"]
+if not isinstance(rng, (tuple, list)) or len(rng) != 2:
+    st.warning("Pilih tanggal awal dan tanggal akhir. Sementara ini seluruh periode ditampilkan.")
+    start, end = DEF.start, DEF.end
+else:
+    start, end = pd.Timestamp(rng[0]), pd.Timestamp(rng[1])
+if not st.session_state["f_cabang"] or not st.session_state["f_kategori"]:
+    st.warning("Pilih minimal satu cabang dan satu kategori menu.")
+    st.stop()
+
+F = Filters(start, end, tuple(st.session_state["f_cabang"]), tuple(st.session_state["f_kategori"]))
+AP = apply_filters(DATA, F)
+if AP["orders"].empty:
+    st.info("Tidak ada pesanan yang cocok dengan filter. Perlebar rentang tanggal atau pilih cabang dan kategori lain.")
+    st.stop()
+
+K = kpis(AP)
+ALERTS = compute_alerts(AP)
+
+with st.sidebar:
+    st.markdown('<div class="sb-h">KONDISI CEPAT</div>', unsafe_allow_html=True)
+    sk = K["stok_kritis"] / max(K["stok_total"], 1) * 100
+    st.markdown(f'Stok kritis<div class="bar"><i style="width:{sk:.0f}%"></i></div><small>{K["stok_kritis"]} dari {K["stok_total"]} item di bawah minimum</small>', unsafe_allow_html=True)
+    wv = min((K["waste"] or 0) / 10 * 100, 100)
+    st.markdown(f'<div style="margin-top:12px">Food waste</div><div class="bar"><i style="width:{wv:.0f}%"></i></div><small>{pct(K["waste"])} (batas 5%)</small>', unsafe_allow_html=True)
+
+# ---------------- bilah atas ----------------
+t1, t2, t3 = st.columns([2.2, 4, 1.3], vertical_alignment="center")
+t1.markdown(f'<div class="ttl">{PAGE}</div>', unsafe_allow_html=True)
+t2.markdown(f'<span class="pill">Menampilkan {start:%d %b} - {end:%d %b %Y} · {len(F.cabang)} cabang · {len(F.kategori)} kategori · data fiktif</span>', unsafe_allow_html=True)
+csv = AP["orders"].drop(columns=["jam", "hari"], errors="ignore").to_csv(index=False).encode("utf-8-sig")
+t3.download_button("Unduh CSV", csv, file_name="pesanan_terfilter.csv", mime="text/csv", use_container_width=True,
+                   help="Pesanan selesai sesuai filter aktif")
+
+# ---------------- Overview ----------------
+if PAGE == "Overview":
+    section("Antrean tindakan", f"{len(ALERTS)} aturan aktif dari 6")
+    if ALERTS:
+        st.markdown('<div class="qgrid">' + "".join(quick_card(a, i == 0) for i, a in enumerate(ALERTS)) + "</div>", unsafe_allow_html=True)
+    else:
+        st.success("Tidak ada tindakan hari ini. Semua aturan bisnis berada dalam batas.")
+    section("Ringkasan KPI", "Target dan status mengikuti Tabel 6 laporan")
+    cols = st.columns(7)
+    spec = [("Total Revenue", rupiah_juta(K["revenue"]), "Target +10% · Lagging", "revenue"),
+            ("Total Orders", num(K["orders"]), "Target +10% · Lagging", "orders"),
+            ("Avg. Preparation Time", num(K["prep"], 1) + " mnt" if K["prep"] else "-", "Target 8 mnt · Leading", "prep"),
+            ("Delayed Orders", pct(K["late"]), "Target < 10% · Leading", "late"),
+            ("Occupancy Rate", pct(K["occ"]), "Target 40% · Leading", "occ"),
+            ("Profit Margin", pct(K["margin"]), "Target 40% · Lagging", "margin"),
+            ("Food Waste", pct(K["waste"]), "Target < 5% · Leading", "waste")]
+    for col, (l, v, t, k) in zip(cols, spec):
+        col.markdown(kpi_card(l, v, t, k, K[k]), unsafe_allow_html=True)
+    section("Revenue harian", "PB-01 · Line chart")
+    mode = st.radio("Tampilan", ["Total", "Per cabang"], horizontal=True, label_visibility="collapsed", key="rev_mode")
+    st.plotly_chart(charts.revenue_line(AP, per_cabang=mode == "Per cabang"), use_container_width=True)
+    a, b = st.columns(2)
+    with a:
+        section("Menu terlaris (porsi terjual)", "PB-02 · Bar chart")
+        st.plotly_chart(charts.top_menu(AP), use_container_width=True)
+    with b:
+        section("Revenue per cabang", "PB-01 · Peta titik")
+        st.plotly_chart(charts.branch_map(AP), use_container_width=True)
+
+# ---------------- Operasional ----------------
+if PAGE == "Operasional":
+    st.caption("Filter kategori tidak memengaruhi heatmap okupansi.")
+    k1, k2, k3 = st.columns(3)
+    k1.markdown(kpi_card("Avg. Preparation Time", num(K["prep"], 1) + " mnt", "Target 8 mnt · Leading", "prep", K["prep"]), unsafe_allow_html=True)
+    k2.markdown(kpi_card("Delayed Orders", pct(K["late"]), "Target < 10% · Leading", "late", K["late"]), unsafe_allow_html=True)
+    k3.markdown(kpi_card("Occupancy Rate", pct(K["occ"]), "Target 40% · Leading", "occ", K["occ"]), unsafe_allow_html=True)
+    lc, rc = st.columns([2.3, 1])
+    with lc:
+        section("Kapan dan di mana meja penuh? Okupansi per zona dan jam", "PB-03, PB-06 · Heatmap")
+        st.plotly_chart(charts.occupancy_heatmap(AP), use_container_width=True)
+        section("Alur proses pesanan", "PB-12 · Diagram alur (kualitatif)")
+        sl = AP["items"].groupby("station").waktu_station_menit.mean().sort_values(ascending=False)
+        st.plotly_chart(charts.flow_diagram((sl.index[0], float(sl.iloc[0])) if len(sl) else None), use_container_width=True)
+    with rc:
+        sel = [a for a in ALERTS if a.key in ("peak", "underused", "delay")]
+        body = "".join(alert_html(a) for a in sel) or '<div class="alert">Tidak ada peringatan operasional.</div>'
+        st.markdown(f'<div class="queue"><b style="font-family:Lora,serif">Catatan dari data</b>{body}</div>', unsafe_allow_html=True)
+    a, b, c = st.columns([1.3, 1.1, 0.8])
+    with a:
+        section("Sebaran waktu persiapan", "PB-04 · Histogram")
+        st.plotly_chart(charts.prep_hist(AP), use_container_width=True)
+    with b:
+        section("Waktu per station dapur", "PB-05 · Box plot")
+        st.plotly_chart(charts.station_box(AP), use_container_width=True)
+        st.caption(f"Nilai maksimum {num(AP['items'].waktu_station_menit.max(), 1)} menit berada di luar skala grafik.")
+    with c:
+        section("Pesanan terlambat", "PB-04 · Angka ringkas")
+        od = AP["orders"]
+        lunch = od.jam.between(12, 13)
+        st.markdown(f"<div style='font-family:Lora,serif;font-size:3rem;font-weight:700'>{pct(K['late'])}</div>pesanan melewati 15 menit (batas 10%)", unsafe_allow_html=True)
+        if lunch.any() and (~lunch).any():
+            st.markdown(f"**{pct((od[lunch].waktu_persiapan_menit > 15).mean() * 100)}** pada 12.00-13.59<br>**{pct((od[~lunch].waktu_persiapan_menit > 15).mean() * 100)}** pada jam lain", unsafe_allow_html=True)
+
+# ---------------- Inventaris ----------------
+if PAGE == "Inventaris":
+    st.caption("Stok adalah data snapshot 14 hari tanpa tanggal. Filter tanggal dan kategori menu tidak berlaku di halaman ini; filter cabang berlaku.")
+    k1, k2, _ = st.columns([1, 1, 2])
+    k1.markdown(kpi_card("Item stok kritis", f"{K['stok_kritis']} dari {K['stok_total']}", "stok akhir < stok minimum", "stok", None), unsafe_allow_html=True)
+    k2.markdown(kpi_card("Food Waste", pct(K["waste"]), "Target < 5% · Leading", "waste", K["waste"]), unsafe_allow_html=True)
+    lc, rc = st.columns([2, 1])
+    with lc:
+        section("Daftar bahan yang perlu dipesan", "PB-07 · Tabel kerja")
+        inv = AP["inventory"]
+        t = inv[inv.stok_kritis].copy()
+        t["rasio"] = t.stok_akhir / t.stok_minimum
+        t = t.sort_values("rasio")
+        t["Cabang"] = t.branch_id.map(KOTA)
+        t["Kurang"] = (t.stok_minimum - t.stok_akhir).round(1)
+        t["Terbuang 14 hr (%)"] = (t.pct_terbuang * 100).round(1)
+        t.insert(0, "Pilih", [i < 3 for i in range(len(t))])
+        view = t[["Pilih", "nama_bahan", "Cabang", "stok_akhir", "stok_minimum", "Kurang", "satuan", "Terbuang 14 hr (%)"]].rename(
+            columns={"nama_bahan": "Bahan", "stok_akhir": "Stok akhir", "stok_minimum": "Minimum", "satuan": "Satuan"})
+        if view.empty:
+            st.success("Tidak ada bahan di bawah stok minimum pada cabang terpilih.")
+        else:
+            edited = st.data_editor(view, hide_index=True, use_container_width=True, disabled=[c for c in view.columns if c != "Pilih"], key="tbl_stok")
+            pick = edited[edited["Pilih"]].drop(columns=["Pilih"])
+            st.caption(f"{len(pick)} item dipilih. Draf pesanan berisi bahan terpilih beserta jumlah kekurangannya.")
+            st.download_button("Buat pesanan pengadaan (unduh draf CSV)", pick.to_csv(index=False).encode("utf-8-sig"),
+                               file_name="draf_pesanan_pengadaan.csv", mime="text/csv", type="primary", disabled=pick.empty)
+    with rc:
+        section("Food waste per bahan (batas 5%)", "PB-08 · Bar chart")
+        st.plotly_chart(charts.waste_bar(AP), use_container_width=True)
+        section("Item stok kritis per cabang", "PB-07 · Bar chart")
+        st.plotly_chart(charts.stock_by_branch(AP), use_container_width=True)
+    section("Bahan paling mendekati habis", "PB-07 · Bar chart")
+    if inv.stok_kritis.any():
+        st.plotly_chart(charts.stock_chart(AP), use_container_width=True)
+
+# ---------------- Keuangan & Menu ----------------
+if PAGE == "Keuangan & Menu":
+    m = menu_with_popularity(AP)
+    low = m[m.margin_rendah].sort_values("margin_pct")
+    share = low.porsi.sum() / m.porsi.sum() * 100 if m.porsi.sum() else 0
+    k1, k2, _ = st.columns([1, 1, 2])
+    k1.markdown(kpi_card("Profit Margin", pct(K["margin"]), "Target 40% · Lagging", "margin", K["margin"]), unsafe_allow_html=True)
+    k2.markdown(kpi_card("Menu margin < 25%", f"{len(low)} dari {len(m)}", f"{pct(share)} porsi terjual", "low", None), unsafe_allow_html=True)
+    lc, rc = st.columns([2, 1])
+    with lc:
+        section("Apakah menu laris juga menguntungkan?", "PB-10 · Scatter plot")
+        st.plotly_chart(charts.menu_scatter(AP), use_container_width=True)
+    with rc:
+        section(f"{len(low)} menu bermargin di bawah 25%", "PB-09 · Tabel")
+        if low.empty:
+            st.success("Tidak ada menu bermargin di bawah 25% pada kategori terpilih.")
+        else:
+            tab = pd.DataFrame({"Menu": low.nama_menu, "Harga": low.harga_jual.map(rupiah), "Margin": (low.margin_pct * 100).map(lambda v: pct(v)), "Porsi": low.porsi.map(num)})
+            st.dataframe(tab, hide_index=True, use_container_width=True)
+            st.download_button("Tinjau harga: unduh daftar menu (CSV)", low[["nama_menu", "kategori", "harga_jual", "food_cost", "margin_pct", "porsi"]].to_csv(index=False).encode("utf-8-sig"),
+                               file_name="menu_margin_rendah.csv", mime="text/csv", type="primary")
+    a, b, c = st.columns([1.5, 1, 1.2])
+    with a:
+        section("Kata yang sering muncul di ulasan", "PB-11 · Word cloud (kualitatif)")
+        img = charts.wordcloud_image(AP["feedback"])
+        if img is not None:
+            st.image(img, use_container_width=True)
+            st.caption("Merah = keluhan. Ukuran = frekuensi di ulasan.")
+        else:
+            st.info("Tidak ada ulasan pada filter ini.")
+    with b:
+        section("Distribusi rating", "PB-11 · Bar chart")
+        st.plotly_chart(charts.rating_bar(AP), use_container_width=True)
+        if len(AP["feedback"]):
+            st.caption(f"Rata-rata rating {num(AP['feedback'].rating.mean(), 1)} dari {num(len(AP['feedback']))} ulasan.")
+    with c:
+        section("Keluhan terbanyak", "PB-11 · Daftar")
+        st.dataframe(charts.top_complaints(AP["feedback"]), hide_index=True, use_container_width=True)

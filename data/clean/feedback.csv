@@ -1,0 +1,1923 @@
+order_id,rating,ulasan,branch_id,terlambat
+1,5,Suasana teras nyaman dan sejuk,BR02,False
+7,4,Teh talua hangat dan khas. Gorengan terlalu lama keluar dari dapur,BR01,False
+9,3,Teras terlalu panas pada siang hari,BR02,False
+13,5,Ayam pop gurih dan sambalnya enak,BR04,False
+15,5,Rendangnya empuk dan bumbunya meresap,BR03,True
+18,4,Pelayanan ramah dan cepat,BR03,False
+20,5,Porsi pas dan harga sesuai,BR03,False
+24,4,Teh talua hangat dan khas,BR02,False
+26,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+27,5,Pondok kayunya bersih dan terasa seperti di kampung. Harga agak mahal untuk porsinya,BR04,False
+30,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+31,5,Pelayanan ramah dan cepat,BR01,False
+32,4,Sambalnya mantap dan pedasnya pas,BR04,False
+33,1,Dendeng kurang panas saat disajikan,BR01,True
+34,1,Antrean pembayaran panjang. Teh talua hangat dan khas,BR02,False
+45,5,Teh talua hangat dan khas,BR04,False
+46,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+47,5,Ayam pop gurih dan sambalnya enak,BR03,False
+49,3,Gorengan terlalu lama keluar dari dapur. Sambalnya mantap dan pedasnya pas,BR02,False
+50,5,Teh talua hangat dan khas. Pondok penuh dan harus menunggu lama,BR04,True
+53,2,Harga agak mahal untuk porsinya,BR04,False
+54,2,Harga agak mahal untuk porsinya,BR02,True
+59,2,Teras terlalu panas pada siang hari,BR02,False
+61,4,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR04,False
+64,3,Menu kehabisan padahal masih sore,BR02,False
+66,5,Pelayanan ramah dan cepat,BR01,False
+68,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+70,5,Suasana teras nyaman dan sejuk,BR02,False
+71,5,Ayam pop gurih dan sambalnya enak,BR04,False
+72,5,Teh talua hangat dan khas,BR02,False
+73,4,Sambalnya mantap dan pedasnya pas,BR02,False
+76,3,Teras terlalu panas pada siang hari,BR03,True
+78,4,Pelayanan ramah dan cepat,BR01,False
+79,4,Rendangnya empuk dan bumbunya meresap. Teras terlalu panas pada siang hari,BR04,False
+82,5,Sambalnya mantap dan pedasnya pas,BR01,False
+83,2,Teras terlalu panas pada siang hari,BR02,True
+85,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+87,5,Sambalnya mantap dan pedasnya pas,BR04,False
+91,2,Dendeng kurang panas saat disajikan,BR04,False
+94,3,Harga agak mahal untuk porsinya,BR02,True
+96,3,Gorengan terlalu lama keluar dari dapur. Sambalnya mantap dan pedasnya pas,BR04,False
+97,5,Suasana teras nyaman dan sejuk,BR04,False
+99,4,Sambalnya mantap dan pedasnya pas,BR02,False
+100,5,Teh talua hangat dan khas,BR01,False
+103,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+104,5,Pelayanan ramah dan cepat,BR02,False
+106,5,Ayam pop gurih dan sambalnya enak,BR04,False
+107,5,Teh talua hangat dan khas,BR02,False
+110,3,Gorengan terlalu lama keluar dari dapur. Sambalnya mantap dan pedasnya pas,BR04,True
+112,4,Ayam pop gurih dan sambalnya enak,BR01,False
+113,5,Porsi pas dan harga sesuai,BR01,False
+115,3,Pesanan datang terlalu lama saat jam makan siang,BR03,False
+117,5,Ayam pop gurih dan sambalnya enak,BR02,False
+125,5,Pelayanan ramah dan cepat,BR01,False
+126,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+127,4,Teh talua hangat dan khas,BR01,False
+129,5,Pondok kayunya bersih dan terasa seperti di kampung. Teras terlalu panas pada siang hari,BR04,False
+137,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR01,False
+139,4,Sambalnya mantap dan pedasnya pas,BR02,False
+140,3,Teras terlalu panas pada siang hari,BR01,False
+144,4,Pelayanan ramah dan cepat,BR04,False
+146,5,Ayam pop gurih dan sambalnya enak,BR03,False
+149,5,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR04,False
+154,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+155,3,Dendeng kurang panas saat disajikan. Porsi pas dan harga sesuai,BR02,True
+156,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+157,5,Porsi pas dan harga sesuai,BR02,False
+161,4,Sambalnya mantap dan pedasnya pas,BR03,False
+162,5,Ayam pop gurih dan sambalnya enak,BR02,False
+172,4,Rendangnya empuk dan bumbunya meresap. Antrean pembayaran panjang,BR01,False
+174,4,Ayam pop gurih dan sambalnya enak,BR02,False
+177,5,Sambalnya mantap dan pedasnya pas,BR02,False
+180,4,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+181,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+182,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+184,3,Pondok penuh dan harus menunggu lama,BR01,False
+186,5,Suasana teras nyaman dan sejuk,BR02,True
+187,5,Porsi pas dan harga sesuai,BR01,False
+188,1,Gorengan terlalu lama keluar dari dapur,BR04,False
+191,4,Teh talua hangat dan khas,BR03,False
+192,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+196,3,Pesanan datang terlalu lama saat jam makan siang,BR03,True
+199,5,Ayam pop gurih dan sambalnya enak,BR01,False
+201,5,Sambalnya mantap dan pedasnya pas,BR04,False
+203,5,Porsi pas dan harga sesuai,BR01,False
+205,4,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR04,False
+208,2,Teras terlalu panas pada siang hari. Porsi pas dan harga sesuai,BR01,True
+209,5,Porsi pas dan harga sesuai,BR02,False
+213,4,Teh talua hangat dan khas. Harga agak mahal untuk porsinya,BR02,False
+215,3,Pondok penuh dan harus menunggu lama,BR04,False
+219,5,Suasana teras nyaman dan sejuk,BR01,False
+220,4,Teh talua hangat dan khas. Gorengan terlalu lama keluar dari dapur,BR01,False
+222,5,Ayam pop gurih dan sambalnya enak,BR03,False
+225,5,Teh talua hangat dan khas,BR03,False
+228,5,Teh talua hangat dan khas. Pondok penuh dan harus menunggu lama,BR02,False
+229,4,Rendangnya empuk dan bumbunya meresap. Dendeng kurang panas saat disajikan,BR02,False
+231,5,Porsi pas dan harga sesuai,BR04,False
+232,4,Sambalnya mantap dan pedasnya pas,BR03,False
+233,4,Porsi pas dan harga sesuai. Harga agak mahal untuk porsinya,BR03,False
+238,2,Harga agak mahal untuk porsinya,BR02,False
+240,1,Antrean pembayaran panjang,BR02,False
+241,5,Ayam pop gurih dan sambalnya enak,BR01,False
+244,4,Teh talua hangat dan khas. Harga agak mahal untuk porsinya,BR01,False
+249,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+250,5,Suasana teras nyaman dan sejuk,BR03,False
+251,4,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR01,True
+257,4,Pelayanan ramah dan cepat,BR03,False
+259,5,Rendangnya empuk dan bumbunya meresap,BR02,True
+260,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+263,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+264,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+266,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+268,5,Ayam pop gurih dan sambalnya enak,BR01,False
+269,1,Antrean pembayaran panjang,BR04,False
+276,4,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR01,False
+279,4,Sambalnya mantap dan pedasnya pas,BR03,False
+280,4,Ayam pop gurih dan sambalnya enak,BR04,False
+283,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+287,5,Teh talua hangat dan khas,BR02,False
+289,4,Ayam pop gurih dan sambalnya enak,BR04,False
+292,5,Suasana teras nyaman dan sejuk,BR04,False
+296,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+299,4,Ayam pop gurih dan sambalnya enak,BR01,False
+300,2,Harga agak mahal untuk porsinya,BR02,True
+301,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+302,5,Porsi pas dan harga sesuai,BR01,False
+303,5,Pelayanan ramah dan cepat,BR02,False
+304,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+306,5,Teh talua hangat dan khas,BR04,False
+308,5,Ayam pop gurih dan sambalnya enak,BR02,False
+309,5,Sambalnya mantap dan pedasnya pas,BR02,False
+310,5,Teh talua hangat dan khas,BR02,False
+311,5,Pelayanan ramah dan cepat,BR03,False
+313,4,Porsi pas dan harga sesuai,BR01,False
+320,3,Gorengan terlalu lama keluar dari dapur,BR02,False
+323,3,Menu kehabisan padahal masih sore,BR02,False
+324,3,Antrean pembayaran panjang. Sambalnya mantap dan pedasnya pas,BR01,False
+329,4,Sambalnya mantap dan pedasnya pas,BR03,False
+330,4,Sambalnya mantap dan pedasnya pas,BR04,False
+333,4,Pondok kayunya bersih dan terasa seperti di kampung. Pondok penuh dan harus menunggu lama,BR02,False
+336,5,Sambalnya mantap dan pedasnya pas,BR03,False
+337,5,Pelayanan ramah dan cepat,BR02,False
+339,5,Pondok kayunya bersih dan terasa seperti di kampung. Dendeng kurang panas saat disajikan,BR03,False
+340,2,Pondok penuh dan harus menunggu lama. Teh talua hangat dan khas,BR04,True
+344,4,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+346,5,Porsi pas dan harga sesuai,BR01,False
+347,5,Ayam pop gurih dan sambalnya enak,BR03,False
+348,4,Pelayanan ramah dan cepat,BR01,False
+352,4,Sambalnya mantap dan pedasnya pas,BR02,False
+358,5,Teh talua hangat dan khas,BR04,False
+362,5,Ayam pop gurih dan sambalnya enak,BR04,False
+366,5,Suasana teras nyaman dan sejuk,BR02,False
+367,5,Porsi pas dan harga sesuai. Antrean pembayaran panjang,BR03,False
+369,4,Teh talua hangat dan khas. Pondok penuh dan harus menunggu lama,BR04,False
+370,5,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+372,5,Pelayanan ramah dan cepat,BR01,False
+374,4,Suasana teras nyaman dan sejuk,BR04,False
+376,5,Teh talua hangat dan khas,BR03,True
+382,4,Pelayanan ramah dan cepat,BR04,False
+383,4,Pondok kayunya bersih dan terasa seperti di kampung. Teras terlalu panas pada siang hari,BR02,False
+384,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+387,5,Suasana teras nyaman dan sejuk,BR04,False
+389,5,Teh talua hangat dan khas,BR02,False
+392,3,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+394,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR02,False
+398,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+399,5,Pelayanan ramah dan cepat,BR02,False
+404,5,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR01,False
+410,5,Pelayanan ramah dan cepat,BR01,False
+413,5,Suasana teras nyaman dan sejuk. Teras terlalu panas pada siang hari,BR01,False
+414,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+419,4,Pelayanan ramah dan cepat,BR01,True
+425,2,Harga agak mahal untuk porsinya,BR01,True
+427,5,Teh talua hangat dan khas,BR01,False
+428,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+430,5,Suasana teras nyaman dan sejuk,BR02,False
+431,5,Ayam pop gurih dan sambalnya enak,BR02,False
+433,5,Ayam pop gurih dan sambalnya enak,BR03,False
+434,4,Sambalnya mantap dan pedasnya pas,BR02,False
+436,4,Teh talua hangat dan khas,BR04,False
+438,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+440,5,Rendangnya empuk dan bumbunya meresap. Harga agak mahal untuk porsinya,BR02,False
+441,4,Sambalnya mantap dan pedasnya pas,BR03,False
+444,2,Menu kehabisan padahal masih sore,BR01,False
+447,1,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR02,False
+448,5,Porsi pas dan harga sesuai,BR01,False
+450,5,Suasana teras nyaman dan sejuk,BR03,False
+451,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+454,3,Dendeng kurang panas saat disajikan. Sambalnya mantap dan pedasnya pas,BR02,False
+456,2,Dendeng kurang panas saat disajikan. Rendangnya empuk dan bumbunya meresap,BR02,False
+457,5,Porsi pas dan harga sesuai,BR01,False
+458,5,Teh talua hangat dan khas,BR02,False
+461,4,Pelayanan ramah dan cepat,BR01,False
+462,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+464,1,Menu kehabisan padahal masih sore. Teh talua hangat dan khas,BR03,True
+468,2,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+469,5,Sambalnya mantap dan pedasnya pas. Pondok penuh dan harus menunggu lama,BR01,False
+471,4,Ayam pop gurih dan sambalnya enak,BR01,True
+476,2,Pondok penuh dan harus menunggu lama. Teh talua hangat dan khas,BR02,False
+480,5,Ayam pop gurih dan sambalnya enak,BR04,False
+482,5,Sambalnya mantap dan pedasnya pas,BR03,False
+484,5,Porsi pas dan harga sesuai,BR01,False
+487,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+490,2,Teras terlalu panas pada siang hari. Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+491,2,Pondok penuh dan harus menunggu lama,BR02,True
+498,4,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR01,False
+499,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+506,5,Suasana teras nyaman dan sejuk,BR02,False
+510,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+512,5,Suasana teras nyaman dan sejuk,BR03,False
+515,4,Sambalnya mantap dan pedasnya pas,BR02,False
+516,4,Porsi pas dan harga sesuai,BR04,False
+519,4,Sambalnya mantap dan pedasnya pas. Harga agak mahal untuk porsinya,BR02,False
+520,5,Sambalnya mantap dan pedasnya pas,BR01,False
+522,4,Porsi pas dan harga sesuai,BR02,False
+523,4,Pondok kayunya bersih dan terasa seperti di kampung. Gorengan terlalu lama keluar dari dapur,BR01,False
+527,4,Pelayanan ramah dan cepat,BR01,False
+528,4,Teh talua hangat dan khas,BR01,False
+529,5,Ayam pop gurih dan sambalnya enak,BR02,False
+530,5,Sambalnya mantap dan pedasnya pas. Gorengan terlalu lama keluar dari dapur,BR04,False
+533,4,Ayam pop gurih dan sambalnya enak,BR01,False
+539,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+540,4,Pondok kayunya bersih dan terasa seperti di kampung. Teras terlalu panas pada siang hari,BR01,False
+549,4,Porsi pas dan harga sesuai,BR02,False
+552,5,Porsi pas dan harga sesuai,BR01,False
+554,5,Sambalnya mantap dan pedasnya pas,BR02,False
+555,4,Pelayanan ramah dan cepat,BR01,False
+556,4,Porsi pas dan harga sesuai,BR04,False
+557,5,Sambalnya mantap dan pedasnya pas,BR02,False
+560,4,Ayam pop gurih dan sambalnya enak,BR03,False
+562,2,Pondok penuh dan harus menunggu lama. Rendangnya empuk dan bumbunya meresap,BR01,True
+566,5,Ayam pop gurih dan sambalnya enak,BR01,False
+571,5,Sambalnya mantap dan pedasnya pas. Pondok penuh dan harus menunggu lama,BR01,False
+572,5,Pondok kayunya bersih dan terasa seperti di kampung. Antrean pembayaran panjang,BR02,False
+573,5,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+576,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+577,5,Sambalnya mantap dan pedasnya pas,BR01,False
+579,4,Ayam pop gurih dan sambalnya enak,BR02,False
+584,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+587,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+588,5,Sambalnya mantap dan pedasnya pas,BR03,False
+590,5,Teh talua hangat dan khas,BR03,False
+591,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+596,4,Suasana teras nyaman dan sejuk,BR03,False
+599,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+600,5,Teh talua hangat dan khas,BR03,False
+601,5,Pondok kayunya bersih dan terasa seperti di kampung. Antrean pembayaran panjang,BR03,False
+605,4,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR03,False
+607,5,Suasana teras nyaman dan sejuk,BR03,False
+609,5,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR02,False
+612,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+617,4,Sambalnya mantap dan pedasnya pas,BR02,True
+619,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+621,1,Harga agak mahal untuk porsinya,BR01,True
+622,4,Ayam pop gurih dan sambalnya enak,BR01,False
+625,4,Sambalnya mantap dan pedasnya pas,BR01,False
+627,5,Pelayanan ramah dan cepat,BR03,False
+628,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+634,5,Ayam pop gurih dan sambalnya enak,BR03,False
+636,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+641,5,Pelayanan ramah dan cepat,BR02,False
+643,4,Sambalnya mantap dan pedasnya pas,BR04,False
+644,5,Suasana teras nyaman dan sejuk,BR03,False
+645,1,Teras terlalu panas pada siang hari,BR04,True
+647,4,Porsi pas dan harga sesuai,BR01,False
+648,2,Menu kehabisan padahal masih sore,BR04,False
+649,3,Harga agak mahal untuk porsinya,BR03,False
+650,5,Suasana teras nyaman dan sejuk,BR03,False
+656,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+662,5,Porsi pas dan harga sesuai,BR02,False
+665,5,Teh talua hangat dan khas,BR02,False
+666,5,Teh talua hangat dan khas,BR02,False
+670,3,Antrean pembayaran panjang,BR02,True
+673,5,Rendangnya empuk dan bumbunya meresap,BR04,True
+675,5,Teh talua hangat dan khas. Antrean pembayaran panjang,BR02,False
+677,4,Pondok kayunya bersih dan terasa seperti di kampung. Dendeng kurang panas saat disajikan,BR04,False
+679,1,Pondok penuh dan harus menunggu lama. Suasana teras nyaman dan sejuk,BR01,True
+681,4,Pelayanan ramah dan cepat,BR03,False
+682,3,Teras terlalu panas pada siang hari,BR04,True
+684,5,Teh talua hangat dan khas,BR01,False
+689,5,Ayam pop gurih dan sambalnya enak,BR02,False
+692,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+694,3,Pesanan datang terlalu lama saat jam makan siang,BR02,False
+701,5,Porsi pas dan harga sesuai,BR04,False
+702,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+703,5,Pelayanan ramah dan cepat,BR01,False
+704,4,Porsi pas dan harga sesuai,BR02,False
+705,5,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR03,True
+706,2,Menu kehabisan padahal masih sore. Suasana teras nyaman dan sejuk,BR04,True
+707,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+708,5,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR02,False
+715,3,Gorengan terlalu lama keluar dari dapur,BR02,True
+716,4,Ayam pop gurih dan sambalnya enak,BR03,False
+718,3,Pondok penuh dan harus menunggu lama,BR02,False
+720,4,Sambalnya mantap dan pedasnya pas,BR01,False
+730,4,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR02,False
+733,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+737,4,Teh talua hangat dan khas,BR01,False
+744,5,Ayam pop gurih dan sambalnya enak,BR04,False
+746,5,Porsi pas dan harga sesuai,BR03,False
+747,5,Ayam pop gurih dan sambalnya enak,BR02,False
+751,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+753,3,Antrean pembayaran panjang,BR02,True
+755,5,Sambalnya mantap dan pedasnya pas,BR03,False
+757,4,Sambalnya mantap dan pedasnya pas,BR02,False
+759,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+760,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+762,5,Sambalnya mantap dan pedasnya pas,BR01,False
+768,5,Suasana teras nyaman dan sejuk,BR01,False
+770,3,Antrean pembayaran panjang,BR04,False
+772,1,Pondok penuh dan harus menunggu lama. Teh talua hangat dan khas,BR01,True
+774,5,Suasana teras nyaman dan sejuk,BR02,False
+777,5,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR01,True
+778,5,Teh talua hangat dan khas,BR02,False
+781,3,Pesanan datang terlalu lama saat jam makan siang,BR02,False
+782,3,Menu kehabisan padahal masih sore,BR01,True
+785,2,Antrean pembayaran panjang,BR02,False
+787,5,Porsi pas dan harga sesuai,BR03,False
+790,3,Dendeng kurang panas saat disajikan,BR01,False
+791,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+792,5,Suasana teras nyaman dan sejuk,BR02,True
+804,4,Teh talua hangat dan khas,BR04,False
+811,5,Sambalnya mantap dan pedasnya pas,BR01,False
+813,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+815,5,Pelayanan ramah dan cepat,BR01,False
+817,4,Suasana teras nyaman dan sejuk,BR03,False
+818,5,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR03,False
+822,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+824,5,Suasana teras nyaman dan sejuk,BR04,False
+826,4,Pondok kayunya bersih dan terasa seperti di kampung. Gorengan terlalu lama keluar dari dapur,BR03,False
+828,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+829,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+830,5,Suasana teras nyaman dan sejuk,BR03,False
+831,5,Suasana teras nyaman dan sejuk,BR02,False
+833,5,Porsi pas dan harga sesuai,BR04,False
+835,3,Menu kehabisan padahal masih sore,BR03,True
+837,5,Pelayanan ramah dan cepat,BR01,False
+838,5,Pelayanan ramah dan cepat,BR01,False
+839,5,Teh talua hangat dan khas,BR03,False
+840,2,Menu kehabisan padahal masih sore,BR02,True
+846,5,Ayam pop gurih dan sambalnya enak,BR03,False
+847,4,Teh talua hangat dan khas,BR02,False
+848,5,Rendangnya empuk dan bumbunya meresap. Teras terlalu panas pada siang hari,BR02,False
+859,5,Pelayanan ramah dan cepat,BR02,True
+860,5,Pelayanan ramah dan cepat,BR02,False
+862,2,Antrean pembayaran panjang,BR03,True
+865,4,Pelayanan ramah dan cepat,BR01,False
+867,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR04,False
+870,4,Pelayanan ramah dan cepat,BR01,False
+871,5,Teh talua hangat dan khas,BR04,False
+873,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+874,4,Suasana teras nyaman dan sejuk,BR03,False
+875,5,Porsi pas dan harga sesuai,BR04,False
+889,4,Teh talua hangat dan khas,BR04,False
+891,3,Gorengan terlalu lama keluar dari dapur,BR03,True
+893,4,Ayam pop gurih dan sambalnya enak,BR01,False
+896,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+898,5,Pondok kayunya bersih dan terasa seperti di kampung. Gorengan terlalu lama keluar dari dapur,BR02,False
+899,5,Sambalnya mantap dan pedasnya pas,BR01,False
+900,4,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR04,False
+904,3,Teras terlalu panas pada siang hari,BR02,True
+906,4,Sambalnya mantap dan pedasnya pas. Dendeng kurang panas saat disajikan,BR01,False
+912,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+914,4,Sambalnya mantap dan pedasnya pas,BR01,False
+917,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+923,4,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR02,False
+924,5,Suasana teras nyaman dan sejuk,BR03,False
+925,2,Menu kehabisan padahal masih sore,BR01,False
+929,4,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR01,True
+932,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR03,False
+933,4,Suasana teras nyaman dan sejuk,BR04,False
+934,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+939,5,Suasana teras nyaman dan sejuk,BR03,False
+943,5,Rendangnya empuk dan bumbunya meresap. Teras terlalu panas pada siang hari,BR03,False
+944,5,Porsi pas dan harga sesuai. Pondok penuh dan harus menunggu lama,BR02,False
+946,2,Menu kehabisan padahal masih sore,BR02,True
+947,5,Ayam pop gurih dan sambalnya enak,BR02,False
+948,4,Pelayanan ramah dan cepat,BR04,False
+951,5,Pelayanan ramah dan cepat,BR01,False
+961,5,Suasana teras nyaman dan sejuk,BR03,False
+962,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+966,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,True
+967,4,Porsi pas dan harga sesuai,BR02,True
+968,4,Ayam pop gurih dan sambalnya enak,BR03,False
+974,5,Suasana teras nyaman dan sejuk. Menu kehabisan padahal masih sore,BR04,False
+978,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+981,1,Gorengan terlalu lama keluar dari dapur. Pelayanan ramah dan cepat,BR04,False
+982,4,Teh talua hangat dan khas,BR03,False
+985,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+986,5,Porsi pas dan harga sesuai,BR03,False
+995,4,Porsi pas dan harga sesuai,BR03,False
+997,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR01,False
+1001,5,Porsi pas dan harga sesuai,BR03,False
+1005,5,Pelayanan ramah dan cepat,BR02,False
+1007,5,Suasana teras nyaman dan sejuk,BR01,False
+1014,3,Menu kehabisan padahal masih sore,BR02,True
+1015,2,Teras terlalu panas pada siang hari,BR01,True
+1016,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1017,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1029,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR01,False
+1033,3,Harga agak mahal untuk porsinya,BR02,False
+1035,4,Teh talua hangat dan khas,BR04,True
+1038,3,Pondok penuh dan harus menunggu lama,BR02,False
+1040,3,Pondok penuh dan harus menunggu lama,BR03,False
+1042,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+1045,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+1049,5,Ayam pop gurih dan sambalnya enak,BR03,False
+1056,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1057,5,Porsi pas dan harga sesuai,BR03,False
+1059,1,Gorengan terlalu lama keluar dari dapur,BR03,False
+1061,5,Suasana teras nyaman dan sejuk,BR01,True
+1063,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1064,4,Teh talua hangat dan khas,BR02,False
+1066,5,Sambalnya mantap dan pedasnya pas,BR01,False
+1068,3,Antrean pembayaran panjang,BR02,False
+1072,3,Antrean pembayaran panjang,BR04,False
+1073,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1074,5,Ayam pop gurih dan sambalnya enak,BR02,False
+1079,2,Gorengan terlalu lama keluar dari dapur,BR03,False
+1082,4,Pelayanan ramah dan cepat,BR04,False
+1083,4,Pelayanan ramah dan cepat,BR03,False
+1085,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1089,2,Pondok penuh dan harus menunggu lama,BR02,True
+1091,5,Teh talua hangat dan khas,BR02,False
+1093,4,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR01,False
+1094,2,Menu kehabisan padahal masih sore,BR01,False
+1097,5,Ayam pop gurih dan sambalnya enak,BR03,False
+1098,3,Harga agak mahal untuk porsinya,BR02,True
+1099,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1103,2,Pondok penuh dan harus menunggu lama,BR03,True
+1106,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+1110,4,Pelayanan ramah dan cepat,BR03,False
+1113,5,Ayam pop gurih dan sambalnya enak,BR04,False
+1115,3,Dendeng kurang panas saat disajikan,BR01,True
+1116,4,Ayam pop gurih dan sambalnya enak,BR01,False
+1117,5,Sambalnya mantap dan pedasnya pas,BR02,True
+1126,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1130,3,Antrean pembayaran panjang,BR01,True
+1131,5,Suasana teras nyaman dan sejuk,BR04,False
+1132,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1136,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1137,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1138,5,Teh talua hangat dan khas,BR02,False
+1139,4,Porsi pas dan harga sesuai,BR02,False
+1144,5,Sambalnya mantap dan pedasnya pas,BR03,False
+1145,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1146,5,Teh talua hangat dan khas,BR02,False
+1147,5,Teh talua hangat dan khas,BR01,False
+1149,5,Rendangnya empuk dan bumbunya meresap. Dendeng kurang panas saat disajikan,BR03,False
+1151,4,Porsi pas dan harga sesuai. Gorengan terlalu lama keluar dari dapur,BR03,False
+1153,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1156,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+1157,5,Teh talua hangat dan khas,BR04,True
+1158,5,Teh talua hangat dan khas. Menu kehabisan padahal masih sore,BR04,False
+1159,4,Porsi pas dan harga sesuai,BR03,False
+1160,2,Antrean pembayaran panjang,BR01,False
+1162,5,Suasana teras nyaman dan sejuk,BR01,False
+1166,5,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR01,False
+1169,4,Teh talua hangat dan khas,BR03,False
+1171,4,Pelayanan ramah dan cepat,BR02,False
+1172,5,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR02,False
+1173,4,Suasana teras nyaman dan sejuk,BR03,True
+1178,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+1181,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1186,5,Teh talua hangat dan khas,BR03,False
+1187,5,Sambalnya mantap dan pedasnya pas. Dendeng kurang panas saat disajikan,BR04,False
+1189,4,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR03,False
+1192,5,Ayam pop gurih dan sambalnya enak,BR04,False
+1195,5,Teh talua hangat dan khas,BR03,False
+1201,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+1202,5,Porsi pas dan harga sesuai,BR02,True
+1203,4,Teh talua hangat dan khas,BR04,False
+1205,5,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR02,False
+1207,5,Teh talua hangat dan khas. Menu kehabisan padahal masih sore,BR02,False
+1208,3,Menu kehabisan padahal masih sore,BR03,True
+1209,4,Sambalnya mantap dan pedasnya pas,BR02,True
+1213,5,Sambalnya mantap dan pedasnya pas,BR01,False
+1215,3,Teras terlalu panas pada siang hari,BR01,True
+1217,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1218,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1219,3,Harga agak mahal untuk porsinya. Porsi pas dan harga sesuai,BR01,False
+1220,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1221,2,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+1223,4,Pelayanan ramah dan cepat. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+1225,5,Pelayanan ramah dan cepat,BR02,False
+1226,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1229,3,Pondok penuh dan harus menunggu lama,BR03,False
+1232,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1233,2,Pondok penuh dan harus menunggu lama. Ayam pop gurih dan sambalnya enak,BR01,False
+1234,5,Pelayanan ramah dan cepat,BR03,False
+1235,4,Porsi pas dan harga sesuai,BR02,False
+1239,5,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR04,False
+1244,3,Menu kehabisan padahal masih sore,BR02,False
+1245,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1248,5,Teh talua hangat dan khas,BR02,False
+1252,5,Ayam pop gurih dan sambalnya enak. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+1255,2,Pondok penuh dan harus menunggu lama,BR01,True
+1257,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1258,5,Suasana teras nyaman dan sejuk,BR03,True
+1259,5,Pelayanan ramah dan cepat. Antrean pembayaran panjang,BR04,False
+1260,2,Teras terlalu panas pada siang hari,BR01,True
+1261,5,Teh talua hangat dan khas,BR02,False
+1263,4,Porsi pas dan harga sesuai. Harga agak mahal untuk porsinya,BR01,False
+1264,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+1268,5,Pondok kayunya bersih dan terasa seperti di kampung. Teras terlalu panas pada siang hari,BR03,False
+1269,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1270,5,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+1272,4,Teh talua hangat dan khas,BR02,False
+1273,3,Pesanan datang terlalu lama saat jam makan siang,BR03,True
+1274,3,Gorengan terlalu lama keluar dari dapur,BR03,True
+1275,5,Suasana teras nyaman dan sejuk,BR01,False
+1276,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1279,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1283,5,Pelayanan ramah dan cepat,BR01,False
+1284,2,Antrean pembayaran panjang,BR02,False
+1285,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1286,5,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR04,False
+1290,2,Gorengan terlalu lama keluar dari dapur. Sambalnya mantap dan pedasnya pas,BR03,False
+1292,2,Harga agak mahal untuk porsinya. Pelayanan ramah dan cepat,BR01,False
+1302,5,Ayam pop gurih dan sambalnya enak,BR04,False
+1304,3,Menu kehabisan padahal masih sore,BR01,False
+1306,4,Teh talua hangat dan khas,BR02,False
+1307,4,Sambalnya mantap dan pedasnya pas,BR04,False
+1310,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1311,5,Porsi pas dan harga sesuai,BR02,False
+1313,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR02,False
+1314,4,Suasana teras nyaman dan sejuk,BR04,False
+1318,4,Suasana teras nyaman dan sejuk,BR01,False
+1321,5,Pelayanan ramah dan cepat,BR02,False
+1323,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1329,4,Pelayanan ramah dan cepat. Antrean pembayaran panjang,BR03,False
+1332,3,Pesanan datang terlalu lama saat jam makan siang,BR02,True
+1340,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1341,5,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+1344,5,Sambalnya mantap dan pedasnya pas,BR04,False
+1345,5,Teh talua hangat dan khas,BR02,False
+1347,5,Teh talua hangat dan khas,BR02,False
+1350,4,Porsi pas dan harga sesuai,BR04,False
+1351,5,Ayam pop gurih dan sambalnya enak,BR03,False
+1356,4,Ayam pop gurih dan sambalnya enak,BR02,False
+1359,1,Harga agak mahal untuk porsinya,BR01,False
+1363,5,Porsi pas dan harga sesuai,BR02,False
+1368,4,Suasana teras nyaman dan sejuk,BR04,True
+1370,5,Porsi pas dan harga sesuai,BR01,False
+1376,2,Pondok penuh dan harus menunggu lama,BR02,False
+1377,3,Pondok penuh dan harus menunggu lama,BR01,False
+1378,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+1385,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1391,4,Teh talua hangat dan khas,BR01,False
+1392,5,Pelayanan ramah dan cepat,BR01,False
+1395,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1397,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1401,5,Suasana teras nyaman dan sejuk,BR01,False
+1402,5,Teh talua hangat dan khas,BR01,False
+1407,4,Pelayanan ramah dan cepat,BR01,False
+1408,5,Pelayanan ramah dan cepat,BR04,False
+1413,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1417,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1418,5,Suasana teras nyaman dan sejuk,BR01,False
+1419,5,Ayam pop gurih dan sambalnya enak,BR04,False
+1423,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1427,5,Porsi pas dan harga sesuai. Teras terlalu panas pada siang hari,BR03,False
+1428,4,Sambalnya mantap dan pedasnya pas,BR04,False
+1431,3,Pesanan datang terlalu lama saat jam makan siang,BR02,True
+1432,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+1434,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1435,4,Teh talua hangat dan khas,BR02,False
+1448,4,Porsi pas dan harga sesuai,BR01,False
+1449,3,Menu kehabisan padahal masih sore. Pondok kayunya bersih dan terasa seperti di kampung,BR04,True
+1450,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1454,5,Pelayanan ramah dan cepat,BR03,False
+1455,5,Porsi pas dan harga sesuai,BR04,False
+1459,5,Porsi pas dan harga sesuai,BR02,True
+1463,5,Suasana teras nyaman dan sejuk,BR01,False
+1464,5,Teh talua hangat dan khas,BR01,False
+1468,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1469,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1470,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1474,4,Pelayanan ramah dan cepat,BR04,False
+1476,4,Suasana teras nyaman dan sejuk,BR04,False
+1477,5,Pelayanan ramah dan cepat,BR03,False
+1478,3,Antrean pembayaran panjang,BR02,True
+1481,5,Teh talua hangat dan khas,BR02,False
+1482,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+1483,5,Porsi pas dan harga sesuai. Antrean pembayaran panjang,BR03,False
+1484,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1486,5,Pelayanan ramah dan cepat,BR02,False
+1489,5,Porsi pas dan harga sesuai,BR01,False
+1491,5,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+1493,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1494,5,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR04,True
+1495,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1501,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+1505,2,Dendeng kurang panas saat disajikan,BR03,False
+1508,4,Porsi pas dan harga sesuai,BR04,False
+1511,5,Pelayanan ramah dan cepat,BR04,True
+1512,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1513,5,Suasana teras nyaman dan sejuk,BR02,False
+1518,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1525,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR04,False
+1526,5,Suasana teras nyaman dan sejuk,BR02,True
+1527,5,Ayam pop gurih dan sambalnya enak,BR02,False
+1532,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1534,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1537,5,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR03,False
+1538,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR04,True
+1541,5,Porsi pas dan harga sesuai,BR01,False
+1542,4,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR02,False
+1544,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1547,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1548,5,Teh talua hangat dan khas,BR02,False
+1549,5,Sambalnya mantap dan pedasnya pas,BR01,False
+1550,5,Teh talua hangat dan khas,BR01,False
+1551,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1557,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR04,True
+1558,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+1562,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1563,5,Pondok kayunya bersih dan terasa seperti di kampung. Gorengan terlalu lama keluar dari dapur,BR02,False
+1564,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1565,4,Pelayanan ramah dan cepat,BR02,False
+1566,5,Porsi pas dan harga sesuai,BR03,True
+1568,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+1571,5,Pelayanan ramah dan cepat,BR02,False
+1573,4,Pelayanan ramah dan cepat,BR03,False
+1574,3,Menu kehabisan padahal masih sore,BR03,False
+1575,4,Teh talua hangat dan khas,BR02,True
+1576,5,Suasana teras nyaman dan sejuk,BR01,False
+1581,5,Rendangnya empuk dan bumbunya meresap,BR04,True
+1584,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1588,4,Porsi pas dan harga sesuai,BR04,True
+1594,5,Rendangnya empuk dan bumbunya meresap. Teras terlalu panas pada siang hari,BR01,False
+1595,3,Gorengan terlalu lama keluar dari dapur,BR01,True
+1596,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1598,2,Pondok penuh dan harus menunggu lama. Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1600,5,Porsi pas dan harga sesuai,BR01,False
+1601,1,Menu kehabisan padahal masih sore,BR01,False
+1603,5,Ayam pop gurih dan sambalnya enak,BR02,False
+1607,5,Teh talua hangat dan khas. Menu kehabisan padahal masih sore,BR04,False
+1612,5,Suasana teras nyaman dan sejuk,BR02,False
+1613,2,Harga agak mahal untuk porsinya,BR03,True
+1614,3,Menu kehabisan padahal masih sore. Sambalnya mantap dan pedasnya pas,BR04,False
+1615,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1616,5,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR02,False
+1619,4,Suasana teras nyaman dan sejuk,BR01,False
+1621,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+1626,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1627,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR04,False
+1628,5,Teh talua hangat dan khas,BR01,False
+1629,5,Sambalnya mantap dan pedasnya pas,BR04,False
+1632,1,Harga agak mahal untuk porsinya,BR02,False
+1635,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR03,True
+1642,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR04,False
+1644,2,Pondok penuh dan harus menunggu lama. Ayam pop gurih dan sambalnya enak,BR01,False
+1647,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1651,2,Gorengan terlalu lama keluar dari dapur. Porsi pas dan harga sesuai,BR04,False
+1654,3,Dendeng kurang panas saat disajikan,BR03,False
+1655,4,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR01,False
+1656,2,Harga agak mahal untuk porsinya,BR03,False
+1658,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1659,5,Teh talua hangat dan khas,BR04,False
+1664,4,Pelayanan ramah dan cepat,BR04,False
+1666,2,Antrean pembayaran panjang. Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1668,2,Dendeng kurang panas saat disajikan,BR03,False
+1672,4,Suasana teras nyaman dan sejuk,BR04,False
+1675,5,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR02,False
+1676,5,Suasana teras nyaman dan sejuk. Teras terlalu panas pada siang hari,BR02,False
+1677,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1679,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1681,5,Teh talua hangat dan khas. Antrean pembayaran panjang,BR04,False
+1682,5,Porsi pas dan harga sesuai,BR01,False
+1683,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+1684,5,Suasana teras nyaman dan sejuk,BR02,False
+1685,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1687,5,Suasana teras nyaman dan sejuk,BR01,False
+1688,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1691,4,Porsi pas dan harga sesuai,BR02,False
+1694,3,Gorengan terlalu lama keluar dari dapur,BR02,True
+1695,4,Suasana teras nyaman dan sejuk,BR01,False
+1698,2,Gorengan terlalu lama keluar dari dapur. Rendangnya empuk dan bumbunya meresap,BR03,False
+1700,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1702,5,Sambalnya mantap dan pedasnya pas,BR04,False
+1711,4,Ayam pop gurih dan sambalnya enak,BR02,False
+1712,5,Ayam pop gurih dan sambalnya enak,BR02,False
+1715,5,Pelayanan ramah dan cepat,BR02,False
+1719,5,Teh talua hangat dan khas. Menu kehabisan padahal masih sore,BR02,False
+1721,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+1724,5,Teh talua hangat dan khas,BR02,False
+1728,3,Gorengan terlalu lama keluar dari dapur,BR01,True
+1730,3,Antrean pembayaran panjang,BR03,False
+1733,3,Pondok penuh dan harus menunggu lama. Rendangnya empuk dan bumbunya meresap,BR02,False
+1736,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,True
+1737,5,Teh talua hangat dan khas,BR03,False
+1742,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR01,True
+1744,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR02,False
+1747,2,Pondok penuh dan harus menunggu lama. Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+1756,4,Ayam pop gurih dan sambalnya enak,BR01,False
+1764,3,Teras terlalu panas pada siang hari,BR01,False
+1767,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1770,5,Suasana teras nyaman dan sejuk,BR01,False
+1772,5,Sambalnya mantap dan pedasnya pas,BR01,False
+1775,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1776,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+1778,3,Menu kehabisan padahal masih sore,BR02,False
+1787,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1791,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR04,False
+1792,5,Suasana teras nyaman dan sejuk,BR02,False
+1794,2,Teras terlalu panas pada siang hari. Porsi pas dan harga sesuai,BR02,True
+1795,3,Pesanan datang terlalu lama saat jam makan siang. Ayam pop gurih dan sambalnya enak,BR02,True
+1797,5,Teh talua hangat dan khas,BR03,False
+1800,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+1802,5,Sambalnya mantap dan pedasnya pas. Dendeng kurang panas saat disajikan,BR03,False
+1803,5,Ayam pop gurih dan sambalnya enak,BR01,True
+1804,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR01,False
+1806,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+1810,5,Ayam pop gurih dan sambalnya enak,BR04,False
+1812,3,Menu kehabisan padahal masih sore,BR01,False
+1813,4,Ayam pop gurih dan sambalnya enak,BR02,False
+1814,4,Suasana teras nyaman dan sejuk,BR01,False
+1815,2,Teras terlalu panas pada siang hari,BR02,True
+1817,5,Pelayanan ramah dan cepat,BR03,False
+1818,4,Ayam pop gurih dan sambalnya enak,BR04,False
+1819,4,Suasana teras nyaman dan sejuk,BR03,False
+1820,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1822,5,Sambalnya mantap dan pedasnya pas. Gorengan terlalu lama keluar dari dapur,BR01,False
+1827,4,Ayam pop gurih dan sambalnya enak,BR01,False
+1831,4,Suasana teras nyaman dan sejuk,BR02,False
+1836,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+1841,5,Sambalnya mantap dan pedasnya pas,BR03,False
+1843,4,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR03,False
+1845,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+1846,4,Pelayanan ramah dan cepat,BR04,True
+1849,4,Teh talua hangat dan khas,BR03,False
+1850,3,Teras terlalu panas pada siang hari,BR03,False
+1853,5,Suasana teras nyaman dan sejuk,BR01,False
+1855,2,Harga agak mahal untuk porsinya,BR01,False
+1856,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+1859,5,Sambalnya mantap dan pedasnya pas,BR04,False
+1861,5,Sambalnya mantap dan pedasnya pas,BR04,False
+1863,5,Porsi pas dan harga sesuai,BR04,False
+1864,5,Suasana teras nyaman dan sejuk,BR03,False
+1865,4,Porsi pas dan harga sesuai. Menu kehabisan padahal masih sore,BR01,False
+1866,2,Pesanan datang terlalu lama saat jam makan siang,BR02,True
+1870,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+1877,4,Ayam pop gurih dan sambalnya enak,BR02,False
+1880,5,Suasana teras nyaman dan sejuk,BR01,False
+1884,5,Pelayanan ramah dan cepat,BR01,False
+1885,3,Harga agak mahal untuk porsinya,BR03,True
+1889,2,Teras terlalu panas pada siang hari. Porsi pas dan harga sesuai,BR02,True
+1890,4,Ayam pop gurih dan sambalnya enak,BR02,False
+1892,2,Pesanan datang terlalu lama saat jam makan siang. Suasana teras nyaman dan sejuk,BR04,False
+1897,5,Porsi pas dan harga sesuai,BR04,False
+1899,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1906,5,Sambalnya mantap dan pedasnya pas. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+1908,5,Teh talua hangat dan khas,BR01,False
+1909,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1910,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1912,2,Antrean pembayaran panjang,BR04,True
+1914,4,Sambalnya mantap dan pedasnya pas. Antrean pembayaran panjang,BR04,False
+1916,3,Dendeng kurang panas saat disajikan,BR01,False
+1917,4,Ayam pop gurih dan sambalnya enak,BR03,True
+1920,5,Suasana teras nyaman dan sejuk,BR01,False
+1922,4,Suasana teras nyaman dan sejuk,BR04,False
+1924,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+1928,4,Pelayanan ramah dan cepat,BR01,False
+1938,5,Teh talua hangat dan khas,BR02,False
+1941,2,Pesanan datang terlalu lama saat jam makan siang,BR04,True
+1943,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+1946,2,Pesanan datang terlalu lama saat jam makan siang. Porsi pas dan harga sesuai,BR02,True
+1948,2,Dendeng kurang panas saat disajikan,BR02,False
+1950,2,Antrean pembayaran panjang. Pelayanan ramah dan cepat,BR02,True
+1951,4,Pondok kayunya bersih dan terasa seperti di kampung. Pondok penuh dan harus menunggu lama,BR01,False
+1953,2,Teras terlalu panas pada siang hari. Rendangnya empuk dan bumbunya meresap,BR03,True
+1954,4,Sambalnya mantap dan pedasnya pas,BR02,False
+1956,5,Suasana teras nyaman dan sejuk,BR04,False
+1957,2,Menu kehabisan padahal masih sore,BR02,False
+1958,5,Sambalnya mantap dan pedasnya pas,BR02,False
+1961,3,Menu kehabisan padahal masih sore,BR02,False
+1966,5,Porsi pas dan harga sesuai,BR02,False
+1971,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR03,False
+1972,4,Porsi pas dan harga sesuai,BR03,False
+1973,5,Teh talua hangat dan khas,BR03,False
+1974,4,Porsi pas dan harga sesuai,BR03,True
+1976,1,Pondok penuh dan harus menunggu lama. Suasana teras nyaman dan sejuk,BR01,True
+1977,5,Porsi pas dan harga sesuai,BR02,False
+1983,5,Porsi pas dan harga sesuai. Teras terlalu panas pada siang hari,BR02,False
+1985,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+1986,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+1988,5,Pelayanan ramah dan cepat,BR01,False
+1990,2,Teras terlalu panas pada siang hari,BR04,True
+1993,5,Ayam pop gurih dan sambalnya enak,BR01,False
+1999,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2000,1,Harga agak mahal untuk porsinya,BR01,False
+2002,5,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR01,False
+2006,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2008,5,Sambalnya mantap dan pedasnya pas. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+2017,5,Teh talua hangat dan khas,BR02,False
+2018,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+2019,3,Menu kehabisan padahal masih sore,BR04,False
+2023,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+2027,5,Sambalnya mantap dan pedasnya pas,BR02,False
+2028,1,Pesanan datang terlalu lama saat jam makan siang. Rendangnya empuk dan bumbunya meresap,BR03,False
+2034,5,Pelayanan ramah dan cepat,BR02,False
+2037,4,Suasana teras nyaman dan sejuk,BR04,False
+2040,5,Suasana teras nyaman dan sejuk,BR01,False
+2044,5,Sambalnya mantap dan pedasnya pas,BR02,False
+2045,4,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR02,False
+2047,4,Ayam pop gurih dan sambalnya enak. Pondok penuh dan harus menunggu lama,BR02,False
+2048,5,Suasana teras nyaman dan sejuk,BR04,False
+2049,2,Antrean pembayaran panjang. Teh talua hangat dan khas,BR02,True
+2054,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2055,5,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR03,False
+2056,5,Porsi pas dan harga sesuai,BR01,False
+2061,5,Teh talua hangat dan khas,BR03,False
+2067,5,Ayam pop gurih dan sambalnya enak,BR04,False
+2072,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+2077,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+2080,2,Pesanan datang terlalu lama saat jam makan siang. Rendangnya empuk dan bumbunya meresap,BR02,False
+2087,1,Antrean pembayaran panjang,BR04,True
+2089,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2097,4,Ayam pop gurih dan sambalnya enak. Pondok penuh dan harus menunggu lama,BR01,False
+2101,5,Ayam pop gurih dan sambalnya enak,BR01,False
+2102,4,Porsi pas dan harga sesuai,BR02,False
+2104,4,Pelayanan ramah dan cepat,BR03,False
+2105,5,Porsi pas dan harga sesuai,BR03,False
+2110,2,Pondok penuh dan harus menunggu lama,BR03,True
+2111,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2115,5,Rendangnya empuk dan bumbunya meresap,BR02,True
+2117,5,Pelayanan ramah dan cepat,BR03,False
+2120,4,Sambalnya mantap dan pedasnya pas,BR02,False
+2122,3,Harga agak mahal untuk porsinya,BR04,False
+2128,4,Pelayanan ramah dan cepat,BR03,True
+2132,5,Sambalnya mantap dan pedasnya pas. Antrean pembayaran panjang,BR01,False
+2145,5,Porsi pas dan harga sesuai,BR02,False
+2147,3,Harga agak mahal untuk porsinya. Teh talua hangat dan khas,BR01,False
+2151,5,Teh talua hangat dan khas,BR03,False
+2155,4,Ayam pop gurih dan sambalnya enak,BR01,False
+2160,5,Rendangnya empuk dan bumbunya meresap. Dendeng kurang panas saat disajikan,BR01,False
+2161,5,Teh talua hangat dan khas,BR01,False
+2166,5,Pelayanan ramah dan cepat,BR01,False
+2167,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2169,5,Teh talua hangat dan khas. Pondok penuh dan harus menunggu lama,BR01,False
+2172,4,Sambalnya mantap dan pedasnya pas,BR02,False
+2175,5,Porsi pas dan harga sesuai,BR04,False
+2177,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2180,4,Porsi pas dan harga sesuai,BR03,False
+2181,4,Pelayanan ramah dan cepat,BR02,False
+2182,4,Porsi pas dan harga sesuai,BR02,False
+2184,3,Teras terlalu panas pada siang hari,BR03,True
+2187,5,Teh talua hangat dan khas,BR01,False
+2188,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2189,4,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR02,False
+2190,5,Suasana teras nyaman dan sejuk,BR03,False
+2192,5,Suasana teras nyaman dan sejuk,BR01,False
+2193,4,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR04,False
+2196,5,Sambalnya mantap dan pedasnya pas,BR04,False
+2199,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+2200,5,Teh talua hangat dan khas,BR01,False
+2203,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2204,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2206,5,Teh talua hangat dan khas,BR04,False
+2207,5,Ayam pop gurih dan sambalnya enak,BR03,False
+2208,1,Gorengan terlalu lama keluar dari dapur,BR02,False
+2212,3,Teras terlalu panas pada siang hari,BR02,False
+2213,5,Pelayanan ramah dan cepat,BR04,False
+2217,5,Teh talua hangat dan khas,BR04,False
+2221,4,Teh talua hangat dan khas,BR02,False
+2225,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2228,5,Suasana teras nyaman dan sejuk,BR02,False
+2232,4,Pelayanan ramah dan cepat,BR03,False
+2234,5,Sambalnya mantap dan pedasnya pas,BR03,False
+2235,4,Ayam pop gurih dan sambalnya enak. Menu kehabisan padahal masih sore,BR02,False
+2236,5,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR01,False
+2243,2,Harga agak mahal untuk porsinya,BR01,False
+2244,5,Teh talua hangat dan khas,BR01,False
+2247,5,Sambalnya mantap dan pedasnya pas,BR02,False
+2255,4,Teh talua hangat dan khas,BR02,False
+2258,5,Ayam pop gurih dan sambalnya enak,BR01,True
+2261,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2263,4,Rendangnya empuk dan bumbunya meresap. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+2264,5,Suasana teras nyaman dan sejuk,BR03,False
+2265,5,Suasana teras nyaman dan sejuk,BR03,False
+2268,3,Antrean pembayaran panjang,BR04,False
+2269,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2272,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2273,4,Ayam pop gurih dan sambalnya enak,BR01,False
+2277,5,Suasana teras nyaman dan sejuk,BR04,False
+2280,4,Pelayanan ramah dan cepat,BR02,False
+2282,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+2285,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2287,2,Harga agak mahal untuk porsinya,BR02,True
+2289,5,Rendangnya empuk dan bumbunya meresap. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+2302,1,Pesanan datang terlalu lama saat jam makan siang,BR04,False
+2303,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2307,4,Suasana teras nyaman dan sejuk,BR03,True
+2309,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2311,4,Sambalnya mantap dan pedasnya pas. Menu kehabisan padahal masih sore,BR03,False
+2312,2,Antrean pembayaran panjang,BR02,False
+2315,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+2316,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2319,4,Suasana teras nyaman dan sejuk,BR03,False
+2321,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2322,3,Menu kehabisan padahal masih sore. Ayam pop gurih dan sambalnya enak,BR02,True
+2325,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2327,4,Teh talua hangat dan khas,BR02,False
+2330,5,Suasana teras nyaman dan sejuk,BR01,False
+2332,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR02,False
+2338,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+2339,4,Teh talua hangat dan khas,BR02,False
+2343,4,Pelayanan ramah dan cepat,BR01,False
+2345,5,Ayam pop gurih dan sambalnya enak,BR01,False
+2346,1,Harga agak mahal untuk porsinya. Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2353,4,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR02,False
+2358,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+2361,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2362,5,Porsi pas dan harga sesuai,BR02,False
+2363,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2364,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2370,1,Menu kehabisan padahal masih sore,BR01,True
+2372,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+2373,5,Pelayanan ramah dan cepat. Dendeng kurang panas saat disajikan,BR03,False
+2376,4,Ayam pop gurih dan sambalnya enak,BR02,False
+2377,3,Gorengan terlalu lama keluar dari dapur,BR04,True
+2378,5,Suasana teras nyaman dan sejuk,BR02,False
+2381,5,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR03,False
+2384,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+2385,3,Gorengan terlalu lama keluar dari dapur,BR02,True
+2387,5,Ayam pop gurih dan sambalnya enak,BR01,False
+2392,4,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+2394,5,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2395,4,Sambalnya mantap dan pedasnya pas,BR02,False
+2396,4,Teh talua hangat dan khas. Dendeng kurang panas saat disajikan,BR02,False
+2398,5,Porsi pas dan harga sesuai,BR01,False
+2399,4,Sambalnya mantap dan pedasnya pas,BR03,False
+2400,5,Suasana teras nyaman dan sejuk,BR04,False
+2401,2,Antrean pembayaran panjang. Pelayanan ramah dan cepat,BR02,True
+2402,3,Gorengan terlalu lama keluar dari dapur. Suasana teras nyaman dan sejuk,BR02,False
+2406,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2408,5,Porsi pas dan harga sesuai,BR02,False
+2409,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2410,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2411,5,Pelayanan ramah dan cepat,BR03,False
+2413,3,Menu kehabisan padahal masih sore,BR02,False
+2415,5,Pelayanan ramah dan cepat,BR04,False
+2416,5,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR01,False
+2418,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2420,4,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR01,False
+2427,3,Dendeng kurang panas saat disajikan,BR04,True
+2428,5,Teh talua hangat dan khas,BR02,False
+2429,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2431,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2435,3,Menu kehabisan padahal masih sore,BR04,True
+2440,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+2441,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+2445,5,Suasana teras nyaman dan sejuk,BR02,False
+2446,4,Ayam pop gurih dan sambalnya enak,BR03,False
+2453,5,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR04,False
+2456,3,Pondok penuh dan harus menunggu lama,BR03,False
+2460,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2463,4,Pelayanan ramah dan cepat,BR01,False
+2465,4,Suasana teras nyaman dan sejuk,BR03,False
+2467,5,Suasana teras nyaman dan sejuk,BR03,False
+2471,5,Teh talua hangat dan khas,BR02,False
+2473,5,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR02,True
+2475,5,Pelayanan ramah dan cepat,BR02,False
+2478,5,Porsi pas dan harga sesuai,BR03,False
+2479,5,Teh talua hangat dan khas,BR04,False
+2481,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2485,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+2489,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2490,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2491,3,Pondok penuh dan harus menunggu lama,BR03,False
+2497,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR01,False
+2500,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2501,4,Pelayanan ramah dan cepat,BR02,True
+2506,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2507,4,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR03,False
+2509,5,Porsi pas dan harga sesuai,BR02,False
+2511,5,Pelayanan ramah dan cepat,BR03,False
+2516,5,Teh talua hangat dan khas,BR03,False
+2517,4,Ayam pop gurih dan sambalnya enak,BR02,False
+2519,4,Ayam pop gurih dan sambalnya enak,BR02,False
+2522,5,Ayam pop gurih dan sambalnya enak,BR03,False
+2524,4,Porsi pas dan harga sesuai. Teras terlalu panas pada siang hari,BR03,False
+2529,5,Pelayanan ramah dan cepat,BR01,False
+2539,5,Sambalnya mantap dan pedasnya pas,BR01,False
+2540,4,Sambalnya mantap dan pedasnya pas. Pondok penuh dan harus menunggu lama,BR02,False
+2542,5,Pelayanan ramah dan cepat,BR01,False
+2543,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2544,5,Sambalnya mantap dan pedasnya pas,BR01,False
+2548,4,Teh talua hangat dan khas,BR04,False
+2550,4,Teh talua hangat dan khas,BR01,False
+2554,4,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2559,5,Suasana teras nyaman dan sejuk. Menu kehabisan padahal masih sore,BR02,False
+2560,5,Pelayanan ramah dan cepat,BR03,False
+2562,2,Teras terlalu panas pada siang hari,BR03,True
+2563,5,Pelayanan ramah dan cepat,BR01,False
+2565,4,Pelayanan ramah dan cepat,BR01,False
+2566,5,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+2568,4,Ayam pop gurih dan sambalnya enak,BR01,False
+2571,5,Sambalnya mantap dan pedasnya pas,BR02,False
+2573,4,Teh talua hangat dan khas. Antrean pembayaran panjang,BR01,False
+2574,5,Ayam pop gurih dan sambalnya enak. Menu kehabisan padahal masih sore,BR02,False
+2577,5,Sambalnya mantap dan pedasnya pas,BR02,False
+2582,5,Porsi pas dan harga sesuai,BR03,False
+2584,4,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2587,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+2588,5,Suasana teras nyaman dan sejuk,BR02,False
+2590,2,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+2591,4,Pelayanan ramah dan cepat,BR01,False
+2592,4,Pelayanan ramah dan cepat,BR02,True
+2596,2,Menu kehabisan padahal masih sore. Sambalnya mantap dan pedasnya pas,BR02,True
+2598,5,Porsi pas dan harga sesuai,BR04,False
+2601,5,Teh talua hangat dan khas,BR03,False
+2602,5,Teh talua hangat dan khas,BR02,False
+2608,5,Pelayanan ramah dan cepat,BR04,False
+2610,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+2615,5,Pelayanan ramah dan cepat,BR04,False
+2617,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2622,5,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR04,False
+2624,5,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR02,False
+2626,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR04,False
+2627,5,Suasana teras nyaman dan sejuk,BR01,False
+2630,2,Pondok penuh dan harus menunggu lama,BR01,True
+2631,5,Pelayanan ramah dan cepat. Dendeng kurang panas saat disajikan,BR02,False
+2632,5,Suasana teras nyaman dan sejuk. Menu kehabisan padahal masih sore,BR02,False
+2633,4,Porsi pas dan harga sesuai,BR04,False
+2634,4,Suasana teras nyaman dan sejuk,BR04,False
+2635,5,Pelayanan ramah dan cepat,BR01,False
+2638,5,Sambalnya mantap dan pedasnya pas. Dendeng kurang panas saat disajikan,BR01,False
+2639,5,Suasana teras nyaman dan sejuk,BR02,False
+2640,5,Pelayanan ramah dan cepat,BR02,False
+2641,5,Suasana teras nyaman dan sejuk,BR01,False
+2648,1,Dendeng kurang panas saat disajikan. Suasana teras nyaman dan sejuk,BR02,True
+2652,5,Ayam pop gurih dan sambalnya enak,BR01,False
+2659,5,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR02,False
+2660,4,Ayam pop gurih dan sambalnya enak,BR01,False
+2666,5,Pondok kayunya bersih dan terasa seperti di kampung. Gorengan terlalu lama keluar dari dapur,BR02,False
+2671,5,Porsi pas dan harga sesuai,BR02,False
+2674,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+2675,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+2679,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2680,5,Sambalnya mantap dan pedasnya pas,BR04,False
+2681,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2682,1,Antrean pembayaran panjang,BR02,False
+2685,5,Porsi pas dan harga sesuai,BR04,False
+2686,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+2688,5,Porsi pas dan harga sesuai,BR04,False
+2690,2,Dendeng kurang panas saat disajikan,BR01,False
+2692,5,Ayam pop gurih dan sambalnya enak,BR04,False
+2694,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2696,5,Rendangnya empuk dan bumbunya meresap. Antrean pembayaran panjang,BR01,False
+2701,5,Porsi pas dan harga sesuai. Harga agak mahal untuk porsinya,BR01,False
+2703,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2708,5,Ayam pop gurih dan sambalnya enak. Menu kehabisan padahal masih sore,BR02,False
+2710,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+2713,5,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR04,False
+2715,5,Sambalnya mantap dan pedasnya pas,BR03,False
+2716,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+2720,3,Menu kehabisan padahal masih sore,BR02,True
+2726,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2730,4,Porsi pas dan harga sesuai,BR03,False
+2734,4,Teh talua hangat dan khas,BR01,False
+2740,5,Teh talua hangat dan khas,BR03,False
+2750,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2753,4,Porsi pas dan harga sesuai,BR02,False
+2754,4,Teh talua hangat dan khas,BR04,False
+2755,4,Rendangnya empuk dan bumbunya meresap. Antrean pembayaran panjang,BR04,True
+2756,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2758,3,Menu kehabisan padahal masih sore,BR02,False
+2761,4,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+2762,5,Ayam pop gurih dan sambalnya enak,BR03,False
+2765,5,Pelayanan ramah dan cepat,BR01,False
+2766,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2768,4,Sambalnya mantap dan pedasnya pas,BR02,False
+2769,4,Ayam pop gurih dan sambalnya enak,BR04,False
+2771,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+2772,4,Porsi pas dan harga sesuai,BR02,False
+2775,5,Sambalnya mantap dan pedasnya pas,BR04,False
+2776,4,Suasana teras nyaman dan sejuk,BR02,False
+2780,4,Ayam pop gurih dan sambalnya enak,BR03,False
+2782,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2793,4,Sambalnya mantap dan pedasnya pas,BR02,True
+2795,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2796,4,Teh talua hangat dan khas,BR01,False
+2799,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+2803,5,Teh talua hangat dan khas,BR03,False
+2805,4,Teh talua hangat dan khas,BR04,False
+2807,4,Suasana teras nyaman dan sejuk,BR01,False
+2808,5,Ayam pop gurih dan sambalnya enak,BR01,False
+2809,3,Dendeng kurang panas saat disajikan,BR01,False
+2810,4,Suasana teras nyaman dan sejuk,BR02,False
+2811,3,Teras terlalu panas pada siang hari,BR01,True
+2813,4,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR01,False
+2815,4,Teh talua hangat dan khas,BR04,False
+2816,4,Pondok kayunya bersih dan terasa seperti di kampung. Harga agak mahal untuk porsinya,BR03,False
+2817,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2818,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+2821,5,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR01,False
+2825,4,Porsi pas dan harga sesuai,BR01,True
+2826,4,Teh talua hangat dan khas,BR04,False
+2829,5,Porsi pas dan harga sesuai,BR01,False
+2832,5,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2837,2,Menu kehabisan padahal masih sore,BR03,True
+2838,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+2844,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR02,False
+2853,3,Pesanan datang terlalu lama saat jam makan siang. Suasana teras nyaman dan sejuk,BR04,True
+2854,5,Suasana teras nyaman dan sejuk,BR04,False
+2855,4,Teh talua hangat dan khas,BR04,False
+2862,5,Sambalnya mantap dan pedasnya pas. Harga agak mahal untuk porsinya,BR01,False
+2863,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2867,3,Dendeng kurang panas saat disajikan,BR04,False
+2868,5,Pelayanan ramah dan cepat,BR02,False
+2871,3,Teras terlalu panas pada siang hari. Pelayanan ramah dan cepat,BR03,False
+2873,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2877,3,Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2878,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2882,4,Teh talua hangat dan khas,BR01,False
+2885,4,Pelayanan ramah dan cepat,BR02,False
+2886,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+2887,3,Pesanan datang terlalu lama saat jam makan siang. Pondok kayunya bersih dan terasa seperti di kampung,BR01,True
+2890,2,Pondok penuh dan harus menunggu lama. Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2891,4,Teh talua hangat dan khas,BR03,True
+2893,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2895,5,Suasana teras nyaman dan sejuk,BR01,False
+2907,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2910,3,Harga agak mahal untuk porsinya,BR03,False
+2912,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+2914,5,Sambalnya mantap dan pedasnya pas,BR01,False
+2919,5,Sambalnya mantap dan pedasnya pas,BR01,False
+2922,4,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+2925,5,Porsi pas dan harga sesuai,BR01,False
+2928,5,Pondok kayunya bersih dan terasa seperti di kampung. Dendeng kurang panas saat disajikan,BR03,False
+2929,4,Teh talua hangat dan khas,BR03,False
+2931,4,Sambalnya mantap dan pedasnya pas,BR01,False
+2932,5,Suasana teras nyaman dan sejuk,BR03,False
+2935,5,Pelayanan ramah dan cepat,BR02,False
+2937,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+2938,5,Porsi pas dan harga sesuai,BR01,False
+2939,5,Suasana teras nyaman dan sejuk,BR02,False
+2940,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2943,5,Sambalnya mantap dan pedasnya pas,BR04,False
+2944,5,Suasana teras nyaman dan sejuk,BR01,False
+2946,4,Teh talua hangat dan khas,BR02,False
+2948,2,Teras terlalu panas pada siang hari. Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+2951,3,Gorengan terlalu lama keluar dari dapur,BR02,True
+2955,2,Pondok penuh dan harus menunggu lama,BR02,True
+2957,5,Teh talua hangat dan khas. Gorengan terlalu lama keluar dari dapur,BR03,False
+2958,5,Ayam pop gurih dan sambalnya enak,BR02,False
+2962,5,Teh talua hangat dan khas,BR01,False
+2964,3,Menu kehabisan padahal masih sore,BR02,True
+2968,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+2973,5,Ayam pop gurih dan sambalnya enak,BR04,False
+2979,2,Pondok penuh dan harus menunggu lama,BR01,False
+2981,5,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR02,False
+2987,5,Suasana teras nyaman dan sejuk,BR02,True
+2996,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+2998,4,Porsi pas dan harga sesuai,BR01,False
+3001,4,Suasana teras nyaman dan sejuk,BR02,False
+3004,2,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+3010,4,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR01,False
+3016,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+3017,4,Sambalnya mantap dan pedasnya pas,BR03,False
+3018,5,Teh talua hangat dan khas,BR02,False
+3020,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3022,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3023,5,Porsi pas dan harga sesuai,BR04,False
+3025,4,Teh talua hangat dan khas,BR01,False
+3028,3,Pesanan datang terlalu lama saat jam makan siang,BR04,True
+3029,4,Teh talua hangat dan khas,BR01,False
+3030,3,Harga agak mahal untuk porsinya,BR04,True
+3031,2,Dendeng kurang panas saat disajikan,BR02,True
+3033,5,Suasana teras nyaman dan sejuk. Teras terlalu panas pada siang hari,BR04,False
+3038,3,Harga agak mahal untuk porsinya,BR02,True
+3040,5,Pelayanan ramah dan cepat,BR02,False
+3046,5,Sambalnya mantap dan pedasnya pas,BR03,False
+3047,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+3049,5,Teh talua hangat dan khas,BR02,False
+3050,4,Pelayanan ramah dan cepat,BR04,True
+3052,5,Suasana teras nyaman dan sejuk,BR04,False
+3054,2,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR02,False
+3057,5,Suasana teras nyaman dan sejuk,BR04,False
+3059,4,Sambalnya mantap dan pedasnya pas. Menu kehabisan padahal masih sore,BR01,False
+3062,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3064,5,Porsi pas dan harga sesuai,BR03,False
+3065,5,Pelayanan ramah dan cepat,BR04,False
+3067,3,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR02,False
+3068,3,Harga agak mahal untuk porsinya,BR03,True
+3069,5,Pelayanan ramah dan cepat,BR01,False
+3076,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3077,5,Porsi pas dan harga sesuai. Menu kehabisan padahal masih sore,BR02,False
+3079,5,Teh talua hangat dan khas. Gorengan terlalu lama keluar dari dapur,BR03,True
+3080,4,Porsi pas dan harga sesuai,BR02,False
+3082,4,Teh talua hangat dan khas,BR02,False
+3085,5,Pondok kayunya bersih dan terasa seperti di kampung. Pondok penuh dan harus menunggu lama,BR02,False
+3089,4,Suasana teras nyaman dan sejuk,BR01,False
+3091,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+3093,5,Ayam pop gurih dan sambalnya enak,BR04,False
+3096,5,Ayam pop gurih dan sambalnya enak,BR01,False
+3101,5,Suasana teras nyaman dan sejuk,BR01,False
+3104,3,Pondok penuh dan harus menunggu lama,BR03,False
+3107,1,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+3111,2,Harga agak mahal untuk porsinya,BR02,False
+3113,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+3125,5,Sambalnya mantap dan pedasnya pas. Dendeng kurang panas saat disajikan,BR03,True
+3126,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+3130,5,Ayam pop gurih dan sambalnya enak. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+3134,3,Pondok penuh dan harus menunggu lama. Porsi pas dan harga sesuai,BR02,False
+3135,2,Teras terlalu panas pada siang hari. Pelayanan ramah dan cepat,BR01,False
+3138,4,Porsi pas dan harga sesuai,BR01,False
+3139,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3140,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3143,5,Porsi pas dan harga sesuai. Harga agak mahal untuk porsinya,BR04,False
+3149,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3150,1,Gorengan terlalu lama keluar dari dapur,BR03,False
+3152,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+3153,2,Pondok penuh dan harus menunggu lama. Pondok kayunya bersih dan terasa seperti di kampung,BR02,True
+3154,2,Dendeng kurang panas saat disajikan,BR01,True
+3163,4,Pelayanan ramah dan cepat,BR01,False
+3164,5,Pelayanan ramah dan cepat,BR03,True
+3168,5,Teh talua hangat dan khas,BR04,False
+3175,4,Porsi pas dan harga sesuai,BR04,False
+3176,3,Menu kehabisan padahal masih sore. Teh talua hangat dan khas,BR04,False
+3178,3,Teras terlalu panas pada siang hari,BR04,False
+3179,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3181,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3182,4,Pondok kayunya bersih dan terasa seperti di kampung. Harga agak mahal untuk porsinya,BR01,False
+3187,4,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR03,False
+3190,3,Menu kehabisan padahal masih sore. Rendangnya empuk dan bumbunya meresap,BR02,False
+3193,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+3195,5,Teh talua hangat dan khas,BR02,False
+3203,3,Pondok penuh dan harus menunggu lama. Ayam pop gurih dan sambalnya enak,BR03,False
+3204,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3205,4,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3206,2,Dendeng kurang panas saat disajikan,BR02,False
+3207,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3210,5,Sambalnya mantap dan pedasnya pas,BR01,True
+3211,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+3212,5,Pelayanan ramah dan cepat. Dendeng kurang panas saat disajikan,BR03,False
+3214,3,Pondok penuh dan harus menunggu lama,BR04,False
+3220,5,Sambalnya mantap dan pedasnya pas,BR04,False
+3223,3,Harga agak mahal untuk porsinya. Sambalnya mantap dan pedasnya pas,BR03,True
+3224,5,Rendangnya empuk dan bumbunya meresap. Antrean pembayaran panjang,BR03,False
+3226,1,Harga agak mahal untuk porsinya. Ayam pop gurih dan sambalnya enak,BR02,False
+3228,4,Pondok kayunya bersih dan terasa seperti di kampung. Antrean pembayaran panjang,BR04,False
+3231,1,Teras terlalu panas pada siang hari,BR02,False
+3235,4,Sambalnya mantap dan pedasnya pas,BR04,False
+3236,5,Pelayanan ramah dan cepat,BR04,False
+3237,5,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR02,True
+3239,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3242,4,Ayam pop gurih dan sambalnya enak,BR02,False
+3246,4,Porsi pas dan harga sesuai,BR01,False
+3249,4,Teh talua hangat dan khas,BR01,False
+3253,3,Pondok penuh dan harus menunggu lama,BR01,False
+3255,3,Antrean pembayaran panjang,BR01,False
+3258,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+3259,4,Porsi pas dan harga sesuai,BR01,False
+3260,5,Porsi pas dan harga sesuai. Teras terlalu panas pada siang hari,BR02,False
+3261,4,Porsi pas dan harga sesuai,BR03,False
+3262,5,Sambalnya mantap dan pedasnya pas,BR03,False
+3263,5,Pelayanan ramah dan cepat,BR01,False
+3264,5,Sambalnya mantap dan pedasnya pas,BR04,False
+3265,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+3266,5,Porsi pas dan harga sesuai. Pondok penuh dan harus menunggu lama,BR03,False
+3269,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3270,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3271,5,Porsi pas dan harga sesuai,BR04,False
+3274,3,Pondok penuh dan harus menunggu lama. Pelayanan ramah dan cepat,BR03,True
+3275,3,Pondok penuh dan harus menunggu lama,BR04,False
+3283,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3285,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+3286,5,Suasana teras nyaman dan sejuk,BR01,False
+3287,5,Porsi pas dan harga sesuai,BR04,False
+3290,4,Teh talua hangat dan khas. Harga agak mahal untuk porsinya,BR03,False
+3291,5,Porsi pas dan harga sesuai. Harga agak mahal untuk porsinya,BR01,False
+3293,4,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR03,True
+3294,5,Teh talua hangat dan khas,BR01,False
+3295,5,Pelayanan ramah dan cepat,BR03,True
+3296,4,Teh talua hangat dan khas,BR01,False
+3300,4,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR03,False
+3301,2,Pesanan datang terlalu lama saat jam makan siang,BR03,False
+3304,5,Suasana teras nyaman dan sejuk,BR02,False
+3306,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3308,5,Pelayanan ramah dan cepat,BR03,False
+3312,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3315,4,Pelayanan ramah dan cepat,BR03,False
+3318,3,Harga agak mahal untuk porsinya. Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3320,5,Porsi pas dan harga sesuai,BR03,False
+3321,5,Porsi pas dan harga sesuai,BR02,False
+3326,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+3330,5,Sambalnya mantap dan pedasnya pas. Antrean pembayaran panjang,BR01,False
+3331,5,Ayam pop gurih dan sambalnya enak,BR03,True
+3334,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3336,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3339,5,Pelayanan ramah dan cepat,BR03,False
+3340,4,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR04,False
+3342,3,Pondok penuh dan harus menunggu lama. Pelayanan ramah dan cepat,BR01,False
+3346,5,Ayam pop gurih dan sambalnya enak,BR01,False
+3361,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3362,4,Suasana teras nyaman dan sejuk,BR04,False
+3366,4,Suasana teras nyaman dan sejuk,BR02,False
+3368,3,Dendeng kurang panas saat disajikan,BR03,False
+3370,4,Ayam pop gurih dan sambalnya enak,BR01,False
+3375,4,Teh talua hangat dan khas. Pondok penuh dan harus menunggu lama,BR02,False
+3380,4,Ayam pop gurih dan sambalnya enak,BR02,True
+3381,2,Gorengan terlalu lama keluar dari dapur. Teh talua hangat dan khas,BR01,False
+3386,4,Suasana teras nyaman dan sejuk,BR02,False
+3391,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3393,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+3395,2,Harga agak mahal untuk porsinya,BR02,False
+3396,5,Ayam pop gurih dan sambalnya enak,BR03,False
+3397,5,Teh talua hangat dan khas. Harga agak mahal untuk porsinya,BR04,False
+3400,4,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3401,2,Pesanan datang terlalu lama saat jam makan siang,BR02,True
+3402,3,Antrean pembayaran panjang,BR04,False
+3403,2,Antrean pembayaran panjang,BR02,False
+3406,5,Ayam pop gurih dan sambalnya enak,BR01,False
+3407,4,Sambalnya mantap dan pedasnya pas,BR03,False
+3413,5,Pondok kayunya bersih dan terasa seperti di kampung. Pondok penuh dan harus menunggu lama,BR03,False
+3414,4,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR04,False
+3415,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR01,False
+3417,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3423,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+3424,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR02,False
+3427,2,Gorengan terlalu lama keluar dari dapur,BR04,True
+3433,4,Teh talua hangat dan khas,BR03,False
+3437,5,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR04,False
+3443,2,Teras terlalu panas pada siang hari,BR01,True
+3445,1,Gorengan terlalu lama keluar dari dapur,BR02,False
+3448,4,Porsi pas dan harga sesuai. Gorengan terlalu lama keluar dari dapur,BR02,False
+3450,3,Gorengan terlalu lama keluar dari dapur,BR03,True
+3451,5,Porsi pas dan harga sesuai. Antrean pembayaran panjang,BR01,False
+3455,1,Antrean pembayaran panjang,BR01,False
+3456,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3457,5,Porsi pas dan harga sesuai,BR03,False
+3458,3,Menu kehabisan padahal masih sore. Rendangnya empuk dan bumbunya meresap,BR04,False
+3459,5,Ayam pop gurih dan sambalnya enak,BR03,False
+3467,3,Antrean pembayaran panjang,BR01,False
+3468,5,Sambalnya mantap dan pedasnya pas. Harga agak mahal untuk porsinya,BR03,False
+3470,3,Dendeng kurang panas saat disajikan,BR02,True
+3472,5,Porsi pas dan harga sesuai,BR03,False
+3475,4,Sambalnya mantap dan pedasnya pas,BR03,False
+3476,4,Porsi pas dan harga sesuai,BR04,False
+3477,5,Pelayanan ramah dan cepat,BR03,False
+3478,5,Ayam pop gurih dan sambalnya enak. Pondok penuh dan harus menunggu lama,BR03,False
+3479,4,Teh talua hangat dan khas,BR02,False
+3480,2,Menu kehabisan padahal masih sore,BR03,True
+3488,2,Teras terlalu panas pada siang hari. Porsi pas dan harga sesuai,BR04,False
+3489,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3490,5,Sambalnya mantap dan pedasnya pas,BR04,False
+3491,5,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR01,False
+3494,5,Porsi pas dan harga sesuai,BR01,False
+3496,3,Teras terlalu panas pada siang hari,BR01,False
+3499,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3500,4,Porsi pas dan harga sesuai,BR04,False
+3504,4,Suasana teras nyaman dan sejuk,BR03,False
+3510,3,Menu kehabisan padahal masih sore,BR01,True
+3513,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3516,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+3518,4,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR03,False
+3520,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+3521,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3522,4,Rendangnya empuk dan bumbunya meresap,BR03,True
+3523,4,Porsi pas dan harga sesuai,BR03,False
+3525,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3527,4,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR04,False
+3529,2,Harga agak mahal untuk porsinya. Porsi pas dan harga sesuai,BR01,False
+3531,4,Sambalnya mantap dan pedasnya pas,BR01,False
+3533,4,Porsi pas dan harga sesuai,BR02,False
+3537,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3539,5,Ayam pop gurih dan sambalnya enak,BR02,False
+3542,4,Pondok kayunya bersih dan terasa seperti di kampung. Teras terlalu panas pada siang hari,BR02,False
+3544,5,Porsi pas dan harga sesuai,BR01,False
+3545,5,Ayam pop gurih dan sambalnya enak,BR04,False
+3553,3,Harga agak mahal untuk porsinya,BR03,False
+3554,5,Pelayanan ramah dan cepat,BR04,True
+3556,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+3557,5,Rendangnya empuk dan bumbunya meresap,BR02,True
+3560,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+3569,1,Antrean pembayaran panjang. Rendangnya empuk dan bumbunya meresap,BR01,False
+3571,4,Sambalnya mantap dan pedasnya pas,BR01,False
+3573,4,Teh talua hangat dan khas,BR01,False
+3576,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+3577,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+3579,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+3580,4,Porsi pas dan harga sesuai,BR03,False
+3581,4,Porsi pas dan harga sesuai. Pondok penuh dan harus menunggu lama,BR02,False
+3583,5,Porsi pas dan harga sesuai,BR03,False
+3584,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+3585,5,Ayam pop gurih dan sambalnya enak,BR01,True
+3595,5,Sambalnya mantap dan pedasnya pas,BR04,False
+3596,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+3598,4,Sambalnya mantap dan pedasnya pas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+3600,4,Suasana teras nyaman dan sejuk. Harga agak mahal untuk porsinya,BR01,False
+3601,4,Sambalnya mantap dan pedasnya pas. Harga agak mahal untuk porsinya,BR03,False
+3602,4,Ayam pop gurih dan sambalnya enak,BR01,False
+3605,5,Pelayanan ramah dan cepat,BR02,False
+3606,1,Antrean pembayaran panjang. Teh talua hangat dan khas,BR04,False
+3609,4,Porsi pas dan harga sesuai,BR04,False
+3610,5,Porsi pas dan harga sesuai,BR01,False
+3611,4,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR04,False
+3612,5,Sambalnya mantap dan pedasnya pas,BR03,False
+3617,1,Antrean pembayaran panjang,BR02,False
+3619,2,Menu kehabisan padahal masih sore,BR02,True
+3620,3,Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3622,5,Suasana teras nyaman dan sejuk,BR02,False
+3627,2,Menu kehabisan padahal masih sore,BR02,False
+3631,2,Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3634,4,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+3637,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+3642,4,Porsi pas dan harga sesuai,BR03,False
+3644,4,Porsi pas dan harga sesuai,BR04,False
+3645,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR03,False
+3649,4,Pelayanan ramah dan cepat,BR02,False
+3653,5,Suasana teras nyaman dan sejuk,BR01,False
+3656,4,Porsi pas dan harga sesuai. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+3658,5,Pelayanan ramah dan cepat,BR01,False
+3660,3,Harga agak mahal untuk porsinya,BR02,True
+3661,4,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR03,False
+3664,4,Rendangnya empuk dan bumbunya meresap,BR04,False
+3666,5,Suasana teras nyaman dan sejuk,BR03,False
+3668,5,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR03,False
+3669,5,Porsi pas dan harga sesuai,BR02,False
+3671,4,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+3672,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3674,5,Pelayanan ramah dan cepat,BR02,False
+3677,4,Suasana teras nyaman dan sejuk,BR02,False
+3679,5,Ayam pop gurih dan sambalnya enak,BR03,False
+3680,4,Ayam pop gurih dan sambalnya enak. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3686,5,Rendangnya empuk dan bumbunya meresap,BR02,True
+3687,4,Teh talua hangat dan khas,BR01,False
+3691,5,Teh talua hangat dan khas,BR04,False
+3696,5,Ayam pop gurih dan sambalnya enak,BR04,True
+3698,5,Ayam pop gurih dan sambalnya enak. Menu kehabisan padahal masih sore,BR03,True
+3699,4,Teh talua hangat dan khas,BR03,True
+3703,4,Pelayanan ramah dan cepat,BR03,False
+3704,5,Sambalnya mantap dan pedasnya pas,BR03,False
+3705,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3711,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+3713,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+3716,5,Rendangnya empuk dan bumbunya meresap. Gorengan terlalu lama keluar dari dapur,BR04,False
+3721,3,Pesanan datang terlalu lama saat jam makan siang. Porsi pas dan harga sesuai,BR02,False
+3722,4,Ayam pop gurih dan sambalnya enak,BR01,False
+3726,2,Menu kehabisan padahal masih sore,BR03,False
+3729,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3731,5,Sambalnya mantap dan pedasnya pas. Menu kehabisan padahal masih sore,BR02,False
+3732,4,Porsi pas dan harga sesuai,BR01,False
+3735,5,Ayam pop gurih dan sambalnya enak,BR04,False
+3738,4,Suasana teras nyaman dan sejuk,BR03,False
+3739,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+3745,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3746,5,Teh talua hangat dan khas,BR03,False
+3750,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+3752,4,Sambalnya mantap dan pedasnya pas,BR03,False
+3753,5,Sambalnya mantap dan pedasnya pas,BR01,False
+3756,5,Teh talua hangat dan khas,BR02,False
+3759,5,Ayam pop gurih dan sambalnya enak,BR04,False
+3760,5,Sambalnya mantap dan pedasnya pas,BR04,False
+3764,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+3765,2,Harga agak mahal untuk porsinya. Teh talua hangat dan khas,BR04,True
+3769,4,Rendangnya empuk dan bumbunya meresap. Dendeng kurang panas saat disajikan,BR01,False
+3771,4,Porsi pas dan harga sesuai. Menu kehabisan padahal masih sore,BR04,True
+3776,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+3777,5,Ayam pop gurih dan sambalnya enak. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3778,4,Ayam pop gurih dan sambalnya enak,BR02,False
+3780,2,Pesanan datang terlalu lama saat jam makan siang. Porsi pas dan harga sesuai,BR01,False
+3781,4,Ayam pop gurih dan sambalnya enak. Harga agak mahal untuk porsinya,BR01,False
+3786,5,Suasana teras nyaman dan sejuk,BR01,False
+3787,5,Sambalnya mantap dan pedasnya pas. Pondok penuh dan harus menunggu lama,BR04,False
+3788,5,Teh talua hangat dan khas. Antrean pembayaran panjang,BR02,False
+3789,2,Pesanan datang terlalu lama saat jam makan siang,BR01,True
+3790,5,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR04,False
+3795,5,Teh talua hangat dan khas,BR01,False
+3797,1,Antrean pembayaran panjang,BR02,True
+3798,4,Pelayanan ramah dan cepat,BR04,False
+3799,5,Suasana teras nyaman dan sejuk,BR03,False
+3800,4,Teh talua hangat dan khas,BR01,False
+3802,5,Rendangnya empuk dan bumbunya meresap,BR02,False
+3803,5,Pelayanan ramah dan cepat,BR04,False
+3805,4,Suasana teras nyaman dan sejuk,BR01,False
+3806,5,Pelayanan ramah dan cepat,BR02,False
+3815,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3817,5,Teh talua hangat dan khas,BR02,False
+3818,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+3819,5,Suasana teras nyaman dan sejuk,BR04,False
+3823,4,Ayam pop gurih dan sambalnya enak,BR01,False
+3824,4,Porsi pas dan harga sesuai,BR01,False
+3829,3,Dendeng kurang panas saat disajikan. Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+3834,4,Ayam pop gurih dan sambalnya enak,BR04,False
+3836,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3838,2,Dendeng kurang panas saat disajikan,BR04,True
+3840,5,Rendangnya empuk dan bumbunya meresap. Pesanan datang terlalu lama saat jam makan siang,BR04,True
+3841,5,Teh talua hangat dan khas,BR01,False
+3842,1,Pondok penuh dan harus menunggu lama,BR02,False
+3843,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3845,4,Suasana teras nyaman dan sejuk. Harga agak mahal untuk porsinya,BR02,False
+3848,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+3849,5,Sambalnya mantap dan pedasnya pas,BR03,False
+3850,5,Suasana teras nyaman dan sejuk,BR04,False
+3852,4,Pelayanan ramah dan cepat,BR03,False
+3861,5,Pelayanan ramah dan cepat,BR02,False
+3866,3,Pondok penuh dan harus menunggu lama,BR01,False
+3870,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+3876,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+3877,4,Suasana teras nyaman dan sejuk,BR03,False
+3878,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+3879,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+3882,5,Teh talua hangat dan khas,BR02,False
+3883,5,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR02,False
+3890,5,Ayam pop gurih dan sambalnya enak,BR01,False
+3892,4,Pelayanan ramah dan cepat,BR03,False
+3894,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,True
+3897,4,Rendangnya empuk dan bumbunya meresap,BR03,True
+3899,5,Pelayanan ramah dan cepat,BR01,False
+3904,4,Porsi pas dan harga sesuai,BR01,False
+3905,3,Antrean pembayaran panjang,BR02,False
+3907,2,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR02,True
+3909,4,Teh talua hangat dan khas,BR01,False
+3917,5,Suasana teras nyaman dan sejuk,BR03,False
+3925,5,Rendangnya empuk dan bumbunya meresap. Antrean pembayaran panjang,BR02,False
+3930,2,Antrean pembayaran panjang,BR01,True
+3933,5,Suasana teras nyaman dan sejuk,BR01,False
+3937,5,Porsi pas dan harga sesuai,BR01,False
+3942,3,Pesanan datang terlalu lama saat jam makan siang,BR02,False
+3944,5,Ayam pop gurih dan sambalnya enak,BR04,False
+3945,2,Pesanan datang terlalu lama saat jam makan siang. Pelayanan ramah dan cepat,BR01,False
+3946,5,Pelayanan ramah dan cepat,BR02,False
+3952,5,Porsi pas dan harga sesuai. Teras terlalu panas pada siang hari,BR01,False
+3958,4,Pelayanan ramah dan cepat,BR01,False
+3959,5,Teh talua hangat dan khas,BR01,False
+3960,5,Suasana teras nyaman dan sejuk,BR02,False
+3961,5,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR01,False
+3962,4,Teh talua hangat dan khas,BR01,False
+3965,5,Pelayanan ramah dan cepat,BR04,False
+3968,5,Teh talua hangat dan khas,BR03,False
+3971,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR02,False
+3976,5,Suasana teras nyaman dan sejuk,BR04,False
+3984,4,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR03,False
+3985,4,Porsi pas dan harga sesuai,BR04,False
+3987,4,Sambalnya mantap dan pedasnya pas,BR02,False
+3988,5,Porsi pas dan harga sesuai,BR03,False
+3989,4,Teh talua hangat dan khas,BR01,False
+3992,5,Sambalnya mantap dan pedasnya pas,BR02,False
+3993,4,Ayam pop gurih dan sambalnya enak,BR02,False
+3999,5,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4002,4,Porsi pas dan harga sesuai,BR02,False
+4006,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4010,3,Dendeng kurang panas saat disajikan,BR01,False
+4020,4,Teh talua hangat dan khas,BR01,False
+4021,5,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR02,False
+4022,5,Teh talua hangat dan khas,BR02,False
+4023,3,Teras terlalu panas pada siang hari,BR03,False
+4024,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+4025,3,Antrean pembayaran panjang,BR02,True
+4028,4,Ayam pop gurih dan sambalnya enak. Pondok penuh dan harus menunggu lama,BR04,False
+4029,4,Sambalnya mantap dan pedasnya pas,BR03,False
+4031,5,Pelayanan ramah dan cepat,BR04,False
+4033,5,Porsi pas dan harga sesuai,BR02,False
+4034,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4037,5,Ayam pop gurih dan sambalnya enak,BR02,False
+4038,4,Sambalnya mantap dan pedasnya pas,BR01,False
+4046,3,Teras terlalu panas pada siang hari,BR04,True
+4047,4,Teh talua hangat dan khas,BR02,False
+4048,5,Porsi pas dan harga sesuai,BR02,False
+4051,4,Teh talua hangat dan khas,BR03,False
+4052,3,Pondok penuh dan harus menunggu lama,BR01,False
+4056,4,Rendangnya empuk dan bumbunya meresap,BR02,True
+4058,5,Suasana teras nyaman dan sejuk,BR01,False
+4059,5,Porsi pas dan harga sesuai,BR01,True
+4060,5,Pelayanan ramah dan cepat,BR02,False
+4062,4,Teh talua hangat dan khas,BR03,False
+4064,5,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR01,False
+4067,4,Sambalnya mantap dan pedasnya pas,BR01,False
+4069,1,Harga agak mahal untuk porsinya,BR02,True
+4071,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+4072,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4074,5,Suasana teras nyaman dan sejuk,BR02,False
+4075,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+4082,4,Ayam pop gurih dan sambalnya enak. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+4088,5,Pelayanan ramah dan cepat,BR04,False
+4089,5,Rendangnya empuk dan bumbunya meresap. Harga agak mahal untuk porsinya,BR01,False
+4090,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4093,5,Pelayanan ramah dan cepat,BR04,False
+4095,5,Ayam pop gurih dan sambalnya enak,BR02,False
+4097,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4099,3,Teras terlalu panas pada siang hari. Sambalnya mantap dan pedasnya pas,BR02,True
+4101,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4103,4,Rendangnya empuk dan bumbunya meresap,BR04,True
+4107,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+4108,3,Harga agak mahal untuk porsinya,BR03,False
+4110,4,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR01,False
+4113,5,Sambalnya mantap dan pedasnya pas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+4114,5,Rendangnya empuk dan bumbunya meresap. Gorengan terlalu lama keluar dari dapur,BR02,False
+4117,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4120,4,Pondok kayunya bersih dan terasa seperti di kampung. Dendeng kurang panas saat disajikan,BR03,False
+4121,4,Suasana teras nyaman dan sejuk. Harga agak mahal untuk porsinya,BR01,False
+4125,4,Pelayanan ramah dan cepat,BR02,False
+4126,4,Ayam pop gurih dan sambalnya enak,BR02,False
+4130,3,Dendeng kurang panas saat disajikan. Sambalnya mantap dan pedasnya pas,BR02,False
+4131,4,Sambalnya mantap dan pedasnya pas. Gorengan terlalu lama keluar dari dapur,BR01,False
+4134,3,Pesanan datang terlalu lama saat jam makan siang,BR03,True
+4136,3,Antrean pembayaran panjang,BR02,False
+4137,1,Dendeng kurang panas saat disajikan. Pelayanan ramah dan cepat,BR02,False
+4142,4,Ayam pop gurih dan sambalnya enak. Antrean pembayaran panjang,BR04,False
+4146,3,Menu kehabisan padahal masih sore,BR01,False
+4152,2,Harga agak mahal untuk porsinya,BR02,False
+4157,5,Suasana teras nyaman dan sejuk,BR01,False
+4159,5,Teh talua hangat dan khas,BR02,False
+4160,5,Suasana teras nyaman dan sejuk,BR04,False
+4162,3,Harga agak mahal untuk porsinya. Pondok kayunya bersih dan terasa seperti di kampung,BR01,True
+4163,5,Ayam pop gurih dan sambalnya enak,BR01,False
+4165,5,Teh talua hangat dan khas,BR03,False
+4167,5,Sambalnya mantap dan pedasnya pas,BR03,False
+4169,5,Pelayanan ramah dan cepat,BR03,False
+4172,4,Sambalnya mantap dan pedasnya pas,BR03,False
+4174,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4177,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+4178,3,Harga agak mahal untuk porsinya. Pelayanan ramah dan cepat,BR03,True
+4181,4,Pelayanan ramah dan cepat,BR02,False
+4182,5,Teh talua hangat dan khas. Antrean pembayaran panjang,BR04,False
+4185,5,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR03,False
+4186,4,Pelayanan ramah dan cepat. Dendeng kurang panas saat disajikan,BR02,False
+4187,4,Suasana teras nyaman dan sejuk,BR01,False
+4189,5,Teh talua hangat dan khas. Teras terlalu panas pada siang hari,BR02,False
+4193,2,Antrean pembayaran panjang,BR01,True
+4195,5,Porsi pas dan harga sesuai,BR04,False
+4196,5,Teh talua hangat dan khas,BR04,False
+4204,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+4209,5,Suasana teras nyaman dan sejuk,BR02,False
+4211,5,Pelayanan ramah dan cepat,BR03,False
+4214,5,Pondok kayunya bersih dan terasa seperti di kampung. Harga agak mahal untuk porsinya,BR01,False
+4216,4,Porsi pas dan harga sesuai,BR02,False
+4217,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4219,5,Ayam pop gurih dan sambalnya enak,BR04,False
+4221,4,Suasana teras nyaman dan sejuk,BR04,False
+4225,2,Teras terlalu panas pada siang hari,BR04,False
+4229,5,Pelayanan ramah dan cepat,BR01,False
+4235,5,Pelayanan ramah dan cepat. Antrean pembayaran panjang,BR01,False
+4236,5,Sambalnya mantap dan pedasnya pas. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+4237,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+4239,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR02,False
+4241,3,Pondok penuh dan harus menunggu lama,BR02,True
+4244,4,Teh talua hangat dan khas,BR01,False
+4246,3,Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4247,3,Menu kehabisan padahal masih sore,BR04,False
+4249,5,Porsi pas dan harga sesuai,BR02,False
+4250,5,Sambalnya mantap dan pedasnya pas. Pondok penuh dan harus menunggu lama,BR04,False
+4251,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4252,4,Pelayanan ramah dan cepat. Dendeng kurang panas saat disajikan,BR03,False
+4254,4,Porsi pas dan harga sesuai,BR04,False
+4259,5,Pelayanan ramah dan cepat,BR01,True
+4260,2,Antrean pembayaran panjang. Teh talua hangat dan khas,BR02,False
+4262,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4264,5,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR03,False
+4265,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4268,5,Sambalnya mantap dan pedasnya pas,BR01,False
+4269,4,Teh talua hangat dan khas,BR01,False
+4274,5,Teh talua hangat dan khas,BR03,True
+4275,5,Pelayanan ramah dan cepat,BR03,False
+4276,5,Sambalnya mantap dan pedasnya pas,BR01,False
+4277,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4282,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4283,4,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR03,False
+4286,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+4299,5,Rendangnya empuk dan bumbunya meresap,BR03,True
+4310,5,Suasana teras nyaman dan sejuk,BR02,False
+4313,5,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR02,False
+4315,5,Suasana teras nyaman dan sejuk. Dendeng kurang panas saat disajikan,BR03,False
+4316,2,Pondok penuh dan harus menunggu lama,BR01,False
+4318,5,Ayam pop gurih dan sambalnya enak,BR02,False
+4319,2,Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4320,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+4324,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4326,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+4327,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+4333,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+4334,2,Dendeng kurang panas saat disajikan. Sambalnya mantap dan pedasnya pas,BR02,True
+4337,3,Teras terlalu panas pada siang hari,BR01,True
+4341,5,Teh talua hangat dan khas. Antrean pembayaran panjang,BR02,False
+4342,5,Suasana teras nyaman dan sejuk,BR02,False
+4344,4,Ayam pop gurih dan sambalnya enak,BR01,False
+4346,5,Sambalnya mantap dan pedasnya pas,BR01,False
+4359,4,Porsi pas dan harga sesuai,BR04,False
+4360,2,Pesanan datang terlalu lama saat jam makan siang. Sambalnya mantap dan pedasnya pas,BR01,False
+4361,5,Teh talua hangat dan khas. Harga agak mahal untuk porsinya,BR01,False
+4364,5,Pelayanan ramah dan cepat,BR01,False
+4367,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+4370,4,Pelayanan ramah dan cepat,BR02,False
+4371,5,Rendangnya empuk dan bumbunya meresap,BR01,False
+4372,3,Antrean pembayaran panjang,BR02,False
+4373,5,Sambalnya mantap dan pedasnya pas. Teras terlalu panas pada siang hari,BR01,False
+4374,4,Rendangnya empuk dan bumbunya meresap,BR01,False
+4377,3,Harga agak mahal untuk porsinya,BR02,False
+4378,5,Teh talua hangat dan khas,BR04,False
+4380,4,Sambalnya mantap dan pedasnya pas,BR02,False
+4382,5,Ayam pop gurih dan sambalnya enak,BR02,False
+4383,5,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR02,False
+4389,4,Pelayanan ramah dan cepat,BR03,True
+4390,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4393,4,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR01,False
+4394,4,Teh talua hangat dan khas,BR03,False
+4400,5,Teh talua hangat dan khas,BR04,False
+4402,4,Ayam pop gurih dan sambalnya enak,BR01,False
+4403,5,Porsi pas dan harga sesuai,BR01,False
+4404,2,Dendeng kurang panas saat disajikan. Pelayanan ramah dan cepat,BR02,False
+4408,4,Teh talua hangat dan khas,BR01,False
+4409,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR01,False
+4410,4,Teh talua hangat dan khas. Menu kehabisan padahal masih sore,BR02,False
+4411,5,Porsi pas dan harga sesuai,BR03,False
+4412,5,Suasana teras nyaman dan sejuk. Menu kehabisan padahal masih sore,BR04,False
+4413,3,Pesanan datang terlalu lama saat jam makan siang,BR04,True
+4414,2,Pondok penuh dan harus menunggu lama,BR02,False
+4415,4,Sambalnya mantap dan pedasnya pas,BR04,False
+4417,3,Teras terlalu panas pada siang hari,BR02,False
+4420,5,Pelayanan ramah dan cepat,BR02,False
+4421,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR04,False
+4423,3,Dendeng kurang panas saat disajikan,BR02,False
+4426,5,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR02,False
+4427,1,Gorengan terlalu lama keluar dari dapur. Ayam pop gurih dan sambalnya enak,BR02,False
+4429,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4432,3,Pondok penuh dan harus menunggu lama,BR01,True
+4433,5,Suasana teras nyaman dan sejuk,BR02,False
+4434,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4435,5,Suasana teras nyaman dan sejuk,BR03,False
+4436,4,Porsi pas dan harga sesuai. Menu kehabisan padahal masih sore,BR02,False
+4439,3,Menu kehabisan padahal masih sore,BR01,False
+4444,3,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+4445,4,Sambalnya mantap dan pedasnya pas,BR02,False
+4446,4,Ayam pop gurih dan sambalnya enak. Gorengan terlalu lama keluar dari dapur,BR02,False
+4447,5,Suasana teras nyaman dan sejuk. Pesanan datang terlalu lama saat jam makan siang,BR01,False
+4453,3,Pondok penuh dan harus menunggu lama,BR01,True
+4455,5,Suasana teras nyaman dan sejuk,BR02,False
+4459,4,Suasana teras nyaman dan sejuk. Antrean pembayaran panjang,BR03,True
+4460,5,Pelayanan ramah dan cepat,BR01,False
+4463,2,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR03,False
+4464,4,Teh talua hangat dan khas,BR04,False
+4466,5,Rendangnya empuk dan bumbunya meresap. Teras terlalu panas pada siang hari,BR04,False
+4467,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+4468,2,Teras terlalu panas pada siang hari. Sambalnya mantap dan pedasnya pas,BR02,True
+4471,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4472,4,Ayam pop gurih dan sambalnya enak,BR01,True
+4475,4,Teh talua hangat dan khas,BR04,True
+4476,4,Pelayanan ramah dan cepat,BR03,False
+4479,5,Pelayanan ramah dan cepat,BR02,False
+4480,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+4481,1,Gorengan terlalu lama keluar dari dapur. Rendangnya empuk dan bumbunya meresap,BR02,True
+4484,4,Ayam pop gurih dan sambalnya enak,BR04,False
+4488,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR02,False
+4493,5,Pelayanan ramah dan cepat,BR01,True
+4498,3,Antrean pembayaran panjang,BR04,True
+4501,5,Porsi pas dan harga sesuai,BR02,False
+4508,3,Harga agak mahal untuk porsinya,BR04,False
+4509,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+4512,4,Rendangnya empuk dan bumbunya meresap. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4513,5,Suasana teras nyaman dan sejuk,BR02,False
+4514,4,Sambalnya mantap dan pedasnya pas,BR04,False
+4520,3,Teras terlalu panas pada siang hari,BR01,True
+4521,5,Porsi pas dan harga sesuai,BR02,False
+4524,4,Porsi pas dan harga sesuai,BR02,False
+4525,4,Pelayanan ramah dan cepat,BR03,False
+4526,5,Pelayanan ramah dan cepat,BR04,False
+4529,2,Antrean pembayaran panjang,BR04,False
+4530,1,Teras terlalu panas pada siang hari,BR01,False
+4534,4,Suasana teras nyaman dan sejuk,BR01,False
+4537,5,Porsi pas dan harga sesuai,BR04,False
+4540,4,Pelayanan ramah dan cepat,BR04,False
+4541,5,Ayam pop gurih dan sambalnya enak. Menu kehabisan padahal masih sore,BR02,False
+4549,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4551,5,Teh talua hangat dan khas,BR02,False
+4553,5,Pelayanan ramah dan cepat,BR02,False
+4559,3,Menu kehabisan padahal masih sore,BR01,False
+4560,5,Porsi pas dan harga sesuai. Menu kehabisan padahal masih sore,BR02,False
+4561,2,Harga agak mahal untuk porsinya,BR01,True
+4563,5,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR03,False
+4565,5,Pelayanan ramah dan cepat,BR04,False
+4566,2,Menu kehabisan padahal masih sore,BR01,False
+4568,4,Ayam pop gurih dan sambalnya enak,BR02,False
+4573,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+4574,5,Pelayanan ramah dan cepat,BR04,False
+4575,5,Teh talua hangat dan khas,BR04,False
+4577,5,Porsi pas dan harga sesuai,BR03,False
+4578,4,Pelayanan ramah dan cepat. Pesanan datang terlalu lama saat jam makan siang,BR04,False
+4582,5,Porsi pas dan harga sesuai,BR04,False
+4584,4,Rendangnya empuk dan bumbunya meresap. Menu kehabisan padahal masih sore,BR03,False
+4586,5,Pelayanan ramah dan cepat,BR03,False
+4591,3,Harga agak mahal untuk porsinya,BR03,False
+4596,5,Ayam pop gurih dan sambalnya enak,BR03,False
+4602,4,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4606,3,Gorengan terlalu lama keluar dari dapur,BR01,False
+4609,5,Sambalnya mantap dan pedasnya pas,BR02,True
+4619,5,Suasana teras nyaman dan sejuk,BR01,False
+4622,4,Suasana teras nyaman dan sejuk,BR01,False
+4623,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,True
+4625,5,Suasana teras nyaman dan sejuk,BR04,False
+4629,2,Dendeng kurang panas saat disajikan,BR01,False
+4631,5,Porsi pas dan harga sesuai,BR01,False
+4634,4,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR04,False
+4635,4,Teh talua hangat dan khas,BR03,False
+4637,5,Ayam pop gurih dan sambalnya enak,BR03,True
+4643,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+4644,5,Pondok kayunya bersih dan terasa seperti di kampung,BR02,False
+4646,4,Teh talua hangat dan khas,BR02,False
+4650,5,Teh talua hangat dan khas,BR03,False
+4653,2,Harga agak mahal untuk porsinya. Sambalnya mantap dan pedasnya pas,BR01,False
+4654,4,Pelayanan ramah dan cepat,BR04,True
+4659,3,Teras terlalu panas pada siang hari,BR04,False
+4663,2,Harga agak mahal untuk porsinya. Rendangnya empuk dan bumbunya meresap,BR01,True
+4667,2,Gorengan terlalu lama keluar dari dapur,BR04,True
+4668,4,Sambalnya mantap dan pedasnya pas. Antrean pembayaran panjang,BR04,True
+4673,5,Teh talua hangat dan khas,BR01,False
+4677,5,Pondok kayunya bersih dan terasa seperti di kampung. Menu kehabisan padahal masih sore,BR03,False
+4685,5,Suasana teras nyaman dan sejuk,BR02,False
+4686,5,Ayam pop gurih dan sambalnya enak,BR04,False
+4687,3,Antrean pembayaran panjang,BR03,False
+4688,4,Teh talua hangat dan khas,BR02,False
+4691,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4692,3,Dendeng kurang panas saat disajikan. Sambalnya mantap dan pedasnya pas,BR02,False
+4695,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+4696,4,Sambalnya mantap dan pedasnya pas,BR01,False
+4700,5,Teh talua hangat dan khas,BR04,False
+4702,5,Ayam pop gurih dan sambalnya enak,BR02,False
+4709,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4716,5,Suasana teras nyaman dan sejuk,BR02,False
+4724,3,Gorengan terlalu lama keluar dari dapur,BR01,False
+4725,4,Pelayanan ramah dan cepat. Gorengan terlalu lama keluar dari dapur,BR02,False
+4727,4,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR01,False
+4729,2,Dendeng kurang panas saat disajikan,BR01,True
+4734,5,Rendangnya empuk dan bumbunya meresap. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4742,5,Pelayanan ramah dan cepat,BR04,False
+4744,4,Porsi pas dan harga sesuai,BR01,False
+4747,5,Rendangnya empuk dan bumbunya meresap,BR04,False
+4750,5,Teh talua hangat dan khas,BR01,True
+4752,2,Antrean pembayaran panjang,BR02,False
+4753,5,Sambalnya mantap dan pedasnya pas,BR04,False
+4755,3,Gorengan terlalu lama keluar dari dapur,BR02,True
+4757,5,Ayam pop gurih dan sambalnya enak,BR04,False
+4759,2,Gorengan terlalu lama keluar dari dapur. Pondok kayunya bersih dan terasa seperti di kampung,BR03,True
+4760,5,Pelayanan ramah dan cepat,BR01,False
+4762,2,Antrean pembayaran panjang,BR02,True
+4763,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4766,4,Suasana teras nyaman dan sejuk,BR01,False
+4767,4,Pelayanan ramah dan cepat,BR01,False
+4768,4,Teh talua hangat dan khas,BR01,True
+4772,3,Gorengan terlalu lama keluar dari dapur,BR01,False
+4773,4,Suasana teras nyaman dan sejuk,BR01,False
+4774,5,Pondok kayunya bersih dan terasa seperti di kampung,BR01,False
+4775,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4776,4,Ayam pop gurih dan sambalnya enak,BR04,False
+4778,4,Pelayanan ramah dan cepat. Menu kehabisan padahal masih sore,BR01,False
+4788,5,Teh talua hangat dan khas,BR04,False
+4796,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+4800,3,Pesanan datang terlalu lama saat jam makan siang. Sambalnya mantap dan pedasnya pas,BR02,False
+4802,2,Menu kehabisan padahal masih sore. Sambalnya mantap dan pedasnya pas,BR01,True
+4803,2,Pondok penuh dan harus menunggu lama,BR02,False
+4813,5,Teh talua hangat dan khas,BR04,False
+4814,4,Pelayanan ramah dan cepat,BR01,False
+4825,5,Porsi pas dan harga sesuai,BR01,False
+4827,5,Pelayanan ramah dan cepat,BR02,False
+4828,5,Porsi pas dan harga sesuai. Dendeng kurang panas saat disajikan,BR03,False
+4829,5,Porsi pas dan harga sesuai,BR02,False
+4830,5,Pelayanan ramah dan cepat,BR01,False
+4832,4,Rendangnya empuk dan bumbunya meresap,BR02,True
+4833,3,Antrean pembayaran panjang. Sambalnya mantap dan pedasnya pas,BR04,True
+4835,3,Pesanan datang terlalu lama saat jam makan siang,BR01,False
+4841,4,Porsi pas dan harga sesuai,BR01,False
+4842,4,Porsi pas dan harga sesuai,BR02,False
+4849,2,Pondok penuh dan harus menunggu lama. Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+4851,4,Pelayanan ramah dan cepat. Harga agak mahal untuk porsinya,BR01,False
+4855,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4856,4,Suasana teras nyaman dan sejuk,BR01,False
+4858,1,Pondok penuh dan harus menunggu lama,BR02,True
+4859,4,Teh talua hangat dan khas,BR01,False
+4860,4,Suasana teras nyaman dan sejuk,BR01,False
+4861,5,Suasana teras nyaman dan sejuk,BR02,False
+4862,4,Porsi pas dan harga sesuai,BR03,False
+4868,4,Teh talua hangat dan khas,BR03,False
+4870,5,Teh talua hangat dan khas,BR02,False
+4871,2,Gorengan terlalu lama keluar dari dapur,BR02,False
+4874,5,Teh talua hangat dan khas,BR03,False
+4878,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+4879,5,Pondok kayunya bersih dan terasa seperti di kampung. Antrean pembayaran panjang,BR02,False
+4881,5,Porsi pas dan harga sesuai,BR03,False
+4884,4,Sambalnya mantap dan pedasnya pas,BR01,False
+4885,5,Teh talua hangat dan khas,BR01,False
+4887,4,Rendangnya empuk dan bumbunya meresap,BR02,False
+4888,5,Ayam pop gurih dan sambalnya enak,BR03,False
+4889,5,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4895,5,Rendangnya empuk dan bumbunya meresap. Gorengan terlalu lama keluar dari dapur,BR01,False
+4896,5,Rendangnya empuk dan bumbunya meresap,BR03,False
+4901,2,Teras terlalu panas pada siang hari,BR01,False
+4904,4,Sambalnya mantap dan pedasnya pas. Gorengan terlalu lama keluar dari dapur,BR01,False
+4905,4,Teh talua hangat dan khas,BR02,False
+4906,4,Suasana teras nyaman dan sejuk,BR02,False
+4908,5,Suasana teras nyaman dan sejuk,BR03,False
+4913,5,Teh talua hangat dan khas. Pesanan datang terlalu lama saat jam makan siang,BR02,False
+4914,4,Pondok kayunya bersih dan terasa seperti di kampung,BR03,False
+4917,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4918,4,Teh talua hangat dan khas,BR01,False
+4919,5,Teh talua hangat dan khas,BR02,False
+4920,5,Pelayanan ramah dan cepat. Pondok penuh dan harus menunggu lama,BR02,False
+4923,5,Porsi pas dan harga sesuai,BR01,False
+4924,5,Teh talua hangat dan khas,BR02,False
+4927,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4930,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR02,False
+4933,5,Pondok kayunya bersih dan terasa seperti di kampung,BR04,False
+4934,5,Pelayanan ramah dan cepat,BR04,False
+4939,4,Suasana teras nyaman dan sejuk,BR02,True
+4940,5,Sambalnya mantap dan pedasnya pas,BR02,False
+4943,5,Ayam pop gurih dan sambalnya enak,BR03,False
+4952,4,Ayam pop gurih dan sambalnya enak,BR03,False
+4954,5,Suasana teras nyaman dan sejuk. Pondok penuh dan harus menunggu lama,BR02,False
+4959,5,Pelayanan ramah dan cepat,BR01,False
+4960,5,Porsi pas dan harga sesuai,BR01,False
+4969,3,Menu kehabisan padahal masih sore,BR04,True
+4971,5,Ayam pop gurih dan sambalnya enak,BR04,False
+4976,3,Teras terlalu panas pada siang hari. Suasana teras nyaman dan sejuk,BR03,False
+4978,5,Pondok kayunya bersih dan terasa seperti di kampung. Pesanan datang terlalu lama saat jam makan siang,BR03,False
+4989,5,Ayam pop gurih dan sambalnya enak,BR01,False
+4994,4,Rendangnya empuk dan bumbunya meresap,BR03,False
+4997,5,Suasana teras nyaman dan sejuk. Gorengan terlalu lama keluar dari dapur,BR01,False
+4998,4,Rendangnya empuk dan bumbunya meresap. Pondok penuh dan harus menunggu lama,BR02,False
+4999,5,Pelayanan ramah dan cepat. Teras terlalu panas pada siang hari,BR04,False
+5000,5,Ayam pop gurih dan sambalnya enak. Dendeng kurang panas saat disajikan,BR01,False

@@ -1,0 +1,7 @@
+masalah,jumlah_ditemukan,teknik,alasan,jumlah_setelah
+Data duplikat (baris pesanan identik),85,drop_duplicates(),Satu pesanan tidak boleh dihitung dua kali pada revenue dan jumlah order,0
+Format tidak konsisten (tipe_layanan dan branch_id),460,"strip, lower, mapping ke kategori baku, upper()",Kategori yang berbeda penulisan akan terpecah pada grafik dan filter,0
+"Tipe data salah (tanggal teks dd/mm/yyyy, total berformat 'Rp')",350,"pd.to_datetime dengan dua format, hapus 'Rp' dan titik lalu to_numeric",Tanggal dan total harus bertipe datetime dan numerik agar dapat diagregasi,0
+Outlier tidak wajar (waktu persiapan <= 0 atau > 120 menit),30,Ditandai sebagai kosong lalu diimputasi (lihat nilai kosong),"Nilai tidak masuk akal secara operasional; bukan keterlambatan nyata, melainkan salah input",0
+"Nilai kosong (waktu_persiapan_menit, termasuk outlier yang dikosongkan)",130,Imputasi median per cabang dan jam,Median tahan terhadap outlier dan menjaga pola jam sibuk per cabang,0
+Total tidak sesuai jumlah order_items (validasi silang),0,Total dihitung ulang dari qty x harga_satuan,order_items adalah sumber kebenaran harga per baris,0

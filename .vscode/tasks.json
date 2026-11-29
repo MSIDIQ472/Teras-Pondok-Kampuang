@@ -1,0 +1,8 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "Pasang dependensi", "type": "shell", "command": "python -m pip install -r requirements.txt" },
+    { "label": "Jalankan dashboard", "type": "shell", "command": "python -m streamlit run app/main.py", "problemMatcher": [] },
+    { "label": "Jalankan tes", "type": "shell", "command": "python -m pytest -q", "problemMatcher": [] }
+  ]
+}

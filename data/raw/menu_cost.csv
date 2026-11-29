@@ -1,0 +1,31 @@
+menu_id,nama_menu,kategori,station,harga_jual,food_cost
+M01,Rendang Daging,Makanan Utama,Gulai & Rendang,35000,21000
+M02,Rendang Porsi Besar,Makanan Utama,Gulai & Rendang,58000,45000
+M03,Gulai Ikan,Makanan Utama,Gulai & Rendang,32000,19000
+M04,Gulai Kambing,Makanan Utama,Gulai & Rendang,45000,30000
+M05,Gulai Tunjang,Makanan Utama,Gulai & Rendang,38000,26000
+M06,Gulai Cubadak,Lauk,Gulai & Rendang,22000,11000
+M07,Kalio Ayam,Makanan Utama,Gulai & Rendang,30000,17000
+M08,Gulai Telur,Lauk,Gulai & Rendang,18000,9500
+M09,Ayam Pop,Makanan Utama,Gorengan & Bakar,30000,18000
+M10,Ayam Goreng Lado Hijau,Makanan Utama,Gorengan & Bakar,28000,17000
+M11,Dendeng Balado,Makanan Utama,Gorengan & Bakar,40000,30500
+M12,Sate Padang,Sate dan Bakar,Gorengan & Bakar,30000,17000
+M13,Ikan Bakar Sambal,Sate dan Bakar,Gorengan & Bakar,45000,32000
+M14,Perkedel,Gorengan,Gorengan & Bakar,8000,3000
+M15,Tahu Tempe Goreng,Gorengan,Gorengan & Bakar,9000,3500
+M16,Itik Lado Mudo,Makanan Utama,Gorengan & Bakar,42000,32500
+M17,Nasi Putih,Pelengkap,Sambal & Lauk,6000,2000
+M18,Sambal Lado,Pelengkap,Sambal & Lauk,7000,2500
+M19,Daun Singkong Rebus,Pelengkap,Sambal & Lauk,10000,4000
+M20,Terong Balado,Lauk,Sambal & Lauk,14000,6000
+M21,Telur Balado,Lauk,Sambal & Lauk,12000,6500
+M22,Paket Nasi Rendang,Paket,Sambal & Lauk,45000,31500
+M23,Paket Nasi Padang Komplit,Paket,Sambal & Lauk,55000,43000
+M24,Teh Talua,Minuman,Minuman & Dessert,15000,6000
+M25,Es Tebak,Minuman,Minuman & Dessert,14000,6000
+M26,Teh Tarik,Minuman,Minuman & Dessert,12000,4500
+M27,Es Teh Manis,Minuman,Minuman & Dessert,6000,1500
+M28,Kopi Kawa Daun,Minuman,Minuman & Dessert,13000,5000
+M29,Es Cendol,Dessert,Minuman & Dessert,14000,6500
+M30,Pisang Goreng Kipas,Dessert,Minuman & Dessert,12000,5000

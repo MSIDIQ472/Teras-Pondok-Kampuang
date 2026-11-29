@@ -1,0 +1,31 @@
+menu_id,nama_menu,kategori,station,harga_jual,food_cost,margin_rp,margin_pct,margin_rendah
+M01,Rendang Daging,Makanan Utama,Gulai & Rendang,35000,21000,14000,0.4,False
+M02,Rendang Porsi Besar,Makanan Utama,Gulai & Rendang,58000,45000,13000,0.22413793103448276,True
+M03,Gulai Ikan,Makanan Utama,Gulai & Rendang,32000,19000,13000,0.40625,False
+M04,Gulai Kambing,Makanan Utama,Gulai & Rendang,45000,30000,15000,0.3333333333333333,False
+M05,Gulai Tunjang,Makanan Utama,Gulai & Rendang,38000,26000,12000,0.3157894736842105,False
+M06,Gulai Cubadak,Lauk,Gulai & Rendang,22000,11000,11000,0.5,False
+M07,Kalio Ayam,Makanan Utama,Gulai & Rendang,30000,17000,13000,0.43333333333333335,False
+M08,Gulai Telur,Lauk,Gulai & Rendang,18000,9500,8500,0.4722222222222222,False
+M09,Ayam Pop,Makanan Utama,Gorengan & Bakar,30000,18000,12000,0.4,False
+M10,Ayam Goreng Lado Hijau,Makanan Utama,Gorengan & Bakar,28000,17000,11000,0.39285714285714285,False
+M11,Dendeng Balado,Makanan Utama,Gorengan & Bakar,40000,30500,9500,0.2375,True
+M12,Sate Padang,Sate dan Bakar,Gorengan & Bakar,30000,17000,13000,0.43333333333333335,False
+M13,Ikan Bakar Sambal,Sate dan Bakar,Gorengan & Bakar,45000,32000,13000,0.28888888888888886,False
+M14,Perkedel,Gorengan,Gorengan & Bakar,8000,3000,5000,0.625,False
+M15,Tahu Tempe Goreng,Gorengan,Gorengan & Bakar,9000,3500,5500,0.6111111111111112,False
+M16,Itik Lado Mudo,Makanan Utama,Gorengan & Bakar,42000,32500,9500,0.2261904761904762,True
+M17,Nasi Putih,Pelengkap,Sambal & Lauk,6000,2000,4000,0.6666666666666666,False
+M18,Sambal Lado,Pelengkap,Sambal & Lauk,7000,2500,4500,0.6428571428571429,False
+M19,Daun Singkong Rebus,Pelengkap,Sambal & Lauk,10000,4000,6000,0.6,False
+M20,Terong Balado,Lauk,Sambal & Lauk,14000,6000,8000,0.5714285714285714,False
+M21,Telur Balado,Lauk,Sambal & Lauk,12000,6500,5500,0.4583333333333333,False
+M22,Paket Nasi Rendang,Paket,Sambal & Lauk,45000,31500,13500,0.3,False
+M23,Paket Nasi Padang Komplit,Paket,Sambal & Lauk,55000,43000,12000,0.21818181818181817,True
+M24,Teh Talua,Minuman,Minuman & Dessert,15000,6000,9000,0.6,False
+M25,Es Tebak,Minuman,Minuman & Dessert,14000,6000,8000,0.5714285714285714,False
+M26,Teh Tarik,Minuman,Minuman & Dessert,12000,4500,7500,0.625,False
+M27,Es Teh Manis,Minuman,Minuman & Dessert,6000,1500,4500,0.75,False
+M28,Kopi Kawa Daun,Minuman,Minuman & Dessert,13000,5000,8000,0.6153846153846154,False
+M29,Es Cendol,Dessert,Minuman & Dessert,14000,6500,7500,0.5357142857142857,False
+M30,Pisang Goreng Kipas,Dessert,Minuman & Dessert,12000,5000,7000,0.5833333333333334,False
