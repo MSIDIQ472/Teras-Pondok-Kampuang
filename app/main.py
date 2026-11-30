@@ -30,7 +30,7 @@ if IS_DARK:
     TH = dict(page="#120B08", side="#2A1710", panelbg="#1E1511", card="#2B1D16", card2="#2B1D16", pill="#2B1D16",
               first="#D09870", firsttxt="#1A100C", btn="#2B1D16")
 else:
-    TH = dict(page="#602818", side="#602818", panelbg="#FFFDF9", card="#F3EDE4", card2="#F8F3EB", pill="#F3EDE4",
+    TH = dict(page="#EFE5D6", side="#602818", panelbg="#FFFDF9", card="#F3EDE4", card2="#F8F3EB", pill="#F3EDE4",
               first="#602818", firsttxt="#FFFFFF", btn="#FFFFFF")
 P, S, LINE = BRAND["primary"], BRAND["secondary"], BRAND["line"]
 HEAD = "#602818" if not IS_DARK else "#D09870"
@@ -66,7 +66,7 @@ h1, h2, h3, .kpi b, .ttl {{ font-family: Lora, Georgia, serif; }}
 .sb-h {{ font-size: .7rem; font-weight: 700; letter-spacing: .08em; opacity: .7; margin: 22px 0 8px; }}
 .bar {{ height: 4px; background: rgba(255,255,255,.28); border-radius: 4px; margin: 4px 0 10px; }}
 .bar i {{ display: block; height: 4px; background: #fff; border-radius: 4px; }}
-.block-container {{ max-width: none; width: calc(100% - 14px); margin: 14px 14px 14px 0; padding: 1.6rem 2.2rem 2rem; background: {TH['panelbg']}; border-radius: 38px; min-height: calc(100vh - 28px); }}
+.block-container {{ max-width: none; width: calc(100% - 14px); margin: 14px 14px 14px 0; padding: 1.6rem 2.2rem 2rem; background: {TH['panelbg']}; border-radius: 38px; min-height: calc(100vh - 28px); height: auto !important; flex: none !important; }}
 .ttl {{ font-size: 2rem; font-weight: 700; color: {HEAD}; margin: 0; line-height: 1.1; }}
 .pill {{ background: {TH['pill']}; border-radius: 999px; padding: 11px 22px; font-size: .88rem; color: {BRAND['neutral']}; display: block; }}
 .sectionhead {{ font-weight: 700; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; margin: 26px 0 2px; color: {BRAND['ink']}; }}
@@ -139,18 +139,43 @@ div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: inv
 .cl .cl-h b {{ font-weight: 600; }}
 .sb-count {{ font-size: .78rem; opacity: .8; margin-top: -6px; }}
 .date-err {{ font-weight: 700; font-size: .85rem; line-height: 1.35; margin: -6px 0 10px; }}
-@media (min-width: 769px) {{
+/* ---- tata letak responsif ----
+   Kolom Streamlit tidak pernah turun baris di atas 640 px. Kolom di area isi dibuat boleh turun baris
+   bila lebarnya kurang dari 300 px, sehingga laptop kecil dan tablet tidak memaksa kolom sempit. */
+.block-container {{ container-type: inline-size; }}
+.block-container [data-testid="stHorizontalBlock"] {{ flex-wrap: wrap; row-gap: 1rem; }}
+.block-container [data-testid="stColumn"] {{ min-width: min(100%, 300px); }}
+.st-key-topbar [data-testid="stColumn"] {{ min-width: 0; }}
+.st-key-topbar [data-testid="stColumn"]:nth-child(1) {{ flex: 1 1 200px !important; }}
+.st-key-topbar [data-testid="stColumn"]:nth-child(2) {{ flex: 3 1 280px !important; }}
+.st-key-topbar [data-testid="stColumn"]:nth-child(3) {{ flex: 1 1 150px !important; max-width: 220px; }}
+.ttl {{ white-space: nowrap; }}
+/* KPI: grid yang turun baris sendiri */
+.kpis {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 10px 0 4px; }}
+.kpis.few {{ grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }}
+.kpis.two {{ max-width: 620px; }}
+.kpis.seven {{ grid-template-columns: repeat(7, minmax(0, 1fr)); }}
+@container (max-width: 900px) {{ .kpis.seven {{ grid-template-columns: repeat(4, minmax(0, 1fr)); }} }}
+@container (max-width: 520px) {{ .kpis.seven {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+/* kartu peringatan: grid 3 / 2 / 1 kolom menurut lebar area isi, tinggi kartu sama per baris */
+.st-key-qgrid {{ display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 18px; margin-top: 8px; }}
+.st-key-qgrid > div {{ height: 100%; }}
+@container (max-width: 860px) {{ .st-key-qgrid {{ grid-template-columns: repeat(2, minmax(0, 1fr)); }} }}
+@container (max-width: 520px) {{ .st-key-qgrid {{ grid-template-columns: 1fr; }} }}
+/* desktop lebar: sidebar selalu terlihat */
+@media (min-width: 1025px) {{
   [data-testid="stSidebarCollapseButton"], [data-testid="stExpandSidebarButton"], [data-testid="stSidebarCollapsedControl"] {{ display: none !important; }}
   section[data-testid="stSidebar"] {{ transform: none !important; margin-left: 0 !important; min-width: 300px !important; visibility: visible !important; }}
 }}
-@media (max-width: 768px) {{
+/* tablet dan ponsel: sidebar dibuka lewat tombol Menu */
+@media (max-width: 1024px) {{
+  .block-container {{ padding-top: 3.4rem !important; }}
   [data-testid="stExpandSidebarButton"] > * {{ display: none !important; }}
   [data-testid="stExpandSidebarButton"] {{ width: auto !important; height: auto !important; }}
   [data-testid="stExpandSidebarButton"]::after {{ content: "☰  Menu"; font-weight: 700; font-size: .9rem; color: {BRAND['ink']}; padding: 9px 16px; border: 1px solid {LINE}; border-radius: 12px; background: {TH['card']}; display: inline-block; }}
 }}
 @media (max-width: 768px) {{
   .block-container {{ width: calc(100% - 16px) !important; margin: 8px !important; padding: 3.2rem 1rem 1.5rem !important; border-radius: 24px !important; min-height: 0; }}
-  [class*="st-key-qc_"] {{ height: auto; }}
   .ttl {{ font-size: 1.6rem; }}
   .pill {{ font-size: .8rem; padding: 9px 14px; }}
   .kpi {{ min-height: 0; }}
@@ -205,6 +230,10 @@ def kpi_card(label: str, value: str, target: str, key: str, raw) -> str:
     return f'<div class="kpi"><small>{label}</small><b>{value}</b><i>{target}</i><u class="s-{code}">{GLYPH[code]} {text}</u></div>'
 
 
+def kpi_row(cards: list[str], cls: str = "") -> None:
+    st.markdown(f'<div class="kpis {cls}">{"".join(cards)}</div>', unsafe_allow_html=True)
+
+
 def kpi(key: str) -> str:
     label, target, fmt_value = KPI_SPEC[key]
     return kpi_card(label, fmt_value(K[key]), target, key, K[key])
@@ -231,8 +260,7 @@ def show_alert_detail(a) -> None:
         d = alert_detail(a.key, AP)
         st.markdown(f'<span class="lv lv-{a.level}" style="font-weight:700;font-size:.75rem">{LEVEL[a.level]}</span>'
                     f'<div class="dt-rule">Aturan: {d.rule}</div>', unsafe_allow_html=True)
-        for col, (label, value) in zip(st.columns(len(d.metrics)), d.metrics):
-            col.markdown(f'<div class="kpi dt-m"><small>{label}</small><b>{html.escape(value)}</b></div>', unsafe_allow_html=True)
+        kpi_row([f'<div class="kpi dt-m"><small>{label}</small><b>{html.escape(value)}</b></div>' for label, value in d.metrics], "few")
         section(d.table_title, "Dihitung dari data sesuai filter aktif")
         st.dataframe(d.table, hide_index=True, width="stretch")
         section("Tindakan yang disarankan", "")
@@ -294,7 +322,8 @@ else:
         PROBLEM = ("Data tidak tersedia", "Tidak ada pesanan yang cocok dengan filter. Ubah rentang tanggal, cabang, atau kategori menu.")
 
 # ---------------- bilah atas ----------------
-t1, t2, t3 = st.columns([2.2, 4, 1.3], vertical_alignment="center")
+with st.container(key="topbar"):
+    t1, t2, t3 = st.columns([2.2, 4, 1.3], vertical_alignment="center")
 t1.markdown(f'<div class="ttl">{PAGE}</div>', unsafe_allow_html=True)
 periode = f"Menampilkan {start:%d %b} - {end:%d %b %Y}" if DATE_OK else "Rentang tanggal belum lengkap"
 t2.markdown(f'<span class="pill">{periode} · {len(CAB)} cabang · {len(KAT)} kategori · data fiktif</span>', unsafe_allow_html=True)
@@ -321,9 +350,9 @@ if PAGE == "Overview":
     section("Antrean tindakan", f"{len(ALERTS)} aturan aktif dari 6")
     if ALERTS:
         opened = None
-        for row in range(0, len(ALERTS), 3):
-            for col, (i, a) in zip(st.columns(3, gap="medium"), list(enumerate(ALERTS))[row:row + 3]):
-                with col.container(key=f"qc_{a.key}{'_first' if i == 0 else ''}"):
+        with st.container(key="qgrid"):
+            for i, a in enumerate(ALERTS):
+                with st.container(key=f"qc_{a.key}{'_first' if i == 0 else ''}"):
                     st.markdown(quick_card(a, i == 0), unsafe_allow_html=True)
                     if st.button("Lihat detail", key=f"det_{a.key}"):
                         opened = a
@@ -332,9 +361,7 @@ if PAGE == "Overview":
     else:
         st.success("Tidak ada tindakan hari ini. Semua aturan bisnis berada dalam batas.")
     section("Ringkasan KPI", "Target dan status mengikuti Tabel 6 laporan")
-    cols = st.columns(7)
-    for col, k in zip(cols, KPI_SPEC):
-        col.markdown(kpi(k), unsafe_allow_html=True)
+    kpi_row([kpi(k) for k in KPI_SPEC], "seven")
     section("Revenue harian", "PB-01 · Line chart")
     mode = st.radio("Tampilan", ["Total", "Per cabang"], horizontal=True, label_visibility="collapsed", key="rev_mode")
     st.plotly_chart(charts.revenue_line(AP, per_cabang=mode == "Per cabang"), width="stretch")
@@ -351,9 +378,7 @@ if PAGE == "Overview":
 # ---------------- Operasional ----------------
 if PAGE == "Operasional":
     st.caption("Filter kategori tidak memengaruhi heatmap okupansi.")
-    k1, k2, k3 = st.columns(3)
-    for col, k in zip((k1, k2, k3), ("prep", "late", "occ")):
-        col.markdown(kpi(k), unsafe_allow_html=True)
+    kpi_row([kpi(k) for k in ("prep", "late", "occ")], "few")
     lc, rc = st.columns([2.3, 1])
     with lc:
         section("Kapan dan di mana meja penuh? Okupansi per zona dan jam", "PB-03, PB-06 · Heatmap")
@@ -383,9 +408,8 @@ if PAGE == "Operasional":
 # ---------------- Inventaris ----------------
 if PAGE == "Inventaris":
     st.caption("Stok adalah data snapshot 14 hari tanpa tanggal. Filter tanggal dan kategori menu tidak berlaku di halaman ini; filter cabang berlaku.")
-    k1, k2, _ = st.columns([1, 1, 2])
-    k1.markdown(kpi_card("Item stok kritis", f"{K['stok_kritis']} dari {K['stok_total']}", "stok akhir < stok minimum", "stok", None), unsafe_allow_html=True)
-    k2.markdown(kpi("waste"), unsafe_allow_html=True)
+    kpi_row([kpi_card("Item stok kritis", f"{K['stok_kritis']} dari {K['stok_total']}", "stok akhir < stok minimum", "stok", None),
+             kpi("waste")], "few two")
     lc, rc = st.columns([2, 1])
     with lc:
         section("Daftar bahan yang perlu dipesan", "PB-07 · Tabel kerja")
@@ -417,9 +441,7 @@ if PAGE == "Inventaris":
 # ---------------- Keuangan & Menu ----------------
 if PAGE == "Keuangan & Menu":
     m, low, share = low_margin_menu(AP)
-    k1, k2, _ = st.columns([1, 1, 2])
-    k1.markdown(kpi("margin"), unsafe_allow_html=True)
-    k2.markdown(kpi_card("Menu margin < 25%", f"{len(low)} dari {len(m)}", f"{pct(share)} porsi terjual", "low", None), unsafe_allow_html=True)
+    kpi_row([kpi("margin"), kpi_card("Menu margin < 25%", f"{len(low)} dari {len(m)}", f"{pct(share)} porsi terjual", "low", None)], "few two")
     lc, rc = st.columns([2, 1])
     with lc:
         section("Apakah menu laris juga menguntungkan?", "PB-10 · Scatter plot")

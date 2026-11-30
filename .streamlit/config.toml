@@ -3,7 +3,8 @@ primaryColor = "#602818"
 backgroundColor = "#FBF5EC"
 secondaryBackgroundColor = "#F4E8D6"
 textColor = "#2B1D16"
-font = "sans serif"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "Lora:https://fonts.googleapis.com/css2?family=Lora:wght@600;700&display=swap"
 
 [server]
 # headless = true: tanpa ini Streamlit menunggu input email di terminal dan server di Streamlit Cloud gagal menyala
