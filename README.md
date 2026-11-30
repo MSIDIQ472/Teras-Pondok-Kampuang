@@ -9,14 +9,16 @@ Butuh Python 3.12 atau lebih baru (versi pustaka di `requirements.txt` sudah diu
 - Windows: jalankan `run.bat`
 - macOS atau Linux: jalankan `./run.sh`
 
-Skrip membuat `.venv`, memasang dependensi, lalu membuka dasbor di http://localhost:8501.
+Skrip membuat `.venv`, memasang dependensi, lalu membuka dasbor di http://localhost:8501. Pada pemakaian pertama Streamlit bertanya alamat email di terminal; tekan Enter untuk melewatinya.
+
+`.streamlit/config.toml` memakai `headless = true` agar server tidak menunggu input saat berjalan di Streamlit Community Cloud. Karena itu perintah lokal memakai `--server.headless false` supaya peramban tetap terbuka otomatis.
 Cara manual:
 
 ```
 python -m venv .venv
 .venv\Scripts\activate        # macOS/Linux: source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m streamlit run app/main.py
+python -m streamlit run app/main.py --server.headless false
 ```
 
 Di VS Code: buka folder ini, pilih interpreter `.venv`, lalu tekan F5 ("Jalankan dashboard (Streamlit)").

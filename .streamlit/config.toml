@@ -6,7 +6,8 @@ textColor = "#2B1D16"
 font = "sans serif"
 
 [server]
-headless = false
+# headless = true: tanpa ini Streamlit menunggu input email di terminal dan server di Streamlit Cloud gagal menyala
+headless = true
 
 [browser]
 gatherUsageStats = false

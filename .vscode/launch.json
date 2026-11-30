@@ -6,7 +6,7 @@
       "type": "debugpy",
       "request": "launch",
       "module": "streamlit",
-      "args": ["run", "app/main.py"],
+      "args": ["run", "app/main.py", "--server.headless", "false"],
       "cwd": "${workspaceFolder}",
       "justMyCode": true
     }
