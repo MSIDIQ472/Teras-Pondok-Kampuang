@@ -4,7 +4,7 @@ Proyek akhir Visualisasi Data (DIF61143), Informatika, Universitas Andalas.
 Dasbor analitik untuk restoran fiktif Teras Pondok Kampuang (4 cabang di Sumatra Barat) berbasis Streamlit dan Plotly. Data bersifat sintetis, periode 1 sampai 14 November 2026.
 
 ## Menjalankan
-Butuh Python 3.10 atau lebih baru.
+Butuh Python 3.12 atau lebih baru (versi pustaka di `requirements.txt` sudah diuji dengan Python 3.12).
 
 - Windows: jalankan `run.bat`
 - macOS atau Linux: jalankan `./run.sh`
@@ -23,8 +23,10 @@ Di VS Code: buka folder ini, pilih interpreter `.venv`, lalu tekan F5 ("Jalankan
 
 ## Tes
 ```
+python -m pip install -r requirements-dev.txt
 python -m pytest -q
 ```
+`requirements.txt` hanya berisi pustaka yang dibutuhkan dasbor saat berjalan. `requirements-dev.txt` menambahkan pytest, jupyter, dan nbconvert.
 Tes membandingkan KPI dasbor dengan hitungan langsung dari CSV, memeriksa filter, dan memastikan seluruh halaman dapat dimuat pada mode terang dan gelap.
 
 ## Fitur
@@ -58,3 +60,15 @@ Tes membandingkan KPI dasbor dengan hitungan langsung dari CSV, memeriksa filter
 - Okupansi adalah data turunan, bukan hasil sensor.
 - Tidak ada data staf, sehingga Delay Alert hanya menyarankan penambahan staf tanpa jumlah.
 - Peta cabang memakai OpenStreetMap dan membutuhkan koneksi internet.
+
+## Deploy ke Streamlit Community Cloud
+Repo: https://github.com/MSIDIQ472/Teras-Pondok-Kampuang (cabang `main`).
+
+1. Buka https://share.streamlit.io lalu masuk dengan akun GitHub pemilik repo.
+2. Pilih **Create app**, lalu **Deploy a public app from GitHub**.
+3. Isi: Repository `MSIDIQ472/Teras-Pondok-Kampuang`, Branch `main`, Main file path `app/main.py`.
+4. Buka **Advanced settings** dan pilih Python **3.12**. Dasbor tidak memakai secrets, jadi kolom secrets dibiarkan kosong.
+5. Opsional: isi App URL, misalnya `teras-pondok-kampuang`.
+6. Tekan **Deploy**. Streamlit Cloud memasang paket dari `requirements.txt` lalu menjalankan dasbor.
+
+Setiap push ke `main` akan memperbarui aplikasi secara otomatis. Data dibaca dari `data/clean` di repo, sehingga tidak perlu basis data. Peta memakai ubin OpenStreetMap dan membutuhkan koneksi internet di sisi pengguna.
