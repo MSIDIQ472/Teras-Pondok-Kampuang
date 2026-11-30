@@ -1,6 +1,7 @@
 """Dashboard Analitik Restoran Teras Pondok Kampuang. Jalankan: streamlit run app/main.py"""
 from __future__ import annotations
 
+import html
 import sys
 from pathlib import Path
 
@@ -15,7 +16,7 @@ from alerts import compute_alerts  # noqa: E402
 from data_loader import load_all  # noqa: E402
 from filters import Filters, apply_filters, default_filters  # noqa: E402
 from fmt import num, pct, rupiah, rupiah_juta  # noqa: E402
-from metrics import critical_stock, kpis, low_margin_menu, slowest_station, status  # noqa: E402
+from metrics import critical_stock, kpis, low_margin_menu, revenue_by_branch, slowest_station, status  # noqa: E402
 from theme import BRAND, DARK  # noqa: E402
 
 st.set_page_config(page_title="Teras Pondok Kampuang", page_icon=str(ROOT / "assets" / "logo.png"), layout="wide", initial_sidebar_state="auto")
@@ -65,7 +66,7 @@ h1, h2, h3, .kpi b, .ttl {{ font-family: Lora, Georgia, serif; }}
 .sb-h {{ font-size: .7rem; font-weight: 700; letter-spacing: .08em; opacity: .7; margin: 22px 0 8px; }}
 .bar {{ height: 4px; background: rgba(255,255,255,.28); border-radius: 4px; margin: 4px 0 10px; }}
 .bar i {{ display: block; height: 4px; background: #fff; border-radius: 4px; }}
-.block-container {{ max-width: none; margin: 14px 14px 14px 0; padding: 1.6rem 2.2rem 2rem; background: {TH['panelbg']}; border-radius: 38px; min-height: calc(100vh - 28px); }}
+.block-container {{ max-width: none; width: calc(100% - 14px); margin: 14px 14px 14px 0; padding: 1.6rem 2.2rem 2rem; background: {TH['panelbg']}; border-radius: 38px; min-height: calc(100vh - 28px); }}
 .ttl {{ font-size: 2rem; font-weight: 700; color: {HEAD}; margin: 0; line-height: 1.1; }}
 .pill {{ background: {TH['pill']}; border-radius: 999px; padding: 11px 22px; font-size: .88rem; color: {BRAND['neutral']}; display: block; }}
 .sectionhead {{ font-weight: 700; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; margin: 26px 0 2px; color: {BRAND['ink']}; }}
@@ -107,6 +108,20 @@ div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: inv
 .empty {{ text-align: center; }}
 .empty b {{ display: block; font-family: Lora, Georgia, serif; font-size: 1.35rem; margin-bottom: 8px; color: {BRAND['ink']}; }}
 .empty span {{ color: {BRAND['neutral']}; }}
+.flow {{ display: flex; align-items: stretch; gap: 6px; background: {TH['card2']}; border-radius: 18px; padding: 18px 14px; }}
+.flow-step {{ flex: 1 1 0; min-width: 0; border: 1px solid; border-radius: 12px; padding: 10px 6px; text-align: center; color: {BRAND['ink']}; }}
+.flow-step.hot {{ border-width: 2px; }}
+.flow-step b {{ display: block; font-size: .86rem; line-height: 1.25; }}
+.flow-step span {{ display: block; font-size: .72rem; color: {BRAND['neutral']}; line-height: 1.25; margin-top: 2px; }}
+.flow-step.hot span {{ color: {BRAND['ink']}; }}
+.flow-arrow {{ align-self: center; font-size: .7rem; }}
+.flow-note {{ font-weight: 700; font-size: .9rem; margin: 8px 2px 0; }}
+.cl {{ list-style: none; margin: 0; padding: 4px 16px; background: {TH['card']}; border-radius: 14px; }}
+.cl li {{ display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid {LINE}; font-size: .88rem; line-height: 1.35; }}
+.cl li:first-child {{ border-top: 0; }}
+.cl li b {{ font-variant-numeric: tabular-nums; }}
+.cl .cl-h {{ color: {BRAND['neutral']}; font-size: .75rem; font-weight: 600; }}
+.cl .cl-h b {{ font-weight: 600; }}
 .sb-count {{ font-size: .78rem; opacity: .8; margin-top: -6px; }}
 .date-err {{ font-weight: 700; font-size: .85rem; line-height: 1.35; margin: -6px 0 10px; }}
 @media (min-width: 769px) {{
@@ -119,13 +134,17 @@ div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: inv
   [data-testid="stExpandSidebarButton"]::after {{ content: "☰  Menu"; font-weight: 700; font-size: .9rem; color: {BRAND['ink']}; padding: 9px 16px; border: 1px solid {LINE}; border-radius: 12px; background: {TH['card']}; display: inline-block; }}
 }}
 @media (max-width: 768px) {{
-  .block-container {{ margin: 8px !important; padding: 3.2rem 1rem 1.5rem !important; border-radius: 24px !important; min-height: 0; }}
+  .block-container {{ width: calc(100% - 16px) !important; margin: 8px !important; padding: 3.2rem 1rem 1.5rem !important; border-radius: 24px !important; min-height: 0; }}
   .qgrid {{ grid-template-columns: 1fr; gap: 22px; }}
   .qc {{ min-height: 0; }}
   .ttl {{ font-size: 1.6rem; }}
   .pill {{ font-size: .8rem; padding: 9px 14px; }}
   .kpi {{ min-height: 0; }}
   .kpi b {{ white-space: normal; }}
+  .flow {{ flex-direction: column; }}
+  .flow-step {{ flex: none; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; text-align: left; padding: 8px 12px; }}
+  .flow-step span {{ margin: 0; text-align: right; }}
+  .flow-arrow {{ transform: rotate(90deg); }}
 }}
 </style>
 """, unsafe_allow_html=True)
@@ -278,6 +297,8 @@ if PAGE == "Overview":
     with b:
         section("Revenue per cabang", "PB-01 · Peta titik")
         st.plotly_chart(charts.branch_map(AP), width="stretch")
+        rows = "".join(f"<li><span>{html.escape(k)}</span><b>{rupiah_juta(v)}</b></li>" for k, v in revenue_by_branch(AP).items())
+        st.markdown(f'<ol class="cl"><li class="cl-h"><span>Cabang</span><b>Revenue</b></li>{rows}</ol>', unsafe_allow_html=True)
 
 # ---------------- Operasional ----------------
 if PAGE == "Operasional":
@@ -290,14 +311,14 @@ if PAGE == "Operasional":
         section("Kapan dan di mana meja penuh? Okupansi per zona dan jam", "PB-03, PB-06 · Heatmap")
         st.plotly_chart(charts.occupancy_heatmap(AP), width="stretch")
         section("Alur proses pesanan", "PB-12 · Diagram alur (kualitatif)")
-        st.plotly_chart(charts.flow_diagram(slowest_station(AP["items"])), width="stretch")
+        st.markdown(charts.flow_html(slowest_station(AP["items"])), unsafe_allow_html=True)
     with rc:
         sel = [a for a in ALERTS if a.key in ("peak", "underused", "delay")]
         body = "".join(alert_html(a) for a in sel) or '<div class="alert">Tidak ada peringatan operasional.</div>'
         st.markdown(f'<div class="queue"><b style="font-family:Lora,serif">Catatan dari data</b>{body}</div>', unsafe_allow_html=True)
     a, b, c = st.columns([1.3, 1.1, 0.8])
     with a:
-        section("Sebaran waktu persiapan", "PB-04 · Histogram")
+        section("Sebaran waktu persiapan", "PB-04 · Histogram · merah = terlambat (> 15 menit)")
         st.plotly_chart(charts.prep_hist(AP), width="stretch")
     with b:
         section("Waktu per station dapur", "PB-05 · Box plot")
@@ -337,7 +358,7 @@ if PAGE == "Inventaris":
             st.download_button("Buat pesanan pengadaan (unduh draf CSV)", pick.to_csv(index=False).encode("utf-8-sig"),
                                file_name="draf_pesanan_pengadaan.csv", mime="text/csv", type="primary", disabled=pick.empty)
     with rc:
-        section("Food waste per bahan (batas 5%)", "PB-08 · Bar chart")
+        section("Food waste per bahan (batas 5%)", "PB-08 · Bar chart · garis putus = batas 5%")
         st.plotly_chart(charts.waste_bar(AP), width="stretch")
         section("Item stok kritis per cabang", "PB-07 · Bar chart")
         st.plotly_chart(charts.stock_by_branch(AP), width="stretch")
@@ -380,4 +401,10 @@ if PAGE == "Keuangan & Menu":
             st.caption(f"Rata-rata rating {num(AP['feedback'].rating.mean(), 1)} dari {num(len(AP['feedback']))} ulasan.")
     with c:
         section("Keluhan terbanyak", "PB-11 · Daftar")
-        st.dataframe(charts.top_complaints(AP["feedback"]), hide_index=True, width="stretch")
+        kel = charts.top_complaints(AP["feedback"])
+        if kel.empty:
+            st.info("Tidak ada keluhan pada filter ini.")
+        else:
+            # Daftar HTML agar teks keluhan turun baris dan jumlah ulasan selalu terlihat, juga di ponsel
+            rows = "".join(f"<li><span>{html.escape(k)}</span><b>{num(v)}</b></li>" for k, v in zip(kel.Keluhan, kel.Ulasan))
+            st.markdown(f'<ol class="cl"><li class="cl-h"><span>Keluhan</span><b>Ulasan</b></li>{rows}</ol>', unsafe_allow_html=True)

@@ -74,10 +74,12 @@ def test_tema_tidak_bocor_antar_thread():
 def test_diagram_alur_mode_gelap_tidak_putih():
     charts.set_theme(True)
     try:
-        fills = {s.fillcolor for s in charts.flow_diagram(("Gorengan & Bakar", 9.0)).layout.shapes}
+        html = charts.flow_html(("Gorengan & Bakar", 9.0))
     finally:
         charts.set_theme(False)
-    assert "#FFFFFF" not in fills
+    assert "#FFFFFF" not in html
+    assert html.count('class="flow-step') == 6
+    assert "Gorengan &amp; Bakar rata-rata 9,0 menit" in html
 
 
 # ---------- aturan peringatan dan hitungan bersama ----------
@@ -163,3 +165,20 @@ def test_label_expander_filter_tetap():
     at.multiselect(key="f_cabang").set_value(["BR01"]).run()
     assert [e.label for e in at.sidebar.expander] == awal == ["Cabang", "Kategori menu"]
     assert any("1 dari 4 cabang" in m.value for m in at.sidebar.markdown)
+
+
+def test_revenue_per_cabang(full):
+    from metrics import revenue_by_branch
+    r = revenue_by_branch(full)
+    assert len(r) == 4 and r.is_monotonic_decreasing
+    assert r.sum() == pytest.approx(full["items"].revenue_item.sum())
+    assert set(r.index) == set(full["branches"].kota)
+
+
+def test_daftar_keluhan_dan_revenue_cabang_tampil():
+    """Daftar HTML menggantikan tabel agar angka tidak terpotong di layar sempit."""
+    at = AppTest.from_file(APP, default_timeout=60).run()
+    assert any('class="cl"' in m.value and "Revenue" in m.value for m in at.markdown)
+    at.sidebar.radio(key="page").set_value("Keuangan & Menu").run()
+    assert not at.exception
+    assert any('class="cl"' in m.value and "Ulasan" in m.value for m in at.markdown)

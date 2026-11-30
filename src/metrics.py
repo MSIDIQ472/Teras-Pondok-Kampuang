@@ -83,6 +83,13 @@ def critical_stock(inv: pd.DataFrame) -> pd.DataFrame:
     return k.sort_values("rasio")
 
 
+def revenue_by_branch(ap: dict) -> pd.Series:
+    """Revenue per kota cabang, urut dari terbesar. Cabang tanpa penjualan bernilai 0."""
+    rev = ap["items"].groupby("branch_id").revenue_item.sum()
+    b = ap["branches"].set_index("branch_id")
+    return b.index.to_series().map(rev).fillna(0.0).set_axis(b.kota).sort_values(ascending=False)
+
+
 def waste_by_bahan(inv: pd.DataFrame) -> pd.Series:
     g = inv.groupby("nama_bahan")[["terbuang_14hari", "dibeli_14hari"]].sum()
     return (g.terbuang_14hari / g.dibeli_14hari * 100).sort_values(ascending=False)
