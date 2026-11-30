@@ -63,3 +63,95 @@ def compute_alerts(ap: dict) -> list[Alert]:
                          f"Food waste {pct(k['waste'])} (batas 5%); {top}.",
                          "Kurangi pembelian bahan segar.", "Inventaris"))
     return out
+
+
+# ---------------------------------------------------------------- detail peringatan (wireframe 08)
+
+RULES = {
+    "delay": "Pesanan terlambat (waktu persiapan lebih dari 15 menit) di atas 10% dari pesanan selesai.",
+    "stock": "Ada bahan dengan stok akhir di bawah stok minimum.",
+    "margin": "Ada menu dengan margin di bawah 25% dari harga jual.",
+    "peak": "Okupansi zona Pondok di atas 90% pada akhir pekan pukul 12.00-13.59.",
+    "underused": "Okupansi zona Teras di bawah 40% pada hari kerja pukul 12.00-13.59.",
+    "waste": "Food waste (terbuang dibagi dibeli dalam 14 hari) di atas 5%.",
+}
+
+
+@dataclass(frozen=True)
+class AlertDetail:
+    rule: str
+    metrics: list  # [(label, nilai)]
+    table_title: str
+    table: pd.DataFrame
+
+
+def _branch_ids(ap: dict) -> list:
+    """Cabang yang sedang dipilih. Inventaris memuat semua cabang dan hanya difilter menurut cabang."""
+    return sorted(ap["inventory"].branch_id.unique())
+
+
+def alert_detail(key: str, ap: dict) -> AlertDetail:
+    """Nilai dan rincian per cabang untuk satu aturan, dihitung dari data hasil filter."""
+    od, it, oc, inv = ap["orders"], ap["items"], ap["occupancy"], ap["inventory"]
+    kota = ap["branches"].set_index("branch_id").kota
+    ids = _branch_ids(ap)
+    k = kpis(ap)
+
+    if key == "delay":
+        slow = slowest_station(it)
+        rows = [{"Cabang": kota[b], "Pesanan": num(len(g := od[od.branch_id == b])),
+                 "Terlambat (%)": pct((g.waktu_persiapan_menit > 15).mean() * 100) if len(g) else "-"} for b in ids]
+        return AlertDetail(RULES[key], [("Pesanan terlambat", pct(k["late"])),
+                                        ("Station paling lambat", f"{slow[0]} ({num(slow[1], 1)} menit)" if slow else "-")],
+                           "Pesanan terlambat per cabang", pd.DataFrame(rows))
+
+    if key == "stock":
+        kr = inv[inv.stok_kritis].groupby("branch_id").size()
+        top = kr.idxmax() if len(kr) else None
+        rows = [{"Cabang": kota[b], "Item stok": num(int((inv.branch_id == b).sum())),
+                 "Di bawah minimum": num(int(kr.get(b, 0)))} for b in ids]
+        return AlertDetail(RULES[key], [("Item stok kritis", f"{k['stok_kritis']} dari {k['stok_total']}"),
+                                        ("Cabang terbanyak", f"{kota[top]} ({int(kr[top])} item)" if top else "-")],
+                           "Stok kritis per cabang", pd.DataFrame(rows))
+
+    if key == "margin":
+        m, low, share = low_margin_menu(ap)
+        rows = []
+        for b in ids:
+            g = it[it.branch_id == b]
+            lp = int(g[g.menu_id.isin(low.menu_id)].qty.sum())
+            rows.append({"Cabang": kota[b], "Porsi menu margin < 25%": num(lp),
+                         "Dari porsi cabang (%)": pct(lp / g.qty.sum() * 100) if g.qty.sum() else "-"})
+        return AlertDetail(RULES[key], [("Menu margin < 25%", f"{len(low)} dari {len(m)}"), ("Porsi terjual", pct(share))],
+                           "Porsi menu bermargin rendah per cabang", pd.DataFrame(rows))
+
+    if key in ("peak", "underused"):
+        zona, weekend, limit = ("Pondok", True, 0.9) if key == "peak" else ("Teras", False, 0.4)
+        sub = oc[(oc.zona == zona) & (oc.akhir_pekan == weekend) & oc.jam.isin([12, 13])]
+        vals = {b: _wocc(sub[sub.branch_id == b]) for b in ids}
+        col = f"Okupansi {zona} (%)"
+        rows = [{"Cabang": kota[b], col: pct(v * 100) if v is not None else "-",
+                 "Di luar batas": "-" if v is None else ("Ya" if (v > limit if key == "peak" else v < limit) else "Tidak")}
+                for b, v in vals.items()]
+        if key == "peak":
+            known = {b: v for b, v in vals.items() if v is not None}
+            top = max(known, key=known.get) if known else None
+            metrics = [("Okupansi tertinggi", f"{pct(known[top] * 100)} ({kota[top]})" if top else "-"), ("Batas", "90%")]
+            title = "Okupansi Pondok akhir pekan, 12.00-13.59, per cabang"
+        else:
+            metrics = [("Okupansi Teras", pct(_wocc(sub) * 100) if _wocc(sub) is not None else "-"), ("Batas", "40%")]
+            title = "Okupansi Teras hari kerja, 12.00-13.59, per cabang"
+        return AlertDetail(RULES[key], metrics, title, pd.DataFrame(rows))
+
+    if key == "waste":
+        g = waste_by_bahan(inv)
+        rows = []
+        for b in ids:
+            x = inv[inv.branch_id == b]
+            rows.append({"Cabang": kota[b], "Food waste (%)": pct(x.terbuang_14hari.sum() / x.dibeli_14hari.sum() * 100)
+                         if x.dibeli_14hari.sum() else "-"})
+        return AlertDetail(RULES[key], [("Food waste", pct(k["waste"])),
+                                        ("Bahan tertinggi", f"{g.index[0]} ({pct(g.iloc[0])})" if len(g) else "-")],
+                           "Food waste per cabang", pd.DataFrame(rows))
+
+    raise KeyError(key)

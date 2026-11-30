@@ -12,7 +12,7 @@ import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 
 import charts  # noqa: E402
-from alerts import compute_alerts  # noqa: E402
+from alerts import alert_detail, compute_alerts  # noqa: E402
 from data_loader import load_all  # noqa: E402
 from filters import Filters, apply_filters, default_filters  # noqa: E402
 from fmt import num, pct, rupiah, rupiah_juta  # noqa: E402
@@ -71,15 +71,30 @@ h1, h2, h3, .kpi b, .ttl {{ font-family: Lora, Georgia, serif; }}
 .pill {{ background: {TH['pill']}; border-radius: 999px; padding: 11px 22px; font-size: .88rem; color: {BRAND['neutral']}; display: block; }}
 .sectionhead {{ font-weight: 700; font-size: .95rem; letter-spacing: .04em; text-transform: uppercase; margin: 26px 0 2px; color: {BRAND['ink']}; }}
 .pb {{ color: {BRAND['neutral']}; font-size: .75rem; font-weight: 500; margin-bottom: 6px; }}
-.qgrid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 18px 0 6px; }}
-.qc {{ position: relative; background: {TH['card']}; border-radius: 18px 18px 18px 18px; padding: 16px 18px; font-size: .86rem; line-height: 1.45; min-height: 170px; }}
-.qc::before {{ content: ""; position: absolute; left: 0; top: -9px; width: 64px; height: 12px; background: inherit; border-radius: 10px 10px 0 0; }}
-.qc.first {{ background: {TH['first']}; color: {TH['firsttxt']}; }}
+[class*="st-key-qc_"] {{ position: relative; background: {TH['card']}; border-radius: 18px; padding: 16px 18px 10px; height: 100%; justify-content: space-between; gap: .2rem; margin-top: 10px; }}
+[class*="st-key-qc_"]::before {{ content: ""; position: absolute; left: 0; top: -9px; width: 64px; height: 12px; background: inherit; border-radius: 10px 10px 0 0; }}
+[class*="st-key-qc_"][class*="_first"] {{ background: {TH['first']}; }}
+[data-testid="stColumn"]:has([class*="st-key-qc_"]) > div {{ height: 100%; }}
+.qc {{ font-size: .86rem; line-height: 1.45; }}
+.qc.first {{ color: {TH['firsttxt']}; }}
 .qc .lv {{ font-weight: 700; font-size: .7rem; letter-spacing: .06em; }}
 .qc b {{ display: block; font-size: 1rem; margin: 6px 0 4px; font-family: Lora, serif; }}
 .qc .lv-kritis {{ color: {BRAND['danger']}; }} .qc .lv-waspada {{ color: {BRAND['warning']}; }}
 .qc.first .lv {{ color: {TH['firsttxt']}; }}
 .qc .pg {{ display: block; margin-top: 8px; font-size: .72rem; font-weight: 600; opacity: .75; }}
+[class*="st-key-qc_"] .qc .pg {{ margin-bottom: 4px; }}
+[class*="st-key-qc_"] .stButton {{ margin-top: 6px; }}
+.block-container [class*="st-key-qc_"] .stButton button {{ background: transparent; border: 0; padding: 0; min-height: 0; text-decoration: underline; text-underline-offset: 3px; }}
+.block-container [class*="st-key-qc_"] .stButton button p {{ font-weight: 700; font-size: .82rem; color: {HEAD}; }}
+.block-container [class*="st-key-qc_"][class*="_first"] .stButton button p {{ color: {TH['firsttxt']}; }}
+[data-testid="stDialog"] > div, [data-testid="stDialog"] section {{ background: {TH['panelbg']}; }}
+[data-testid="stDialog"] h2, [data-testid="stDialog"] p, [data-testid="stDialog"] label, [data-testid="stDialog"] div[data-testid="stMarkdownContainer"] {{ color: {BRAND['ink']}; }}
+[data-testid="stDialog"] section > div > button, [data-testid="stDialog"] button[aria-label="Close"] {{ color: {BRAND['ink']}; }}
+[data-testid="stDialog"] .stButton button {{ border-radius: 12px; font-weight: 600; background: {TH['btn']}; border: 1px solid {LINE}; }}
+[data-testid="stDialog"] .stButton button[kind="primary"] {{ background: {HEAD}; border-color: {HEAD}; }}
+[data-testid="stDialog"] .stButton button[kind="primary"] p {{ color: {TH['firsttxt']}; }}
+.dt-rule {{ color: {BRAND['neutral']}; font-size: .9rem; margin: -4px 0 12px; }}
+.dt-m {{ min-height: 0; }}
 .kpi {{ background: {TH['card']}; border-radius: 16px; padding: 12px 14px; min-height: 126px; }}
 .kpi small {{ color: {BRAND['neutral']}; font-weight: 600; display: block; min-height: 32px; line-height: 1.25; }}
 .kpi b {{ font-size: 1.2rem; display: block; margin: 4px 0; white-space: nowrap; }}
@@ -135,8 +150,7 @@ div[data-testid="stDataFrame"], div[data-testid="stDataEditor"] {{ {'filter: inv
 }}
 @media (max-width: 768px) {{
   .block-container {{ width: calc(100% - 16px) !important; margin: 8px !important; padding: 3.2rem 1rem 1.5rem !important; border-radius: 24px !important; min-height: 0; }}
-  .qgrid {{ grid-template-columns: 1fr; gap: 22px; }}
-  .qc {{ min-height: 0; }}
+  [class*="st-key-qc_"] {{ height: auto; }}
   .ttl {{ font-size: 1.6rem; }}
   .pill {{ font-size: .8rem; padding: 9px 14px; }}
   .kpi {{ min-height: 0; }}
@@ -204,6 +218,32 @@ def alert_html(a) -> str:
 def quick_card(a, first: bool) -> str:
     return (f'<div class="qc{" first" if first else ""}"><span class="lv lv-{a.level}">{LEVEL[a.level]}</span><b>{a.title}</b>{a.evidence}'
             f'<br>Tindakan: {a.action}<span class="pg">Halaman {a.page}</span></div>')
+
+
+def go_to_page(page: str) -> None:
+    st.session_state["page"] = page
+
+
+def show_alert_detail(a) -> None:
+    """Detail peringatan (wireframe 08): aturan, nilai, rincian per cabang, tindakan, tautan ke halaman terkait."""
+
+    def body():
+        d = alert_detail(a.key, AP)
+        st.markdown(f'<span class="lv lv-{a.level}" style="font-weight:700;font-size:.75rem">{LEVEL[a.level]}</span>'
+                    f'<div class="dt-rule">Aturan: {d.rule}</div>', unsafe_allow_html=True)
+        for col, (label, value) in zip(st.columns(len(d.metrics)), d.metrics):
+            col.markdown(f'<div class="kpi dt-m"><small>{label}</small><b>{html.escape(value)}</b></div>', unsafe_allow_html=True)
+        section(d.table_title, "Dihitung dari data sesuai filter aktif")
+        st.dataframe(d.table, hide_index=True, width="stretch")
+        section("Tindakan yang disarankan", "")
+        st.markdown(a.action)
+        c1, c2 = st.columns(2)
+        if c1.button(f"Lihat grafik di {a.page}", type="primary", on_click=go_to_page, args=(a.page,), key="dlg_go", width="stretch"):
+            st.rerun()
+        if c2.button("Tutup", key="dlg_close", width="stretch"):
+            st.rerun()
+
+    st.dialog(a.title, width="large")(body)()
 
 
 def empty_state(title: str, message: str) -> None:
@@ -280,7 +320,15 @@ with st.sidebar:
 if PAGE == "Overview":
     section("Antrean tindakan", f"{len(ALERTS)} aturan aktif dari 6")
     if ALERTS:
-        st.markdown('<div class="qgrid">' + "".join(quick_card(a, i == 0) for i, a in enumerate(ALERTS)) + "</div>", unsafe_allow_html=True)
+        opened = None
+        for row in range(0, len(ALERTS), 3):
+            for col, (i, a) in zip(st.columns(3, gap="medium"), list(enumerate(ALERTS))[row:row + 3]):
+                with col.container(key=f"qc_{a.key}{'_first' if i == 0 else ''}"):
+                    st.markdown(quick_card(a, i == 0), unsafe_allow_html=True)
+                    if st.button("Lihat detail", key=f"det_{a.key}"):
+                        opened = a
+        if opened:
+            show_alert_detail(opened)
     else:
         st.success("Tidak ada tindakan hari ini. Semua aturan bisnis berada dalam batas.")
     section("Ringkasan KPI", "Target dan status mengikuti Tabel 6 laporan")
